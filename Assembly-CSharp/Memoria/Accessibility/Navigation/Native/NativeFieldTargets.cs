@@ -183,6 +183,8 @@ namespace Memoria.Accessibility.Navigation
                 bool reviewed=FieldExitEvidence.HasSurfaceReview(context.LogicalMapKey,quad.sid) || FieldExitEvidence.HasBoundaryReview(context.LogicalMapKey,quad.sid);
                 if(!geometryRead && (binding.Walk || reviewed || quadIcon)){currentGeometry=NativeFieldGeometry.Read(context);geometryRead=true;}
                 ExitPresentation presentation=VisibleBoundary(context,currentGeometry,field,engine,player,quad,binding,reviewed,fingerprint);
+                bool canTrigger = EventCollision.NavigationCanTriggerQuad(player, quad) ||
+                    NativeAlexandriaRescueBridge.HasQueuedUpperStairTouch(context, engine, player, quad);
                 if(presentation==null && quadIcon) {
                     // A talk/Confirm outcome is an interaction object until a walk-exit cue is established.
                     result.Add(PresentedPrompt(ObservedQuad(context,engine,quad,center)));
@@ -196,7 +198,7 @@ namespace Memoria.Accessibility.Navigation
                     var snapshot = new ScriptSnapshot(FF9StateSystem.EventState.gEventGlobal,engine.GetMapVar(),instance) { UserControl = true };
                     var outcome = ExitScriptAnalyzer.Evaluate(touch,snapshot,(int)EBin.event_code_binary.MAPJUMP,(int)EBin.event_code_binary.WMAPJUMP,(int)EBin.event_code_binary.MOVQ,(int)EBin.event_code_binary.MJPOS);
                     if(!presentation.ApproachEnabled)presentation.Availability="safe approach unavailable";
-                    else if(!EventCollision.NavigationCanTriggerQuad(player,quad)){presentation.ApproachEnabled=false;presentation.Availability="current entrance trigger unavailable";}
+                    else if(!canTrigger){presentation.ApproachEnabled=false;presentation.Availability="current entrance trigger unavailable";}
                     else if(outcome==ScriptExitOutcome.NoJumpNow){presentation.ApproachEnabled=false;presentation.Availability="current entrance trigger unavailable";}
                     else presentation.Availability = outcome == ScriptExitOutcome.JumpNow ? null : "availability requires normal game interaction";
                 }
@@ -213,7 +215,7 @@ namespace Memoria.Accessibility.Navigation
                 int exitIdentity=System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(quad)^fingerprint.GetHashCode();
                 bool reviewedTrail=reviewed && FieldExitEvidence.HasTrailReview(context.LogicalMapKey,quad.sid);
                 if(presentation!=null && presentation.Visible && !reviewedTrail)_seenExits.Add(exitIdentity);
-                bool offscreen=presentation==null && !reviewedTrail && _seenExits.Contains(exitIdentity) && EventCollision.NavigationCanTriggerQuad(player,quad);
+                bool offscreen=presentation==null && !reviewedTrail && _seenExits.Contains(exitIdentity) && canTrigger;
                 if(offscreen) {
                     byte[] instance=ScriptSnapshot.InstanceBytes(quad.buffer,quad.vofs);
                     offscreen=ExitScriptAnalyzer.Evaluate(touch,new ScriptSnapshot(FF9StateSystem.EventState.gEventGlobal,engine.GetMapVar(),instance){UserControl=true},(int)EBin.event_code_binary.MAPJUMP,(int)EBin.event_code_binary.WMAPJUMP,(int)EBin.event_code_binary.MOVQ,(int)EBin.event_code_binary.MJPOS)!=ScriptExitOutcome.NoJumpNow;

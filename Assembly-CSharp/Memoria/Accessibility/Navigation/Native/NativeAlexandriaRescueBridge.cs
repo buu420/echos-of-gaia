@@ -11,6 +11,7 @@ namespace Memoria.Accessibility.Navigation
         private const string EntranceHash = "f6f332d08c5c4ea5a12684be73b7fab8224088f293e4ce972b89c658e11a43e3";
         private const string StairsHash = "89d1f4560f0e20a1d888b2cd2185d568fdc29e59f25930ce2cb841237663794d";
         private const string MiddleHash = "59a4409ee1f3de0adf8a2705656e12b1b7013f12a85cac42ef0f9c315395b6ec";
+        private const string LowerExitHash = "dbfeb4938c574e091804a67e9556c7aae17490890029b4d638f85df5b88c4562";
         private const string WalkmeshHash = "25d23be99e7605e4279d7c380dffc6abf96e15f1246ca2cfd566ec96aae6b1a9";
         private const int Angle = 34, Motion = 38, DockingPhase = 39, Ride = 40, BoardAngle = 41, BoardSide = 42;
         private const string BoardingAdvice = "Press Confirm when you hear Board.";
@@ -46,6 +47,18 @@ namespace Memoria.Accessibility.Navigation
                 case AlexandriaRescueBridge.Middle: return Matches(quad, uid, MiddleHash) ? quad : null;
                 default: return null;
             }
+        }
+
+        // The lower exit's quad also covers an upper turn. Its queued Push
+        // returns without a jump there. Keep the proven lower destination while it runs.
+        internal static bool HasQueuedUpperStairTouch(NavigationContext context, EventEngine engine, Actor player, Quad quad)
+        {
+            return context.CanControl && context.LogicalMapKey == Scene &&
+                AlexandriaRescueBridge.StoryLanding(context.StoryProgress) == AlexandriaRescueBridge.Stairs &&
+                player?.uid == AlexandriaRescueBridge.PlayerUid(context.StoryProgress) &&
+                Matches(quad, 20, LowerExitHash) && -EventEngineUtils.CastFloatToIntWithChecking(player.pos[1]) <= 2500 &&
+                NativeFieldTargets.CurrentBgiHash(player.fieldMapActorController?.fieldMap) == WalkmeshHash &&
+                EventCollision.NavigationHasTouchFacing(player, quad) && NativeFieldTargets.IsQueuedStockQuadPush(engine, quad);
         }
 
         // The caller is presenting an ordinary exclamation bubble. The moving

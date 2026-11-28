@@ -801,7 +801,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeAlexandriaRescueBridge.cs",
-      "sha256": "140c7431d52e03ecef0ebae529d35466aa0968920feddf7f99c76db37a18c5de"
+      "sha256": "4229cbe02332f695600c07891c2b420be2f1a40b902c2bc68b1a79db102abb9a"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/OpeningTicketBoothEvidence.cs",
@@ -1041,7 +1041,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldTargets.cs",
-      "sha256": "d4361851c7afa8156ee76a5d148e28a1ed7295d37bba1d8a490ac66662d07e18"
+      "sha256": "b5d1731814cd02eaee367bb1057ce257e82882a054a26c612e0086b4967cc13e"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeTrenoLadders.cs",
@@ -1065,7 +1065,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeGroundPickupReadiness.cs",
-      "sha256": "d40914eceb9ea4941a2c5f643c10e6b0acfa6680ecad3a365bb78776d52da034"
+      "sha256": "8b4b2d3d0995ed1fe626633c6bf91e7948bac30567cf1f220ca8e113e8474a23"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldChestJumps.cs",

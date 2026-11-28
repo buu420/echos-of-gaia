@@ -161,7 +161,7 @@ namespace Memoria.Accessibility.Navigation
             return null;
         }
 
-        private static bool IsQueuedStockQuadPush(EventEngine engine, Quad quad)
+        internal static bool IsQueuedStockQuadPush(EventEngine engine, Quad quad)
         {
             if (quad.state != EventEngine.stateRunning || quad.isAdditionCommand || !ReferenceEquals(quad.currentByte, quad.ebData))
                 return false;
