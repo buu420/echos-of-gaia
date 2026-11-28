@@ -11,12 +11,27 @@ namespace Memoria.Accessibility.Navigation
             public string Map, Mesh, Background, Script, PlayerScript;
             public int Uid, PlayerUid, FirstStory, LastStory;
             public int[] Support;
+            public int PlayerModel = 185;
+            public BubbleUI.IconType Icon = BubbleUI.IconType.Exclamation;
+            public bool WaitForTouch;
         }
 
         // These stock touch handlers present a Confirm prompt. Their scheduled
         // Push can already own priority 1 when the player reaches the prompt.
         private static readonly ReviewedStoryPrompt[] ReviewedStoryPrompts =
         {
+            new ReviewedStoryPrompt
+            {
+                Map = CleyraLeverRoom, Uid = 5, FirstStory = 4660, LastStory = CleyraLeverMilestone,
+                Script = "39452eb800bb2785cc204c8768ebb7add82e6048661533fbc4df16603450e47b",
+                PlayerUid = 8, PlayerModel = 98,
+                PlayerScript = "b9481d149f416c4e0f032c00d7442850d23d9eed2a5d100cd96b51f222d25347",
+                Mesh = "b9576917b4be4eb236ff9f2a87821197c47261b4026fd0ca56baa7f8cfc9e0ec",
+                Background = "9f29dd1655bbfb1912b9c0be6fe97822375f2ff77762efaac68cbb451ca6079d",
+                Support = new[] { 65, 66 },
+                Icon = BubbleUI.IconType.Question,
+                WaitForTouch = true
+            },
             new ReviewedStoryPrompt
             {
                 Map = TotTower, Uid = 8, Script = TotHatchScript, FirstStory = 4470, LastStory = 4500,
@@ -53,11 +68,11 @@ namespace Memoria.Accessibility.Navigation
         }
 
         private static bool ReviewedPromptScene(NavigationContext context, EventEngine engine, FieldMap field, Actor player,
-            int playerUid, string playerScript, string mesh, string background)
+            int playerUid, string playerScript, string mesh, string background, int playerModel = 185)
         {
             return context.CanControl && engine != null && engine.gMode == 1 && engine.GetUserControl() &&
                 field?.GetCurrentBgCamera() != null && field.camIdx == 0 && field.curCamIdx == 0 && field.scene?.ebgBin != null &&
-                player != null && player.model == 185 && player.uid == context.PlayerIdentity &&
+                player != null && player.model == playerModel && player.uid == context.PlayerIdentity &&
                 ReferenceEquals(player.fieldMapActorController?.fieldMap, field) && ReviewedStockEntry(player, playerUid, playerScript) &&
                 CurrentBgiHash(field) == mesh && Fingerprint(field.scene.ebgBin) == background;
         }
@@ -74,37 +89,44 @@ namespace Memoria.Accessibility.Navigation
             {
                 if (context.LogicalMapKey == prompt.Map && context.StoryProgress >= prompt.FirstStory &&
                     context.StoryProgress < prompt.LastStory && quad.uid == prompt.Uid && ReviewedPromptQuad(quad, prompt.Uid, prompt.Script) &&
-                    ReviewedPromptScene(context, engine, field, player, prompt.PlayerUid, prompt.PlayerScript, prompt.Mesh, prompt.Background))
+                    (prompt.Map != CleyraLeverRoom || ReadCleyraLeverPulled(context) == false) &&
+                    ReviewedPromptScene(context, engine, field, player, prompt.PlayerUid, prompt.PlayerScript, prompt.Mesh, prompt.Background, prompt.PlayerModel))
                     return prompt;
             }
             return null;
         }
 
-        private static bool PresentedStoryPrompt(Quad quad)
+        private static bool PresentedStoryPrompt(Quad quad, BubbleUI.IconType icon = BubbleUI.IconType.Exclamation)
         {
             return EIcon.NavigationPresentedUid == quad.uid && EIcon.NavigationScriptIconUid == quad.uid &&
-                EIcon.SFIconType == BubbleUI.IconType.Exclamation;
+                EIcon.SFIconType == icon;
         }
 
-        private static InteractionReadiness ReadPresentedStoryPrompt(EventEngine engine, Actor player, Quad quad, int[] support, int[] alternate = null)
+        private static InteractionReadiness ReadPresentedStoryPrompt(EventEngine engine, Actor player, Quad quad, int[] support, int[] alternate = null,
+            BubbleUI.IconType icon = BubbleUI.IconType.Exclamation, bool waitForTouch = false)
         {
             var controller = player.fieldMapActorController;
             int triangle = controller.activeTri;
             if (Array.IndexOf(support, triangle) < 0 && (alternate == null || Array.IndexOf(alternate, triangle) < 0))
                 return new InteractionReadiness();
-            if (engine.TreadQuad(player, 2) != quad || engine.TreadQuad(player, 4) != quad ||
-                !engine.NavigationContainsQuad(quad, controller.curPos.x, controller.curPos.z))
+            if (!engine.NavigationContainsQuad(quad, controller.curPos.x, controller.curPos.z))
                 return new InteractionReadiness();
 
-            bool queued = EventCollision.NavigationHasTouchFacing(player, quad) && IsQueuedStockQuadPush(engine, quad);
-            if (!PresentedStoryPrompt(quad)) return new InteractionReadiness { AwaitingPrompt = queued };
+            bool canTouch = EventCollision.NavigationHasTouchFacing(player, quad);
+            bool waiting = waitForTouch && canTouch;
+            if (engine.TreadQuad(player, 2) != quad || engine.TreadQuad(player, 4) != quad)
+                return new InteractionReadiness { AwaitingPrompt = waiting };
+
+            bool queued = canTouch && IsQueuedStockQuadPush(engine, quad);
+            if (!PresentedStoryPrompt(quad, icon)) return new InteractionReadiness { AwaitingPrompt = waiting || queued };
             return FieldInteractionRules.PushReadiness(true, true, queued || EventCollision.NavigationCanTalkQuad(player, quad), true);
         }
 
         internal static InteractionReadiness ReadReviewedStoryPromptReadiness(NavigationContext context, EventEngine engine, Actor player, Quad quad)
         {
             var prompt = FindReviewedStoryPrompt(context, engine, player.fieldMapActorController.fieldMap, player, quad);
-            return prompt == null ? null : ReadPresentedStoryPrompt(engine, player, quad, prompt.Support);
+            return prompt == null ? null : ReadPresentedStoryPrompt(engine, player, quad, prompt.Support,
+                icon: prompt.Icon, waitForTouch: prompt.WaitForTouch);
         }
     }
 }

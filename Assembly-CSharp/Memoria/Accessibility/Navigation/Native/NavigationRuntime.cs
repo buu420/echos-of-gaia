@@ -61,8 +61,9 @@ namespace Memoria.Accessibility.Navigation
                 NativePinnacleRocks.ReviewTargets(context,catalog);
                 NativeFieldTargets.ReviewChestJumps(context, catalog);
                 NativeFieldTargets.ReviewDaliCrateChest(context, catalog);
+                bool cleyraTrunk = NativeFieldTargets.ReviewCleyraTrunkPassages(context, catalog);
                 NativeFieldExitCues.Tick(context,catalog);
-                if (!NativeBurmeciaUptown.Review(context, catalog) && !NativeFieldTargets.ReviewTrenoLadders(context, catalog) &&
+                if (!cleyraTrunk && !NativeBurmeciaUptown.Review(context, catalog) && !NativeFieldTargets.ReviewTrenoLadders(context, catalog) &&
                     !NativeOpeningPositionTargets.TryAppend(context, catalog))
                     NativeStoryTargets.Append(context, catalog);
                 var movement=ReadMovement(context,catalog);

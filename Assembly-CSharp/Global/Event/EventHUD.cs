@@ -283,19 +283,11 @@ public class EventHUD
             UIManager.Field.DisplaySpecialHUD(HUDType);
             PersistenSingleton<UIManager>.Instance.SetPlayerControlEnable(HUDType == MinigameHUD.Telescope || HUDType == MinigameHUD.ChocoHot || PersistenSingleton<EventEngine>.Instance.GetUserControl(), null);
 
-            // Initialize accessibility for cage minigame
             if (HUDType == MinigameHUD.SwingACage)
             {
-                if (CageMinigameAccessibility.Instance != null)
-                {
-                    // Only initialize if the minigame is actually running (position < 55000)
-                    // This prevents infinite init/shutdown loops when the event script has already finished
-                    int position = EventVariableMonitor.GetGlobalInt24(34);
-                    if (position < 55000)
-                    {
-                        CageMinigameAccessibility.Instance.Initialize();
-                    }
-                }
+                var cage = CageMinigameAccessibility.Instance;
+                if (cage != null)
+                    cage.Initialize();
             }
         }
         else if (!FF9StateSystem.MobilePlatform)

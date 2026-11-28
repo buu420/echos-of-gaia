@@ -268,6 +268,7 @@ namespace Memoria.Accessibility.Navigation
             if(NativeStoryPrerequisites.TryAppend(context,catalog))return;
             Initialize();RefreshTransit();if(_catalog!=null)_catalog.Append(context,catalog,FieldNumber(context),AreaName,MapByte,EntryHash);
             else if(context!=null && context.StoryProgress>=0)catalog.Targets.Add(new NavigationTarget{Id=new TargetIdentity(TargetKind.Story,context.LogicalMapKey,-1),Category=NavigationCategory.Story,Generation=context.Generation,Position=context.Position,Label="Story guidance unavailable.",Availability="The Story catalog could not be read.",ApproachCandidates=new NavigationPoint[0]});
+            NativeRedRoseStory.ReviewApproach(context, catalog);
         }
         private static bool TryAppendRequiredAte(NavigationContext context,CatalogResult catalog)
         {

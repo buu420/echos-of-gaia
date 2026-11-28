@@ -580,9 +580,9 @@
     ]
   },
   "reviewedStoryActions": {
-    "steps": 185,
+    "steps": 186,
     "loopActions": 16,
-    "phases": 436
+    "phases": 438
   },
   "retainedInputs": [
     {
@@ -617,7 +617,7 @@
     },
     {
       "path": "docs/accessibility/story-action-chains.json",
-      "sha256": "7af99e3f5b32bc81fee5c69e4244505b9c324023134e67fc6a0a36f460c94f25"
+      "sha256": "74fed7e8ca6a324121ea7d5694743afdf1f63daac2350666cbff2ab600fb2783"
     },
     {
       "path": "docs/accessibility/story-palace-actions.json",
@@ -797,11 +797,11 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/AlexandriaRescueBridge.cs",
-      "sha256": "aaf9beabd3ea488efb0f843791c717f6d6c7cd94486f2b69ffcd6aa7415ec68d"
+      "sha256": "3107a2971c648907b8afe7751c1746e4e0e6e999e2bd43d42f56728e754a8d2a"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeAlexandriaRescueBridge.cs",
-      "sha256": "1acbbee36bb9914b7af6f317f2e1a5024b4034ddd2c3ada50d02e27e8db19068"
+      "sha256": "140c7431d52e03ecef0ebae529d35466aa0968920feddf7f99c76db37a18c5de"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/OpeningTicketBoothEvidence.cs",
@@ -917,7 +917,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldRoutePlanner.cs",
-      "sha256": "c302942bfad8b17c7f12f9c4898136c124f22418ca3d2a94e7cfa4a3e2208418"
+      "sha256": "018f01a469c7df1a5266fd1bae20b9bf3b643e3d9701cabd25796a48cd51a962"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldRoutePlanner.cs",
@@ -985,7 +985,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "3c4e6e982e1ff485c1332aad7dbc235968bcae58024dad6ee9332eba72079007"
+      "sha256": "152aa89843643bc6b3968ded22a1817aeeab70f0bc038238cbf5eea0a11ee6c8"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationInput.cs",
@@ -1009,7 +1009,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/StoryTargetCatalog.cs",
-      "sha256": "42624646ff8f725bfb0d801583e74adef720b1d0af46db0182e38193929cdd60"
+      "sha256": "8fb257e6353a96053cde6f22837aa778b9c5c92ebc9dd80feddca863659d678c"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/NavigationCoordinator.cs",
@@ -1049,11 +1049,15 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeReviewedStoryPrompts.cs",
-      "sha256": "eb141762add36c96257f0ea5d27e810aca51dfca8a59756c88ba84530b2e6116"
+      "sha256": "5be8b7511be238ce5b38b4047b9d3884f6688f9743b8c9a9b3973cdf9f9c85c5"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeCleyraTrunkPassages.cs",
+      "sha256": "405eec563a599131bbf5dec31eafd25f2c92805a9a5df96626e635def0e46bbe"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeStoryTargets.cs",
-      "sha256": "cb7a61e2b452569ee187e745b7b418cba696862c069bb33f27d2f25ab758d105"
+      "sha256": "84682f640c589108ed0b7f34264248ef4ca0f651eeccd85519cadef440d5ef7d"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldActorInteractions.cs",
@@ -1081,7 +1085,15 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "3c4e6e982e1ff485c1332aad7dbc235968bcae58024dad6ee9332eba72079007"
+      "sha256": "152aa89843643bc6b3968ded22a1817aeeab70f0bc038238cbf5eea0a11ee6c8"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/CleyraReturnRoutes.cs",
+      "sha256": "34b646646c758bca479496018e980b3f768d2cb8f6be70a8b563c24b4355c077"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeRedRoseStory.cs",
+      "sha256": "fed641d07c6ee7b442203184cf029576fbac38e90b85ec59a32cc15a9b3ce965"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/BurmeciaStatuePassage.cs",
@@ -1105,7 +1117,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "1cfab0a790141edbcbea8d587ee9c40236b9b1c53c8240a2c5cd1860444f7bdd"
+      "sha256": "a9fe2953e45b2566ca9fd1797f798920c5efb9975911f9fe18379f80427b77cd"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",

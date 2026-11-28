@@ -15,6 +15,7 @@ namespace Memoria.Accessibility.Navigation
         private static FieldGeometrySnapshot _geometry;
         private static string _geometryMap;
         private static int _geometryNativeMap;
+        private static bool _geometryReviewCleyraReturn;
 
         public static void CaptureInterruption(NavigationContext context,NavigationTarget target,RoutePlan route,FieldMovementCapture movement)
         {
@@ -112,9 +113,11 @@ namespace Memoria.Accessibility.Navigation
                 Generation = context.Generation, Radius = radius, ActiveTriangle = controller.activeTri,
                 AttributeMask = bgi.attributeMask, BlockedAttributes = blocked
             };
+            bool reviewCleyraReturn = (map == 1101 || map == 1105) && CleyraReturnRoutes.IsInScope(context);
             // Player support changes while walking even when the geometry is stable.
             // Return a fresh view, with the previously detached triangles and route identity.
             if (_geometry != null && _geometryNativeMap == map && _geometryMap == context.LogicalMapKey && _geometry.Generation == result.Generation &&
+                _geometryReviewCleyraReturn == reviewCleyraReturn &&
                 _geometry.Radius == result.Radius && _geometry.AttributeMask == result.AttributeMask &&
                 _geometry.BlockedAttributes == result.BlockedAttributes && MatchesTriangles(bgi, runtimeTriangles, _geometry.Triangles))
             {
@@ -158,6 +161,8 @@ namespace Memoria.Accessibility.Navigation
             }
             result.Triangles = triangles;
             CleyraTrunkRoutes.ReviewGeometry(context.LogicalMapKey, result);
+            if (reviewCleyraReturn)
+                CleyraReturnRoutes.ReviewGeometry(context, NativeFieldTargets.CurrentBgiHash(field), result);
             if (map == 1252 || map == 1254)
                 PinnacleRocksWalkways.Review(map, NativeFieldTargets.CurrentBgiHash(field), result);
             BurmeciaStatuePassage.ReviewGeometry(context.LogicalMapKey, result);
@@ -165,6 +170,7 @@ namespace Memoria.Accessibility.Navigation
             result.Fingerprint = FieldNativeGeometryContract.Fingerprint(context.LogicalMapKey, result);
             _geometryMap = context.LogicalMapKey;
             _geometryNativeMap = map;
+            _geometryReviewCleyraReturn = reviewCleyraReturn;
             _geometry = result;
             return result;
         }

@@ -27,22 +27,60 @@ namespace FF9Access.Tests
             TestAssert.Equal(14, AlexandriaRescueBridge.BoardingRegion(5));
             TestAssert.Equal(14, AlexandriaRescueBridge.BoardingRegion(159));
             TestAssert.Equal(16, AlexandriaRescueBridge.BoardingRegion(169));
-            TestAssert.Equal(0, AlexandriaRescueBridge.BoardingRegion(142));
-            TestAssert.Equal(0, AlexandriaRescueBridge.BoardingRegion(77));
+            TestAssert.Equal(15, AlexandriaRescueBridge.BoardingRegion(142));
+            TestAssert.Equal(15, AlexandriaRescueBridge.BoardingRegion(106));
+            TestAssert.Equal(15, AlexandriaRescueBridge.BoardingRegion(77));
+            TestAssert.Equal(0, AlexandriaRescueBridge.BoardingRegion(150));
+            TestAssert.Equal(0, AlexandriaRescueBridge.BoardingRegion(140));
             TestAssert.Equal(0, AlexandriaRescueBridge.BoardingRegion(-1));
+        }
+
+        public static void TheStoryLandingChangesWhenZidaneCarriesGarnet()
+        {
+            TestAssert.Equal(-1, AlexandriaRescueBridge.PlayerUid(5070));
+            TestAssert.Equal(21, AlexandriaRescueBridge.PlayerUid(5075));
+            TestAssert.Equal(21, AlexandriaRescueBridge.PlayerUid(5099));
+            TestAssert.Equal(4, AlexandriaRescueBridge.PlayerUid(5100));
+            TestAssert.Equal(4, AlexandriaRescueBridge.PlayerUid(5119));
+            TestAssert.Equal(21, AlexandriaRescueBridge.PlayerUid(5120));
+            TestAssert.Equal(-1, AlexandriaRescueBridge.PlayerUid(5200));
+            TestAssert.Equal(15, AlexandriaRescueBridge.StoryLanding(5075));
+            TestAssert.Equal(14, AlexandriaRescueBridge.StoryLanding(5100));
+            TestAssert.Equal(15, AlexandriaRescueBridge.StoryLanding(5120));
+        }
+
+        public static void EachBoardingPointUsesTheNativeDockingWindow()
+        {
+            foreach (int uid in new[] { 14, 15 })
+            {
+                TestAssert.True(AlexandriaRescueBridge.CanBoard(uid, 0, 0, 16));
+                TestAssert.True(AlexandriaRescueBridge.CanBoard(uid, 0, 2, 16));
+                TestAssert.True(AlexandriaRescueBridge.CanBoard(uid, 0, 3, 0));
+                TestAssert.False(AlexandriaRescueBridge.CanBoard(uid, 0, 1, 8));
+                TestAssert.False(AlexandriaRescueBridge.CanBoard(uid, 1, 0, 16));
+            }
+            TestAssert.True(AlexandriaRescueBridge.CanBoard(16, 0, 1, 8));
+            TestAssert.False(AlexandriaRescueBridge.CanBoard(16, 0, 2, 8));
+            TestAssert.False(AlexandriaRescueBridge.CanBoard(16, 1, 1, 8));
+            TestAssert.False(AlexandriaRescueBridge.CanBoard(17, 0, 0, 16));
         }
 
         public static void DismountSpeechRequiresTheNativePromptAndDistinguishesTheDestination()
         {
             TestAssert.Equal(null, AlexandriaRescueBridge.DismountCue(-1, 0, 0, 16));
-            TestAssert.Equal("Jump to the stairs. Confirm.", AlexandriaRescueBridge.DismountCue(4, 0, 0, 16));
-            TestAssert.Equal("Jump to the stairs. Confirm.", AlexandriaRescueBridge.DismountCue(4, 0, 16, 0));
-            TestAssert.Equal("Jump to the stairs. Confirm.", AlexandriaRescueBridge.DismountCue(4, 1, 16, 16));
-            TestAssert.Equal("Jump to the stairs. Confirm.", AlexandriaRescueBridge.DismountCue(4, 2, 8, 16));
-            TestAssert.Equal("Jump to the stairs. Confirm.", AlexandriaRescueBridge.DismountCue(21, 0, 0, 16));
-            TestAssert.Equal("Entrance landing. Wait for the stairs.", AlexandriaRescueBridge.DismountCue(21, 0, 0, 0));
-            TestAssert.Equal("Middle landing. Confirm to jump, or wait for the stairs.", AlexandriaRescueBridge.DismountCue(4, 0, 0, 8));
-            TestAssert.Equal("Entrance landing. Wait for the stairs.", AlexandriaRescueBridge.DismountCue(4, 0, 0, 0));
+            TestAssert.Equal("Stairs. Confirm.", AlexandriaRescueBridge.DismountCue(4, 0, 0, 16));
+            TestAssert.Equal("Stairs. Confirm.", AlexandriaRescueBridge.DismountCue(4, 0, 16, 0));
+            TestAssert.Equal("Stairs. Confirm.", AlexandriaRescueBridge.DismountCue(4, 1, 16, 16));
+            TestAssert.Equal("Stairs. Confirm.", AlexandriaRescueBridge.DismountCue(4, 2, 8, 16));
+            TestAssert.Equal("Stairs. Confirm.", AlexandriaRescueBridge.DismountCue(21, 0, 0, 16));
+            TestAssert.Equal("Entrance. Confirm.", AlexandriaRescueBridge.DismountCue(21, 0, 0, 0));
+            TestAssert.Equal("Entrance. Confirm.", AlexandriaRescueBridge.DismountCue(4, 1, 0, 16));
+            TestAssert.Equal("Entrance. Confirm.", AlexandriaRescueBridge.DismountCue(4, 2, 8, 0));
+            TestAssert.Equal("Middle. Confirm.", AlexandriaRescueBridge.DismountCue(4, 0, 0, 8));
+            TestAssert.Equal("Middle. Confirm.", AlexandriaRescueBridge.DismountCue(21, 2, 8, 8));
+            TestAssert.Equal(null, AlexandriaRescueBridge.DismountCue(4, 2, 8, 8));
+            TestAssert.Equal(null, AlexandriaRescueBridge.DismountCue(21, 0, 16, 8));
+            TestAssert.Equal(null, AlexandriaRescueBridge.DismountCue(21, 1, 0, 8));
             TestAssert.Equal(null, AlexandriaRescueBridge.DismountCue(4, 0, 8, 16));
             TestAssert.Equal(null, AlexandriaRescueBridge.DismountCue(4, 2, 8, 9));
         }

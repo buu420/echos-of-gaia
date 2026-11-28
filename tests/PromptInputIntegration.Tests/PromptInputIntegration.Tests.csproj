@@ -1,8 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
   <ItemGroup>
-    <Compile Include="Program.cs;EngineFakes.cs" />
+    <Compile Include="Program.cs;EngineFakes.cs;CageMinigameCases.cs" />
     <Compile Include="../../Assembly-CSharp/UnityXInput/Input.cs" />
+    <Compile Include="../../Assembly-CSharp/Memoria/Accessibility/CageMinigameAccessibility.cs" />
     <Compile Include="../../Memoria.XInputDotNetPure/GamePad.cs;../../Memoria.XInputDotNetPure/Utils.cs;../../Memoria.XInputDotNetPure/JoyShockLibrary.cs" />
     <Compile Include="../../Assembly-CSharp/Memoria/Accessibility/AudioDescriptions/Native/NativePromptInputSource.cs" />
     <Compile Include="../FF9Access.Tests/NativeReaderVerification.IL.cs;../FF9Access.Tests/NativeReaderVerification.TimedPrompts.cs" />

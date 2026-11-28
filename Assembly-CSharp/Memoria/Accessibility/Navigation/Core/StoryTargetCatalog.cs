@@ -241,7 +241,7 @@ namespace Memoria.Accessibility.Navigation
                 IsInteractive=physical.IsInteractive,NativeLocationId=physical.NativeLocationId,InteractionUid=physical.InteractionUid,UseViewingPoint=physical.UseViewingPoint,UseApprovedApproaches=physical.UseApprovedApproaches,ActorInteractionRange=physical.ActorInteractionRange,SelectDestinationInMenu=physical.SelectDestinationInMenu,RequireInwardApproach=physical.RequireInwardApproach,ExitContinuation=physical.ExitContinuation,
                 ApproachCandidates=Copy(physical.ApproachCandidates),InteractionRegion=Copy(physical.InteractionRegion),StoryMilestones=Copy(physical.StoryMilestones),NextFields=Copy(physical.NextFields),DestinationApproaches=FieldExitDestinations.Copy(physical.DestinationApproaches),StoryAction=physical.StoryAction,StoryStepMilestone=physical.StoryStepMilestone,StoryVerb=physical.StoryVerb};
         }
-        private static NavigationTarget Information(NavigationContext context,int milestone,string label,string help)
+        internal static NavigationTarget Information(NavigationContext context,int milestone,string label,string help)
         {return new NavigationTarget{Id=new TargetIdentity(TargetKind.Story,context.LogicalMapKey,milestone*4096+4095),Category=NavigationCategory.Story,Label=label,Availability=help,Position=context.Position,Generation=context.Generation,ApproachCandidates=new NavigationPoint[0]};}
         private static bool Contains(int[] values,int value){if(values!=null)foreach(int item in values)if(item==value)return true;return false;}
         private static NavigationPoint[] Copy(NavigationPoint[] points){return points==null?null:(NavigationPoint[])points.Clone();}

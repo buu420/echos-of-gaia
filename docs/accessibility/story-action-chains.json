@@ -1611,6 +1611,49 @@
       }
     },
     {
+      "id": "cleyra-alex-reviewed-party-rejoin",
+      "field": 1101,
+      "sid": 29,
+      "uid": 29,
+      "hash": "2658073393befafbffa9d79c2ae1eb81b00f582325625bd163601c5e94d0a916",
+      "kind": "position",
+      "source": "reviewed-prefix",
+      "priority": 0,
+      "floor": 4860,
+      "ceiling": 4888,
+      "milestone": 4888,
+      "action": "Walk down the entrance stairs to rejoin the party",
+      "axis": "Y",
+      "maximum": 80,
+      "waiting": {
+        "sid": 29,
+        "uid": 29,
+        "tag": 1,
+        "hash": "2658073393befafbffa9d79c2ae1eb81b00f582325625bd163601c5e94d0a916",
+        "offset": 916,
+        "ips": [
+          916
+        ],
+        "guards": [
+          {
+            "sid": 0,
+            "uid": 0,
+            "hash": "ca49c0e5a07aae36675d6d8ce85d38786641ab156bbbc6f0cf87f85b9caf3123",
+            "expr": "d5187d0100207f"
+          }
+        ]
+      },
+      "effects": [],
+      "evidence": {
+        "nativeCondition": 916,
+        "nativeCeilingComparison": 925,
+        "rejoinFallthrough": 928,
+        "counterWrite": 2773,
+        "nextField": 1100,
+        "mapJump": 2987
+      }
+    },
+    {
       "id": "cleyra-alex-reviewed-ladder-down",
       "field": 1100,
       "sid": 3,
@@ -17611,6 +17654,203 @@
       "scope": [
         1050,
         1051
+      ]
+    },
+    {
+      "id": "cleyra-alex-reviewed-party-rejoin",
+      "floor": 4860,
+      "ceiling": 4888,
+      "milestone": 4888,
+      "field": 1101,
+      "uids": [],
+      "action": "Return to the entrance to rejoin the party",
+      "goal": "Cleyra",
+      "rooms": [
+        {
+          "field": 1101,
+          "directorHash": "ca49c0e5a07aae36675d6d8ce85d38786641ab156bbbc6f0cf87f85b9caf3123"
+        },
+        {
+          "field": 1102,
+          "directorHash": "ff50a8b181abc7764961694ce515e3f9b4e66fcd88b2683db4e0039267b54aaa"
+        },
+        {
+          "field": 1103,
+          "directorHash": "4061d67e80b160d9a2d1fc3d698aeb3fd3a2396cd3588ace337123590806eb34"
+        },
+        {
+          "field": 1104,
+          "directorHash": "6288ea0ce966160f2bfba18e3c9250a135ec34705424d31a2b7882ba3f05b801"
+        },
+        {
+          "field": 1105,
+          "directorHash": "11f2fa9615dfb9ee52dc7648bfc5d9e4aabbdbd635cf0c46deeeb37b2c23d213"
+        },
+        {
+          "field": 1106,
+          "directorHash": "67caea009d38a3c079709d990749800726b8f19004c5555c678faec35ae7675d"
+        },
+        {
+          "field": 1107,
+          "directorHash": "f3ba81d45075679b62be1284b03b1263d489e0359036e050e8086d3fab1477de"
+        },
+        {
+          "field": 1108,
+          "directorHash": "e54e3c6248bdcd42342eec087d390255b8508e098b0c8698b64b0294dbf47d10"
+        },
+        {
+          "field": 1109,
+          "directorHash": "e384f6bd0a063b1e4bc4dd462bbf1f25aa606ae1459daf901eee6d2db39dfdbf"
+        },
+        {
+          "field": 1110,
+          "directorHash": "98d9dd028fcb6bfc82ee2509f0312c0ef7e1befec8b9fed7f5a98f090a482269"
+        }
+      ],
+      "guards": [],
+      "links": [
+        {
+          "from": 1102,
+          "to": 1101,
+          "sid": 9,
+          "uid": 9,
+          "tag": 2,
+          "offset": 202,
+          "hash": "d3d7eee33dbe8d6f82d1a24a1656a60cba760de2146fc33a2163b5962a7813a1",
+          "guards": []
+        },
+        {
+          "from": 1103,
+          "to": 1101,
+          "sid": 14,
+          "uid": 14,
+          "tag": 2,
+          "offset": 213,
+          "hash": "94f48226b53e6076a9a72021c38c669a08e72dfc85551efcec7abb68a3d21482",
+          "guards": []
+        },
+        {
+          "from": 1104,
+          "to": 1105,
+          "sid": 20,
+          "uid": 20,
+          "tag": 2,
+          "offset": 213,
+          "hash": "9c3d7f9db4104864cc86af29e1da30e625f48c9a0fce6df9e9026b326b07f91d",
+          "guards": []
+        },
+        {
+          "from": 1104,
+          "to": 1103,
+          "sid": 22,
+          "uid": 22,
+          "tag": 2,
+          "offset": 213,
+          "hash": "39357dc1b4f068d7cd62d074d1973dfd28ba21be9bada4c55ccd6646ccf8c77c",
+          "guards": []
+        },
+        {
+          "from": 1105,
+          "to": 1103,
+          "sid": 29,
+          "uid": 29,
+          "tag": 2,
+          "offset": 195,
+          "hash": "b82eeb9bb6b07dee5aa6b2fd8d5098ed807d832dec29be6bf45071d9dcb15150",
+          "guards": []
+        },
+        {
+          "from": 1105,
+          "to": 1101,
+          "sid": 30,
+          "uid": 30,
+          "tag": 2,
+          "offset": 195,
+          "hash": "4ad151ebc50d8c0bf6918c112d7250a6c6b3d3c09158aeda1a77ccbb32b55204",
+          "guards": []
+        },
+        {
+          "from": 1106,
+          "to": 1105,
+          "sid": 17,
+          "uid": 17,
+          "tag": 2,
+          "offset": 191,
+          "hash": "a0b3e448e23ca97b6cfb19dabc90d7309525b9c5dc741ff66fe42500a0d88076",
+          "guards": []
+        },
+        {
+          "from": 1107,
+          "to": 1104,
+          "sid": 13,
+          "uid": 13,
+          "tag": 2,
+          "offset": 191,
+          "hash": "fb1d00dc6d70f9ac467fe14c740718cd46f986d40a7b898d9e8f93e3ec052ae1",
+          "guards": []
+        },
+        {
+          "from": 1107,
+          "to": 1105,
+          "sid": 14,
+          "uid": 14,
+          "tag": 2,
+          "offset": 191,
+          "hash": "f27a29da697c6d527211ed3654af5caa9d72caf727ea304fba9aca277eea6f0b",
+          "guards": []
+        },
+        {
+          "from": 1108,
+          "to": 1104,
+          "sid": 37,
+          "uid": 37,
+          "tag": 2,
+          "offset": 199,
+          "hash": "9f81797a89b3bea4e47744dbb1e96a158195c7be9471a02aaf29442451c8530c",
+          "guards": []
+        },
+        {
+          "from": 1108,
+          "to": 1107,
+          "sid": 38,
+          "uid": 38,
+          "tag": 2,
+          "offset": 191,
+          "hash": "f55dd2cc794abed5e546c16be3416bedc4ffa073113807616f46c0d2f869690a",
+          "guards": []
+        },
+        {
+          "from": 1109,
+          "to": 1108,
+          "sid": 22,
+          "uid": 22,
+          "tag": 2,
+          "offset": 191,
+          "hash": "38e4080da5cb2f016ea2ea515193527bef9009b410ef16bcdfcdb2676bc35752",
+          "guards": []
+        },
+        {
+          "from": 1110,
+          "to": 1109,
+          "sid": 15,
+          "uid": 15,
+          "tag": 2,
+          "offset": 191,
+          "hash": "373ca8e60da1a45bd79ed9c49bd6325038d1132dde4b7def61b59e7dff650dc6",
+          "guards": []
+        }
+      ],
+      "scope": [
+        1101,
+        1102,
+        1103,
+        1104,
+        1105,
+        1106,
+        1107,
+        1108,
+        1109,
+        1110
       ]
     },
     {
@@ -69289,6 +69529,42 @@
       ]
     },
     {
+      "id": "alexandria-return-reviewed-staircase-descent",
+      "floor": 5120,
+      "ceiling": 5200,
+      "milestone": 5200,
+      "field": 1203,
+      "uids": [],
+      "action": "Go down the staircase",
+      "goal": "Alexandria Castle",
+      "rooms": [
+        {
+          "field": 1202,
+          "directorHash": "fc461b5cda54b04fb5d93c00b0a9ce75b49eb3e9eef0a29d830406a2ebba6593"
+        },
+        {
+          "field": 1203,
+          "directorHash": "db719fa893dd8f02193be49c484e85ae221f2c92106ed17f267570e89c2cedd4"
+        }
+      ],
+      "guards": [],
+      "links": [
+        {
+          "from": 1202,
+          "to": 1203,
+          "sid": 20,
+          "uid": 20,
+          "tag": 2,
+          "offset": 247,
+          "hash": "dbfeb4938c574e091804a67e9556c7aae17490890029b4d638f85df5b88c4562",
+          "guards": []
+        }
+      ],
+      "scope": [
+        1202
+      ]
+    },
+    {
       "id": "alexandria-return-reviewed-return-upstairs",
       "floor": 5100,
       "ceiling": 5120,
@@ -69430,6 +69706,7 @@
       ],
       "scope": [
         1201,
+        1202,
         1203,
         1204,
         1205,

@@ -79,7 +79,8 @@ namespace Memoria.Accessibility.Navigation
                     ? LindblumCastlePassage.IntermediateArrivalRadius
                     : Math.Max(BurmeciaStatuePassage.IntermediateArrivalRadius(context.LogicalMapKey, geometry, route),
                         Math.Max(CleyraTrunkRoutes.IntermediateRadius(target, geometry, route),
-                            PinnacleRocksWalkways.IntermediateArrivalRadius(context.LogicalMapKey, geometry, route)));
+                            Math.Max(CleyraReturnRoutes.IntermediateRadius(context, geometry, route),
+                                PinnacleRocksWalkways.IntermediateArrivalRadius(context.LogicalMapKey, geometry, route))));
                 // Wall forces offset the intermediate bends in these Treno passages.
                 // The final threshold and the live controller's body radius stay exact.
                 if (geometry.Radius == 120 && target.PhysicalIdentity.Kind == TargetKind.FieldExit)
