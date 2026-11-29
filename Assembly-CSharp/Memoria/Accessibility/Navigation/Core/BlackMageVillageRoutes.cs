@@ -69,6 +69,18 @@ namespace Memoria.Accessibility.Navigation
                     FieldRegionApproaches.CanStopInside(region, point, margin) && presented(point), region[0]);
         }
 
+        internal static bool PassageHandoff(NavigationContext context, NavigationTarget planned, NavigationTarget current)
+        {
+            if (!FirstVisit(context) || planned == null || current == null ||
+                !planned.PhysicalId.HasValue || planned.IsInteractive || !planned.Id.Equals(current.Id) ||
+                planned.PhysicalIdentity.Equals(current.PhysicalIdentity))
+                return false;
+
+            var physical = planned.PhysicalIdentity;
+            return physical.Kind == TargetKind.FieldActor &&
+                (physical.NativeId == EntrancePassage || physical.NativeId == AlleyPassage);
+        }
+
         internal static NavigationTarget ViaPassage(NavigationTarget destination, NavigationTarget passage)
         {
             var approach = FieldTargetCatalog.Copy(passage);

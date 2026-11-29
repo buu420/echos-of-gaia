@@ -1013,7 +1013,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/NavigationCoordinator.cs",
-      "sha256": "37883440d8f5c137d1257783e801dc579970aa1d3a042f4495a5b08b7b3adf6d"
+      "sha256": "de6026816ea5d048facfe8fc7187b2b8b777e08be68b9857a88ca2bd6ec8511d"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldVisibleLabels.cs",
@@ -1101,7 +1101,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FossilRooBoardingRoutes.cs",
-      "sha256": "8d20a4e941df4798a961f8d91a34d67648dfe5d52509a74490fa23778af9e49b"
+      "sha256": "02f101d99bae34d843e8f69a546570c57237ce1441d55e722facd6c64973d5a9"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FossilRooWalkways.cs",
@@ -1125,7 +1125,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/BlackMageVillageRoutes.cs",
-      "sha256": "1019463ade9ea4da1af6d6733363ea0d538112dcae0056694c758814f7bdeb11"
+      "sha256": "eef02895e4695c15a3030deb96a7059c5cf4d356ce90bf9c2199c9616a33f3b0"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeBlackMageVillage.cs",
@@ -1153,7 +1153,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "d636000964931940737d28ff8fbf76099fc55deb2fab304eac874d63769fd64b"
+      "sha256": "05b8e9b3377b4c25df75ab2dd7683611ab1d787fbd67223b1379a65aba5ae3e2"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",

@@ -191,9 +191,23 @@ namespace Memoria.Accessibility.Navigation
             }
             if(_routeTarget!=null && _coordinator.Session.Mode==RouteMode.Moving) {
                 var fresh=catalog.Find(_routeTarget.Id);
+                if (BlackMageVillageRoutes.PassageHandoff(context, _routeTarget, fresh))
+                {
+                    ReleaseOwned(StopReason.Arrived);
+                    result.Outcome = MovementOutcome.ApproachReached;
+                    result.Notice = "Select the destination again after the item shop passage opens.";
+                    return result;
+                }
                 if(fresh!=null && fresh.PhysicalIdentity.Kind==TargetKind.FieldActor) {
                     var geometry=NativeFieldGeometry.Read(context);
-                    if(GuidanceRouteValidation.FieldApproachChanged(_routeTarget,fresh) || geometry!=null && NavigationPoint.Distance(fresh.Position,_routeTarget.Position)>geometry.Radius){ReleaseOwned(StopReason.TargetChanged);result.Outcome=MovementOutcome.TargetMoved;return result;}
+                    if (GuidanceRouteValidation.FieldApproachChanged(_routeTarget, fresh) ||
+                        geometry != null && NavigationPoint.Distance(fresh.Position, _routeTarget.Position) > geometry.Radius)
+                    {
+                        bool sameBoardingInteraction = FossilRooBoardingRoutes.SameBoardingInteraction(context, _routeTarget, fresh);
+                        ReleaseOwned(StopReason.TargetChanged);
+                        result.Outcome = sameBoardingInteraction ? MovementOutcome.RouteChanged : MovementOutcome.TargetMoved;
+                        return result;
+                    }
                 }
                 if(context.LogicalMapKey.StartsWith("world:")) {
                     var outcome=NativeWorldMovement.ReadOutcome(context,fresh);result.Reason=outcome.Reason;result.Evidence=outcome.Evidence;

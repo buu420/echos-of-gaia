@@ -96,6 +96,15 @@ namespace Memoria.Accessibility.Navigation
                 plannedFingerprint, StringComparison.Ordinal);
         }
 
+        internal static bool SameBoardingInteraction(NavigationContext context, NavigationTarget planned, NavigationTarget current)
+        {
+            return context.StoryProgress >= 5900 && context.StoryProgress < 5990 &&
+                (context.LogicalMapKey == FourthPlatform || context.LogicalMapKey == FifthPlatform || context.LogicalMapKey == LowerPlatform) &&
+                planned.PhysicalIdentity.Equals(current.PhysicalIdentity) && current.PhysicalIdentity.Kind == TargetKind.FieldActor &&
+                planned.InteractionUid == current.InteractionUid && current.InteractionUid == current.PhysicalIdentity.NativeId &&
+                (current.InteractionUid == FeedRegion || current.InteractionUid == 8);
+        }
+
         private static bool FeedsGargant(NavigationTarget target)
         {
             return target?.InteractionUid == FeedRegion && target.PhysicalIdentity.Kind == TargetKind.FieldActor &&

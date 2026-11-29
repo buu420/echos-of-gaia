@@ -59,6 +59,9 @@ namespace FF9Access.Tests
             TestAssert.False(via.IsInteractive);
             TestAssert.True(via.NextFields == null);
             TestAssert.Equal(1454, exit.NextFields[0]);
+            TestAssert.True(BlackMageVillageRoutes.PassageHandoff(context, via, exit));
+            TestAssert.False(BlackMageVillageRoutes.PassageHandoff(context, via, via));
+            TestAssert.False(BlackMageVillageRoutes.PassageHandoff(context, exit, exit));
         }
 
         private static NavigationContext Context()

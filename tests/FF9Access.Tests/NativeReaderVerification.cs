@@ -47,6 +47,7 @@ namespace FF9Access.Tests
                     "NativeStoryTargets.Append|NativeAlexandriaRescueBridge.TryAppend",
                     "NativeStoryTargets.Append|NativeFieldTargets.ReviewCondePetieStory",
                     "NavigationRuntime.Tick|NativeFieldTargets.ReviewBlackMageVillage",
+                    "NavigationRuntime.ReadMovement|BlackMageVillageRoutes.PassageHandoff",
                     "NativeFieldTargets.Read|NativeFieldTargets.ReadFossilRooVine",
                     "NativeFieldTargets.ReadFossilRooClimbing|EIcon.get_NavigationPresentedUid",
                     "BubbleUI.AnnounceInteractionBubble|NativeFieldTargets.FossilRooDismountPrompt",
