@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.34 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.34)**
+**[Download 0.1.35 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.35)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,12 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.35 improves Story and automatic walking in Fossil Roo, Conde Petie, and
+Black Mage Village. Fossil Roo follows the current switches and boarding
+route. Conde Petie distinguishes the upper and lower passages and identifies
+the watchmen's blockade. In Black Mage Village, select your destination again
+once the item shop passage is open.
 
 0.1.34 fixes the routes to the sand lever in Cleyra's Trunk and the party
 reunion after Antlion. Story takes you to Vivi on the Red Rose. The cage

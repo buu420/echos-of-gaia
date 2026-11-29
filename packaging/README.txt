@@ -1,4 +1,4 @@
-Echos of Gaia 0.1.34 beta
+Echos of Gaia 0.1.35 beta
 Final Fantasy IX accessibility mod by buu420
 
 Supported: 64-bit Windows 10/11, Windows Steam FFIX app 377840 build 5378074.
@@ -22,6 +22,19 @@ The title screen reads the current language and the choices in the language
 picker. To go from Japanese to English, open Language, Japanese, select
 English (United States), then choose Back. With Japanese game text selected,
 Story offers the named Light the candle target in the opening room.
+
+In Fossil Roo, follow Story for the switches, flowers and gargant boarding.
+Press Confirm at the flower and feeding prompts. Use the normal direction
+controls on the vines. The dismount prompts identify the Switch 3 ledge and
+the pool exit when they appear.
+
+In Conde Petie, use Story to find Vivi and continue through the town. The
+upper and lower corridors have distinct names. Story identifies when the
+watchmen are blocking the passage.
+
+In Black Mage Village, select your destination again once the item shop
+passage is open. This works for the route to the inn from the Alley and for
+the approach to the shopkeeper from the village entrance.
 
 In Cleyra's Trunk, follow Story across the bridge and to the sand lever.
 Area 9 has two entrances. Story sends you back through Area 8 when you need
@@ -187,7 +200,7 @@ includes the return to the Evil Forest trail.
 
 Source, current releases, prerequisite links and reports:
 https://github.com/buu420/echos-of-gaia
-https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.34
+https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.35
 
 Based on BlindGuyNW/Memoria and Albeoris/Memoria. The code retains the MIT
 license; dependency and supplied sound notices remain separate. Final Fantasy
