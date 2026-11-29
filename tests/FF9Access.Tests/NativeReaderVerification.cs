@@ -45,6 +45,20 @@ namespace FF9Access.Tests
                     "NativeStoryTargets.Initialize|NativeStoryPrerequisites.Initialize",
                     "NativeStoryTargets.Append|NativeStoryPrerequisites.TryAppend",
                     "NativeStoryTargets.Append|NativeAlexandriaRescueBridge.TryAppend",
+                    "NativeStoryTargets.Append|NativeFieldTargets.ReviewCondePetieStory",
+                    "NavigationRuntime.Tick|NativeFieldTargets.ReviewBlackMageVillage",
+                    "NativeFieldTargets.Read|NativeFieldTargets.ReadFossilRooVine",
+                    "NativeFieldTargets.ReadFossilRooClimbing|EIcon.get_NavigationPresentedUid",
+                    "BubbleUI.AnnounceInteractionBubble|NativeFieldTargets.FossilRooDismountPrompt",
+                    "NativeFieldTargets.FossilRooDismountPrompt|FossilRooStory.DismountPrompt",
+                    "NativeFieldTargets.ReadBackgroundObject|NativeFieldTargets.ClearFossilFlowerApproaches",
+                    "NativeFieldTargets.ReadBackgroundTouchReadiness|NativeFieldTargets.ReadPresentedStoryPrompt",
+                    "NativeFieldGeometry.ReadAvailable|FossilRooBoardingRoutes.ReviewGeometry",
+                    "NativeFieldGeometry.ReadAvailable|FossilRooWalkways.ReviewGeometry",
+                    "NativeFieldGeometry.ReadAvailable|CondePetiePassages.ReviewGeometry",
+                    "FieldRoutePlanner.Plan|FossilRooWalkways.IntermediateRadius",
+                    "FieldRoutePlanner.Plan|CondePetiePassages.ReviewRoute",
+                    "NativeFieldMovement.CheckLiveGate|FossilRooBoardingRoutes.RadiusChanged",
                     "NativeStoryTargets.CurrentPositionGoal|NativeStoryTargets.AlexandriaHallStairs",
                     "NativeStoryTargets.AlexandriaHallStairs|NativeFieldTargets.CurrentBgiHash",
                     "NativeAlexandriaRescueBridge.TryAppend|NativeFieldTargets.StorySurfacePresented",
@@ -165,7 +179,10 @@ namespace FF9Access.Tests
                             required.Remove(name+"."+methodName+"|"+call);
                             required.Remove(owner+"|"+call);
                             if(owner=="NativeTelescopeCue" && call=="FieldHUD.IsDisplayTelescopeHUD")throw new Exception("Telescope guidance depends on the mobile-only overlay");
-                            if(!readers.Contains(owner))continue;
+                            bool visibleFieldAdapter = owner == "NativeFieldTargets" &&
+                                (methodName.Contains("FossilRoo") ||
+                                 methodName.Contains("ReviewBlackMageVillage") || methodName == "CondeWatchmenBlockPassage");
+                            if(!readers.Contains(owner) && !visibleFieldAdapter)continue;
                             if(call=="EventEngine.Request" || call.StartsWith("EventInput.") || call.StartsWith("ETb.") || call.StartsWith("Input.") || call.StartsWith("UIManager.set_") || call.StartsWith("FieldWrite.Obj.") || call.StartsWith("FieldWrite.Actor.") || call.StartsWith("FieldWrite.PosObj.") || call.StartsWith("FieldWrite.EventEngine.") || call=="GC.Collect" || call.StartsWith("Thread.") || call.StartsWith("ThreadPool.") || call.StartsWith("File."))
                                 throw new Exception("Guide adapter changes native control/state or performs blocking work: "+owner+"."+methodName+" -> "+call);
                             if(owner=="NativeNumericDialogs" && (call.StartsWith("ff9item.") || call.StartsWith("FF9Item.") || call.StartsWith("FieldRead.ETb.")))throw new Exception("Numeric reader bypasses the displayed parser: "+call);

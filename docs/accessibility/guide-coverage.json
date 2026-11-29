@@ -681,7 +681,7 @@
     },
     {
       "path": "Assembly-CSharp/Global/Bubble/BubbleUI.cs",
-      "sha256": "46e09437075723f9b4cc362cf82914db68c256f45bf7987f7c6f9cfe9440e2ea"
+      "sha256": "af2ec627647c3a170d551b4a502031081ecf54a617ff40379938ea1cb0bb837e"
     },
     {
       "path": "Assembly-CSharp/Global/EIcon.cs",
@@ -789,7 +789,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/StoryPrerequisiteCatalog.cs",
-      "sha256": "acb135788fb508deb38c1f3a612de270990a36aac6823eb45a38e4fa25231680"
+      "sha256": "3e5f9bd3417d9e06a6c0ee2ce1f11185c1a8ef8e1ce209996c84f9d4f00ae967"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/StoryPrerequisiteData.cs",
@@ -865,7 +865,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldExitDestinations.cs",
-      "sha256": "9d17729907f3e56da95475d6c8a655347c2afab07db4992d54d401aecad7fc39"
+      "sha256": "7447de8db5fb33d7a21f6ac0afad7948733e0306638b0ca2f1ce12e8419fa979"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/ScriptStoryAnalyzer.cs",
@@ -917,7 +917,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldRoutePlanner.cs",
-      "sha256": "018f01a469c7df1a5266fd1bae20b9bf3b643e3d9701cabd25796a48cd51a962"
+      "sha256": "90c4f4ec7ebd3c65b77595373b10e09ebacdfb2d2372611f3624da2425f47204"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldRoutePlanner.cs",
@@ -929,7 +929,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldExitDestinations.cs",
-      "sha256": "9d17729907f3e56da95475d6c8a655347c2afab07db4992d54d401aecad7fc39"
+      "sha256": "7447de8db5fb33d7a21f6ac0afad7948733e0306638b0ca2f1ce12e8419fa979"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/SummitCableCarAisle.cs",
@@ -985,7 +985,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "152aa89843643bc6b3968ded22a1817aeeab70f0bc038238cbf5eea0a11ee6c8"
+      "sha256": "d97515f354872f2d10169354dd067802ace915d4f09f9bcbf6b97dec6f74626a"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationInput.cs",
@@ -1013,7 +1013,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/NavigationCoordinator.cs",
-      "sha256": "ad5e0a30e75820c4b287f41e03bc077a571cba26289f7d23624ea6fe1f470ee6"
+      "sha256": "37883440d8f5c137d1257783e801dc579970aa1d3a042f4495a5b08b7b3adf6d"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldVisibleLabels.cs",
@@ -1029,7 +1029,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeStoryPrerequisites.cs",
-      "sha256": "4ac7743bbaac3be85b03817e33de76c8b3655fb2d7a240ec5deb71802abb50f6"
+      "sha256": "529bdd1551b527cc784318f51ede14680f5925c3cb90991c240dfe6eeafbe1d5"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldTouchReadiness.cs",
@@ -1041,7 +1041,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldTargets.cs",
-      "sha256": "b5d1731814cd02eaee367bb1057ce257e82882a054a26c612e0086b4967cc13e"
+      "sha256": "b7433ca21eaf94c09079e826b52343bac03260710377309fd0cdbbd1aa290ef2"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeTrenoLadders.cs",
@@ -1049,7 +1049,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeReviewedStoryPrompts.cs",
-      "sha256": "5be8b7511be238ce5b38b4047b9d3884f6688f9743b8c9a9b3973cdf9f9c85c5"
+      "sha256": "74186f7ced78e25fac28d10ce10ad4a6046a617df3492df1228439d745a11fa3"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeCleyraTrunkPassages.cs",
@@ -1057,7 +1057,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeStoryTargets.cs",
-      "sha256": "84682f640c589108ed0b7f34264248ef4ca0f651eeccd85519cadef440d5ef7d"
+      "sha256": "5a9c75cfd14d42d1d30a1d98ec54e447a6a738250a02dee08a885df904a96ca6"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldActorInteractions.cs",
@@ -1085,7 +1085,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "152aa89843643bc6b3968ded22a1817aeeab70f0bc038238cbf5eea0a11ee6c8"
+      "sha256": "d97515f354872f2d10169354dd067802ace915d4f09f9bcbf6b97dec6f74626a"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/CleyraReturnRoutes.cs",
@@ -1094,6 +1094,42 @@
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeRedRoseStory.cs",
       "sha256": "fed641d07c6ee7b442203184cf029576fbac38e90b85ec59a32cc15a9b3ce965"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FossilRooStory.cs",
+      "sha256": "21199f1bd69ed1bee6a8bf8bcde6782b558a1b66cf08e6f62d56af5befd7b72a"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FossilRooBoardingRoutes.cs",
+      "sha256": "8d20a4e941df4798a961f8d91a34d67648dfe5d52509a74490fa23778af9e49b"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FossilRooWalkways.cs",
+      "sha256": "c53b5f8d23e74dd52ede80d28807fbb07ece2e96b1e832070c2047125de150e8"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFossilRooVines.cs",
+      "sha256": "6c6ea79ec28aa0981b0a3fc7a41be58ec25a23097c8cd7dd098932ad5a92651c"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldBackgroundObjects.cs",
+      "sha256": "f5132e0b03e8ca65ec638f817c8a73024da3431eecc98a531305f095f166d41e"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/CondePetiePassages.cs",
+      "sha256": "f037f91f8b15bfb89c377585706b334fd1aa83accfc7c72f4426c6bce634381b"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeCondePetie.cs",
+      "sha256": "4df6cb24905ce66c0dc588358c6c5cef4fb15d087671d6747b47108af766059d"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/BlackMageVillageRoutes.cs",
+      "sha256": "1019463ade9ea4da1af6d6733363ea0d538112dcae0056694c758814f7bdeb11"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeBlackMageVillage.cs",
+      "sha256": "f4748a98dc11ee1fe963f0c5b487e2ebb0f1c0983ed7829003d28339f02ed1e3"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/BurmeciaStatuePassage.cs",
@@ -1117,15 +1153,15 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "a9fe2953e45b2566ca9fd1797f798920c5efb9975911f9fe18379f80427b77cd"
+      "sha256": "d636000964931940737d28ff8fbf76099fc55deb2fab304eac874d63769fd64b"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",
-      "sha256": "95eb55e48d4d90fee459a8524dc52cd840bb020b90e36bf95117f0eaa15ec74d"
+      "sha256": "3fd6d499e51f424050801a80c05b17c50776cb74d747538feda37fbb4d74c33c"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/OwnedFieldFollower.cs",
-      "sha256": "600c1bea568b952d41633bf630ee98534e222130ef848978fc1b4c0cdc4a9444"
+      "sha256": "5718994fb17cfb3b817707bd3e8659ab4c1a2deeaab98d18874670b549f035cc"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationLifecycleBridge.cs",
@@ -1181,7 +1217,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldExitRoutes.cs",
-      "sha256": "28a756eb5f6674bca280f4fbd2de78bcc85a5ce6ef909c87b1adcc19c1dd810a"
+      "sha256": "6e18c396a2e0e4bfb2047c9ee7d03a2e49f373695458420f3f0d646740a29110"
     }
   ],
   "nativeFieldIdentity": "8a1aad6c4928624e1b999279f085e45fe0d40227e47972ee13b52abd96931043",
@@ -2333,7 +2369,7 @@
       "staticStatus": "guide-order-and-native-scenes-compared",
       "runtimeCorrection": "marsh-and-fossil-route",
       "remainingGaps": [
-        "The route through Qu\u2019s Marsh uses the current forward exit until the reed approach. In Fossil Roo, current switch bits and the verified floor component choose the route step. Flowers and boarding spots use their own native prompts. Full scene transitions, puzzle inputs, controller and speech still need live validation."
+        "The route through Qu\u2019s Marsh uses the current forward exit until the reed approach. Fossil Roo follows the current switch positions, boarding routes, and reachable ledges. Climbing and dismounting use the original vine prompts and player controls. Full scene transitions, puzzle inputs, controller and speech still need live validation."
       ],
       "fullyAccessibleProven": false,
       "liveValidated": false
@@ -2375,9 +2411,9 @@
         6130
       ],
       "staticStatus": "guide-order-and-native-scenes-compared",
-      "runtimeCorrection": null,
+      "runtimeCorrection": "conde-petie-first-visit",
       "remainingGaps": [
-        "Do not route to the blocked mountain exit before the village lead. Optional shops, ATE collection and marsh visits remain separate."
+        "Story uses the shrine, the item shop, and the forest handoff during the first visit. The upper and lower corridor doors have distinct labels. The watchmen announcement follows the visible guards and the closed native passage. Full scene transitions, puzzle inputs, controller and speech still need live validation."
       ],
       "fullyAccessibleProven": false,
       "liveValidated": false
@@ -2417,9 +2453,9 @@
         6212
       ],
       "staticStatus": "guide-order-and-native-scenes-compared",
-      "runtimeCorrection": null,
+      "runtimeCorrection": "black-mage-village-first-visit",
       "remainingGaps": [
-        "The guide heading is unusual; native area is Black Mage Village/Dead Forest, not a runtime location rename. Owl puzzle state and mandatory village conversations need native guard checks; optional ATE ordering is not a mandatory story checklist."
+        "Story and exits can lead to the item shop\u2019s walk-through passage from the Alley side before the Inn. The original door uses its required facing. Visiting the Inn follows the current speaker and native Rest choice. Full scene transitions, puzzle inputs, controller and speech still need live validation."
       ],
       "fullyAccessibleProven": false,
       "liveValidated": false

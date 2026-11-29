@@ -577,12 +577,13 @@ public class BubbleUI : Singleton<BubbleUI>
 
             // Determine what the interaction is based on flag combination
             string announcement = "";
-            string bridgePrompt = hasExclamation
+            string actionPrompt = hasExclamation
                 ? Memoria.Accessibility.Navigation.NativeAlexandriaRescueBridge.Prompt(EIcon.NavigationScriptIconUid)
+                    ?? Memoria.Accessibility.Navigation.NativeFieldTargets.FossilRooDismountPrompt(EIcon.NavigationScriptIconUid)
                 : null;
             if (hasExclamation)
             {
-                announcement = bridgePrompt ?? "Interact";
+                announcement = actionPrompt ?? "Interact";
             }
             else if (hasQuestion)
             {
@@ -602,7 +603,7 @@ public class BubbleUI : Singleton<BubbleUI>
             }
 
             // Announce via screen reader
-            Memoria.ScreenReader.ScreenReaderManager.Instance.Speak(announcement, interrupt: bridgePrompt != null);
+            Memoria.ScreenReader.ScreenReaderManager.Instance.Speak(announcement, interrupt: actionPrompt != null);
 
             // Also log for debugging
             Log.Message("[BubbleUI] Interaction available: " + announcement);

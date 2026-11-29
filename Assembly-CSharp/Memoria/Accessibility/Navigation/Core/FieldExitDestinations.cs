@@ -40,6 +40,7 @@ namespace Memoria.Accessibility.Navigation
             case 1224: return sid==7 && hash=="2a80aeaddc48caacc590e60effdf6ea868428f553ce072b6ae96304b89f531bd";
             case 1302: return sid==12 && hash=="cc9171c8d4949cb580c3daad8b8cc7e8aad2d370cc6ad0866ee6580942af4c44";
             case 1305: return sid==14 && hash=="4b1bf936225fb3dd9b21af833e9643538bba38383d00fa307474664d69b3bf60";
+            case 1460: return BlackMageVillageRoutes.InnDoor(field, sid, uid, hash);
             case 2102: return sid==9 && hash=="b5bc9cb45d89eeed1d2c50168644510372700fc934335b89effe3bfa2d8e7b47";
             case 2105: return sid==16 && hash=="bb5c9c5b8e705e94c7d882223c95382a2e5547af1487a16626734865d7d9198f";
             case 2170: return sid==7 && hash=="24c2f539b0f08c00d957cefd8fcd65509016f4dadd82c387c45a251bc49239ac";

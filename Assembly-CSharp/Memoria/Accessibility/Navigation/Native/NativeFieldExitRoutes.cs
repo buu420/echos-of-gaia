@@ -105,7 +105,8 @@ namespace Memoria.Accessibility.Navigation
                     int arrival=route.Continuation?.Arrival(group.Key)??group.Key;
                     int? entrance;string name=arrival==group.Key && screens.TryGetValue(group.Key,out entrance) && entrance.HasValue
                         ?NativeFieldAreaNames.Screen(group.Key,entrance.Value):null;
-                    route.Names[group.Key] = TrenoShopDestination(field, quad, hash, arrival) ??
+                    route.Names[group.Key] = CondeCorridorPassage(context, quad, hash, arrival) ??
+                        TrenoShopDestination(field, quad, hash, arrival) ??
                         name ?? FieldExitNames.Destination(arrival, NativeFieldAreaNames.Destination);
                 }
             }catch(Exception exception){route.Approaches.Clear();route.Names.Clear();route.Prompted.Clear();route.Menu=new NavigationPoint[0];route.MenuApproaches.Clear();route.Buttons.Clear();route.MenuButtons=0;if(_cueLogs.Add("exit-route:"+exception.GetType().Name))Memoria.Prime.Log.Message("[FF9Access] Exit destination proof unavailable: {0}",exception.Message);}

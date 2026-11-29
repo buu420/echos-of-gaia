@@ -153,6 +153,8 @@ namespace Memoria.Accessibility.Navigation
                 bool quadIcon = presentedUid == quad.uid;
                 var trenoLadder = ReadTrenoLadder(context, engine, field, player, quad, ref currentGeometry, ref geometryRead);
                 if (trenoLadder != null) { result.Add(trenoLadder); continue; }
+                var fossilVine = ReadFossilRooVine(context, engine, field, player, quad, ref currentGeometry, ref geometryRead);
+                if (fossilVine != null) { result.Add(fossilVine); continue; }
                 bool directExit=ContainsJump(touch);
                 if(FindBackgroundTouchCue(context,quad)!=null) {
                     var touchCue=ReadBackgroundObject(context,engine,field,player,quad,ref currentGeometry,ref geometryRead);

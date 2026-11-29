@@ -28,10 +28,14 @@ namespace Memoria.Accessibility.Navigation
                 if(row==null || row.GroundCue && quad.sid!=quad.uid)return null;
                 var polygon=new NavigationPoint[quad.n];Vector3 center=Vector3.zero;
                 for(int i=0;i<quad.n;i++){var p=quad.q[i].Vector3Val;polygon[i]=Point(p);center+=p;}center/=quad.n;
+                bool queuedFossilPrompt = IsFossilBoardingPrompt(context, row) && quad.uid == quad.sid &&
+                    IsQueuedStockQuadPush(engine, quad);
                 var live=new FieldBackgroundPresence{CanControl=context.CanControl,
                     SceneMatches=Fingerprint(field.scene.ebgBin)==row.Background && CurrentBgiHash(field)==row.Walkmesh,
                     CameraMatches=Array.IndexOf(row.Cameras,field.camIdx)>=0,ArtOnScreen=row.GroundCue || StorySurfacePresented(field,Point(center)),
-                    RegionLevel=quad.level,RegionTalkable=row.TouchCue?EventCollision.NavigationCanTriggerQuad(player,quad):NativeFieldTalkability.IsTalkable(quad),
+                    RegionLevel=queuedFossilPrompt?7:quad.level,
+                    RegionTalkable=row.TouchCue?EventCollision.NavigationCanTriggerQuad(player,quad):
+                        queuedFossilPrompt || NativeFieldTalkability.IsTalkable(quad),
                     MapTalkPermitted=row.TouchCue || FieldInteractionBindings.QuadTalkPermitted(map,quad.sid),Approaches=1};
                 if(row.LandmarkSid>=0)live.LandmarkRendered=RenderedLandmark(engine,field,row);
                 if(row.GroundCue)live.CurrentGroundCue=EIcon.NavigationPresentedUid==quad.uid ||
@@ -54,6 +58,8 @@ namespace Memoria.Accessibility.Navigation
                 approaches.Sort((a,b)=>NavigationPoint.Distance(context.Position,a).CompareTo(NavigationPoint.Distance(context.Position,b)));
                 var position=row.GroundCue?approaches[0]:Point(center);var support=geometry.At(position);
                 if(support!=null)position=new NavigationPoint(position.X,support.Height(position),position.Z);
+                if (map >= 1408 && map <= 1410 && row.RegionSid == 8 && row.LandmarkModel == 537)
+                    ClearFossilFlowerApproaches(engine, player, geometry.Radius, approaches);
                 var observation=new FieldTargetObservation{Id=new TargetIdentity(TargetKind.FieldActor,context.LogicalMapKey,quad.uid),
                     NativePresentationIdentity=System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(quad),Position=position,Visible=true,
                     ShowsIcon=EIcon.NavigationPresentedUid==quad.uid && OnScreen(field,Vector(context.Position)),HasInteraction=true,
@@ -66,6 +72,25 @@ namespace Memoria.Accessibility.Navigation
                 return observation;
             }catch(Exception exception){Memoria.Prime.Log.Message("[FF9Access] Background object unavailable: {0}",exception.Message);return null;}
         }
+
+        private static void ClearFossilFlowerApproaches(EventEngine engine, Actor player, float bodyRadius,
+            List<NavigationPoint> approaches)
+        {
+            float stopMargin = FieldAnalogMovement.ArrivalRadius(bodyRadius, 1) + 2;
+            for (int uid = 4; uid <= 6; uid++)
+            {
+                var plant = engine.GetObjUID(uid) as Actor;
+                if (plant == null || plant.sid != uid || plant.model != 537 || (plant.flags & EventEngine.flagShow) == 0)
+                    continue;
+                // WalkMesh.Collision still sees these actors when their own walkmesh is off.
+                if ((player.flags & 4) != 0 && (plant.flags & 2) != 0)
+                    continue;
+                var center = new NavigationPoint(plant.pos[0], plant.pos[1], plant.pos[2]);
+                float clearance = Math.Max(bodyRadius, 4 * player.collRad) + 4 * plant.collRad + stopMargin;
+                approaches.RemoveAll(point => Math.Abs(point.Y - center.Y) < 400 &&
+                    FieldGeometrySnapshot.Horizontal(point, center) < clearance);
+            }
+        }
         internal static FieldBackgroundObject FindBackgroundTouchCue(NavigationContext context,Quad quad)
         {
             int map=FF9StateSystem.Common.FF9.fldMapNo;
@@ -75,8 +100,26 @@ namespace Memoria.Accessibility.Navigation
             var row=FieldBackgroundObjects.Find(map,context.LogicalMapKey.Substring(prefix.Length),quad.sid,Fingerprint(quad.ebData));
             return row!=null && row.TouchCue && quad.uid==quad.sid?row:null;
         }
+        private static bool IsFossilBoardingPrompt(NavigationContext context, FieldBackgroundObject row)
+        {
+            return row != null && row.GroundCue && row.Field >= 1408 && row.Field <= 1410 &&
+                (row.RegionSid == 7 || row.RegionSid == 8) && context.StoryProgress >= 5900 && context.StoryProgress < 5990;
+        }
+
         internal static InteractionReadiness ReadBackgroundTouchReadiness(NavigationContext context,EventEngine engine,Actor player,Quad quad)
         {
+            int map = FF9StateSystem.Common.FF9.fldMapNo;
+            string prefix = "field:" + map + ":";
+            if (map >= 1408 && map <= 1410 && context != null && quad != null && quad.uid == quad.sid && quad.ebData != null &&
+                context.LogicalMapKey != null && context.LogicalMapKey.StartsWith(prefix, StringComparison.Ordinal))
+            {
+                var fossil = FieldBackgroundObjects.Find(map, context.LogicalMapKey.Substring(prefix.Length), quad.sid, Fingerprint(quad.ebData));
+                var stockField = player?.fieldMapActorController?.fieldMap;
+                if (IsFossilBoardingPrompt(context, fossil) && stockField?.scene?.ebgBin != null &&
+                    Fingerprint(stockField.scene.ebgBin) == fossil.Background && CurrentBgiHash(stockField) == fossil.Walkmesh &&
+                    Array.IndexOf(fossil.Cameras, stockField.camIdx) >= 0)
+                    return ReadPresentedStoryPrompt(engine, player, quad, null, waitForTouch: true);
+            }
             var row=FindBackgroundTouchCue(context,quad);
             if(row==null || player==null || player.fieldMapActorController==null)return null;
             var field=player.fieldMapActorController.fieldMap;

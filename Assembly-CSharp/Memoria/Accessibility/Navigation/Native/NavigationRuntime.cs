@@ -62,8 +62,9 @@ namespace Memoria.Accessibility.Navigation
                 NativeFieldTargets.ReviewChestJumps(context, catalog);
                 NativeFieldTargets.ReviewDaliCrateChest(context, catalog);
                 bool cleyraTrunk = NativeFieldTargets.ReviewCleyraTrunkPassages(context, catalog);
+                bool blackMageVillage = NativeFieldTargets.ReviewBlackMageVillage(context, catalog);
                 NativeFieldExitCues.Tick(context,catalog);
-                if (!cleyraTrunk && !NativeBurmeciaUptown.Review(context, catalog) && !NativeFieldTargets.ReviewTrenoLadders(context, catalog) &&
+                if (!cleyraTrunk && !blackMageVillage && !NativeBurmeciaUptown.Review(context, catalog) && !NativeFieldTargets.ReviewTrenoLadders(context, catalog) &&
                     !NativeOpeningPositionTargets.TryAppend(context, catalog))
                     NativeStoryTargets.Append(context, catalog);
                 var movement=ReadMovement(context,catalog);
@@ -199,7 +200,7 @@ namespace Memoria.Accessibility.Navigation
                     result.Outcome=outcome.Outcome==WorldOutcome.Moving?MovementOutcome.Moving:outcome.Outcome==WorldOutcome.TargetMoved?MovementOutcome.TargetMoved:outcome.Outcome==WorldOutcome.ReadyToInteract?MovementOutcome.ReadyToInteract:outcome.Outcome==WorldOutcome.ApproachReached || outcome.Outcome==WorldOutcome.Arrived?MovementOutcome.ApproachReached:outcome.Outcome==WorldOutcome.Interrupted?MovementOutcome.Interrupted:MovementOutcome.Unavailable;
                 }else {
                     var outcome=NativeFieldMovement.ReadOutcome(context,fresh);result.Reason=outcome.Reason;result.Evidence=outcome.Evidence;
-                    result.Outcome=outcome.Outcome==FieldOutcome.Moving?MovementOutcome.Moving:outcome.Outcome==FieldOutcome.ReadyToInteract?MovementOutcome.ReadyToInteract:outcome.Outcome==FieldOutcome.TurnNeeded?MovementOutcome.TurnNeeded:outcome.Outcome==FieldOutcome.ArrivedExit?MovementOutcome.ArrivedExit:outcome.Outcome==FieldOutcome.ApproachReached?MovementOutcome.ApproachReached:outcome.Outcome==FieldOutcome.Interrupted?MovementOutcome.Interrupted:MovementOutcome.Unavailable;
+                    result.Outcome=outcome.Outcome==FieldOutcome.Moving?MovementOutcome.Moving:outcome.Outcome==FieldOutcome.ReadyToInteract?MovementOutcome.ReadyToInteract:outcome.Outcome==FieldOutcome.TurnNeeded?MovementOutcome.TurnNeeded:outcome.Outcome==FieldOutcome.ArrivedExit?MovementOutcome.ArrivedExit:outcome.Outcome==FieldOutcome.ApproachReached?MovementOutcome.ApproachReached:outcome.Outcome==FieldOutcome.Interrupted?MovementOutcome.Interrupted:outcome.Outcome==FieldOutcome.RouteChanged?MovementOutcome.RouteChanged:MovementOutcome.Unavailable;
                 }
             }
             if(_route.Success && _route.Waypoints.Length>0) {

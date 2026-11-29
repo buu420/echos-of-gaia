@@ -20,6 +20,13 @@ namespace Memoria.Accessibility.Navigation
             var start=geometry.Find(geometry.ActiveTriangle);if(!geometry.Permitted(start) || !start.Contains(context.Position))start=geometry.At(context.Position);
             if(start==null){failure.Failure=RouteFailure.StartOutsideMesh;return failure;}
             var candidates=FieldTargetApproaches.Prepare(context,target,geometry,preferClearance:true);
+            var condePassage = CondePetiePassages.ReviewRoute(context, target, geometry, candidates, (origin, ends) =>
+            {
+                var support = origin.Equals(context.Position) ? start : geometry.At(origin);
+                var rejected = new RoutePlan { Failure = RouteFailure.UnsafeSegment };
+                return support == null ? rejected : PlanFrom(context, target, geometry, support, origin, ends, rejected, cancelled);
+            });
+            if (condePassage != null) return condePassage;
             Dictionary<NavigationPoint,NavigationPoint> stagedEntries=null;
             if(target.RequireInwardApproach) {
                 stagedEntries=FieldExitInwardApproaches.Create(target.InteractionRegion,candidates,geometry,cancelled,target);
@@ -81,6 +88,12 @@ namespace Memoria.Accessibility.Navigation
                         Math.Max(CleyraTrunkRoutes.IntermediateRadius(target, geometry, route),
                             Math.Max(CleyraReturnRoutes.IntermediateRadius(context, geometry, route),
                                 PinnacleRocksWalkways.IntermediateArrivalRadius(context.LogicalMapKey, geometry, route))));
+                route.FieldIntermediateArrivalRadius = Math.Max(route.FieldIntermediateArrivalRadius,
+                    CondePetiePassages.IntermediateRadius(context.LogicalMapKey, geometry, route));
+                route.FieldIntermediateArrivalRadius = Math.Max(route.FieldIntermediateArrivalRadius,
+                    FossilRooBoardingRoutes.IntermediateRadius(context, target, geometry, route));
+                route.FieldIntermediateArrivalRadius = Math.Max(route.FieldIntermediateArrivalRadius,
+                    FossilRooWalkways.IntermediateRadius(context, target, geometry, route));
                 // Wall forces offset the intermediate bends in these Treno passages.
                 // The final threshold and the live controller's body radius stay exact.
                 if (geometry.Radius == 120 && target.PhysicalIdentity.Kind == TargetKind.FieldExit)

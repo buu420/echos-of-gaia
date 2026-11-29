@@ -58,6 +58,7 @@ namespace Memoria.Accessibility.Navigation
                     case MovementOutcome.ArrivedExit:signal=NavigationSignal.Arrived;update.Messages.Add("Selected exit reached.");break;
                     case MovementOutcome.Interrupted:signal=NavigationSignal.RouteFailed;update.Messages.Add("Automatic movement stopped. "+InterruptionReason(movement.Reason));break;
                     case MovementOutcome.TargetMoved:signal=NavigationSignal.StartAutomatic;update.RouteOperation=RouteOperation.ReplanAutomatic;update.Messages.Add((update.Selected!=null && update.Selected.Id.Kind==TargetKind.Vehicle?"Vehicle":"Target")+" moved. Finding a fresh approach.");break;
+                    case MovementOutcome.RouteChanged:signal=NavigationSignal.StartAutomatic;update.RouteOperation=RouteOperation.ReplanAutomatic;break;
                     case MovementOutcome.Unavailable:signal=NavigationSignal.RouteFailed;update.Messages.Add("Automatic route unavailable: "+(movement.Evidence??"native route could not be established")+".");break;
                 }
                 if(signal!=NavigationSignal.None)Merge(ref decision,Session.Update(context,signal));

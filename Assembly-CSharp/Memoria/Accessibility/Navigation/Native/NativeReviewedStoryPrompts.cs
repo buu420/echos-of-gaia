@@ -93,7 +93,7 @@ namespace Memoria.Accessibility.Navigation
                     ReviewedPromptScene(context, engine, field, player, prompt.PlayerUid, prompt.PlayerScript, prompt.Mesh, prompt.Background, prompt.PlayerModel))
                     return prompt;
             }
-            return null;
+            return FindFossilRooVinePrompt(context, engine, field, player, quad);
         }
 
         private static bool PresentedStoryPrompt(Quad quad, BubbleUI.IconType icon = BubbleUI.IconType.Exclamation)
@@ -107,7 +107,7 @@ namespace Memoria.Accessibility.Navigation
         {
             var controller = player.fieldMapActorController;
             int triangle = controller.activeTri;
-            if (Array.IndexOf(support, triangle) < 0 && (alternate == null || Array.IndexOf(alternate, triangle) < 0))
+            if (support != null && Array.IndexOf(support, triangle) < 0 && (alternate == null || Array.IndexOf(alternate, triangle) < 0))
                 return new InteractionReadiness();
             if (!engine.NavigationContainsQuad(quad, controller.curPos.x, controller.curPos.z))
                 return new InteractionReadiness();

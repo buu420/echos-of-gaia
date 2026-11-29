@@ -16,6 +16,7 @@ namespace Memoria.Accessibility.Navigation
         private static string _geometryMap;
         private static int _geometryNativeMap;
         private static bool _geometryReviewCleyraReturn;
+        private static bool _geometryReviewFossilBoarding;
 
         public static void CaptureInterruption(NavigationContext context,NavigationTarget target,RoutePlan route,FieldMovementCapture movement)
         {
@@ -114,10 +115,11 @@ namespace Memoria.Accessibility.Navigation
                 AttributeMask = bgi.attributeMask, BlockedAttributes = blocked
             };
             bool reviewCleyraReturn = (map == 1101 || map == 1105) && CleyraReturnRoutes.IsInScope(context);
+            bool reviewFossilBoarding = map >= 1408 && map <= 1410 && FossilRooBoardingRoutes.IsInScope(context, radius);
             // Player support changes while walking even when the geometry is stable.
             // Return a fresh view, with the previously detached triangles and route identity.
             if (_geometry != null && _geometryNativeMap == map && _geometryMap == context.LogicalMapKey && _geometry.Generation == result.Generation &&
-                _geometryReviewCleyraReturn == reviewCleyraReturn &&
+                _geometryReviewCleyraReturn == reviewCleyraReturn && _geometryReviewFossilBoarding == reviewFossilBoarding &&
                 _geometry.Radius == result.Radius && _geometry.AttributeMask == result.AttributeMask &&
                 _geometry.BlockedAttributes == result.BlockedAttributes && MatchesTriangles(bgi, runtimeTriangles, _geometry.Triangles))
             {
@@ -163,14 +165,21 @@ namespace Memoria.Accessibility.Navigation
             CleyraTrunkRoutes.ReviewGeometry(context.LogicalMapKey, result);
             if (reviewCleyraReturn)
                 CleyraReturnRoutes.ReviewGeometry(context, NativeFieldTargets.CurrentBgiHash(field), result);
+            if (reviewFossilBoarding)
+                FossilRooBoardingRoutes.ReviewGeometry(context, NativeFieldTargets.CurrentBgiHash(field), result);
             if (map == 1252 || map == 1254)
                 PinnacleRocksWalkways.Review(map, NativeFieldTargets.CurrentBgiHash(field), result);
+            if (map == 1501 || map == 1509)
+                CondePetiePassages.ReviewGeometry(context.LogicalMapKey, NativeFieldTargets.CurrentBgiHash(field), result);
+            if (map == 1418 || map == 1419)
+                FossilRooWalkways.ReviewGeometry(map, NativeFieldTargets.CurrentBgiHash(field), result);
             BurmeciaStatuePassage.ReviewGeometry(context.LogicalMapKey, result);
             // Projection camera is presentation state, not movement geometry.
             result.Fingerprint = FieldNativeGeometryContract.Fingerprint(context.LogicalMapKey, result);
             _geometryMap = context.LogicalMapKey;
             _geometryNativeMap = map;
             _geometryReviewCleyraReturn = reviewCleyraReturn;
+            _geometryReviewFossilBoarding = reviewFossilBoarding;
             _geometry = result;
             return result;
         }

@@ -9,6 +9,7 @@ namespace Memoria.Accessibility.Navigation
         private static FieldMovementOutcome _interruption;
         private static RoutePlan _route;
         private static float _promptDeadline;
+        private static float _plannedBodyRadius;
         public static event System.Action ExitReached;
         public static NavigationPoint? CurrentWaypoint()
         {
@@ -38,6 +39,7 @@ namespace Memoria.Accessibility.Navigation
                 _generation = context.Generation;
                 _interruption = null;
                 _promptDeadline = 0;
+                _plannedBodyRadius = player.fieldMapActorController.radius;
             }
             return result;
         }
@@ -67,8 +69,14 @@ namespace Memoria.Accessibility.Navigation
             if (!context.CanControl || !context.Foreground || _generation != context.Generation || controller.originalActor.uid != context.PlayerIdentity || controller.originalActor.state != EventEngine.stateRunning)
                 ReleaseCurrent(StopReason.UnknownContext);
             else {
-                var geometry=NativeFieldGeometry.Read(context);
-                if(geometry==null || _route==null || geometry.Fingerprint!=_route.GeometryFingerprint){ReleaseCurrent(StopReason.PathInvalid);_interruption=new FieldMovementOutcome{Outcome=FieldOutcome.Interrupted,Reason=StopReason.PathInvalid,Evidence="Current field walkmesh changed"};}
+                var geometry = NativeFieldGeometry.Read(context);
+                if (geometry != null && _route != null && geometry.Fingerprint == _route.GeometryFingerprint) return;
+                bool radiusChanged = geometry != null && _route != null &&
+                    FossilRooBoardingRoutes.RadiusChanged(context, _target, geometry, _plannedBodyRadius, _route.GeometryFingerprint);
+                ReleaseCurrent(StopReason.PathInvalid);
+                _interruption = radiusChanged
+                    ? new FieldMovementOutcome { Outcome = FieldOutcome.RouteChanged, Evidence = "The gargant trail changed the native movement radius" }
+                    : new FieldMovementOutcome { Outcome = FieldOutcome.Interrupted, Reason = StopReason.PathInvalid, Evidence = "Current field walkmesh changed" };
             }
         }
         public static void OnManualClick(FieldMapActorController controller)

@@ -23,6 +23,8 @@ namespace Memoria.Accessibility.Navigation
                 evidence.ActiveTriangle=player.fieldMapActorController.activeTri;
                 var rule=Catalog.Field(field);
                 if((rule.Kind==StoryPrerequisiteKind.FossilJunction || rule.Kind==StoryPrerequisiteKind.FossilBoarding) && engine.fieldmap!=null)evidence.BgiHash=NativeFieldTargets.CurrentBgiHash(engine.fieldmap);
+                if(field==1420)
+                    evidence.FossilVineDismount=NativeFieldTargets.ReadFossilRooClimbing(context,engine,player);
                 if(rule.Kind==StoryPrerequisiteKind.Pinnacle)
                     evidence.PinnacleRoute=flags=>NativePinnacleRocks.NextStoryStep(context,targets,player,field,flags);
                 evidence.GlobalByte=index=>Byte(FF9StateSystem.EventState.gEventGlobal,index);

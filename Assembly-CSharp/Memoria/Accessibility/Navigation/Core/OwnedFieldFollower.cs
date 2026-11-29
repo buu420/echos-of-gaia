@@ -2,7 +2,7 @@ using System;
 namespace Memoria.Accessibility.Navigation
 {
     public enum MovementStartResult { Started,InvalidContext,StaleRoute,Busy,Unavailable }
-    public enum FieldOutcome { Moving,ReadyToInteract,ArrivedExit,TurnNeeded,ApproachReached,Interrupted,Unavailable }
+    public enum FieldOutcome { Moving,ReadyToInteract,ArrivedExit,TurnNeeded,ApproachReached,Interrupted,Unavailable,RouteChanged }
     public sealed class InteractionReadiness
     {
         public bool InRange,SelectedCollision,Talkable,FacingWithinArc;
