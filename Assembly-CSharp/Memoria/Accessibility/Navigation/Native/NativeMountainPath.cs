@@ -172,6 +172,22 @@ namespace Memoria.Accessibility.Navigation
             return true;
         }
 
+        // The native collision pass can queue Push one frame before the exit takes
+        // control. Its live route must survive that frame, including Object detours.
+        private static bool HasQueuedMountainPathExit(NavigationContext context, EventEngine engine, FieldMap field, Actor player, Quad quad)
+        {
+            if (!context.CanControl || player == null || quad.uid != quad.sid || quad.level != 1) return false;
+            int map = FF9StateSystem.Common.FF9.fldMapNo;
+            int area = map - 1550;
+            if (area < 0 || area >= MountainScenes.Length || context.LogicalMapKey != MountainScenes[area].Map ||
+                !ReviewedStockEntry(engine.GetObjUID(0), 0, MountainScenes[area].Director) || CurrentBgiHash(field) != MountainScenes[area].Mesh)
+                return false;
+
+            return FieldExitFunctions.Possible(map, quad.sid, Fingerprint(quad.ebData), false).Length != 0 &&
+                engine.TreadQuad(player, 2) == quad && EventCollision.NavigationHasTouchFacing(player, quad) &&
+                IsQueuedStockQuadPush(engine, quad);
+        }
+
         internal static bool ReviewMountainPathStory(NavigationContext context, CatalogResult catalog)
         {
             int area = FF9StateSystem.Common.FF9.fldMapNo - 1550;

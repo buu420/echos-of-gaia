@@ -1041,7 +1041,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldTargets.cs",
-      "sha256": "15f584359098aca82af168beb09990c17d2a9c9774778ff6b9af15a6bd170594"
+      "sha256": "b659ae5a0eb1d6f659798810e2c4838871bb8625c39cfc89b8d7cffd23576e5f"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeTrenoLadders.cs",
@@ -1129,7 +1129,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeMountainPath.cs",
-      "sha256": "be28f1645e1e54c5a51808886cab9aec4a1db6cb896b6ccf8fcb6a7db21db08c"
+      "sha256": "e01ba3b35890684020526cf38361a2b1d757466314c5a8e78525d003b07ec9b6"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/MountainPathStatues.cs",
@@ -1141,7 +1141,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeMountainPathChests.cs",
-      "sha256": "11ac74c907548f590a975d28b4a9fb49711755aa13dfc5e4b71c9f8d6a5ce82c"
+      "sha256": "cf1ca746f655405f52bbbe4168aa665f6b43c8e783ef1bbfbb775ab30958f477"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/BlackMageVillageRoutes.cs",

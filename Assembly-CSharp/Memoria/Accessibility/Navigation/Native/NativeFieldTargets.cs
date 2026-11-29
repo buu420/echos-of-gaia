@@ -190,7 +190,8 @@ namespace Memoria.Accessibility.Navigation
                 if(!geometryRead && (binding.Walk || reviewed || quadIcon)){currentGeometry=NativeFieldGeometry.Read(context);geometryRead=true;}
                 ExitPresentation presentation=VisibleBoundary(context,currentGeometry,field,engine,player,quad,binding,reviewed,fingerprint);
                 bool canTrigger = EventCollision.NavigationCanTriggerQuad(player, quad) ||
-                    NativeAlexandriaRescueBridge.HasQueuedUpperStairTouch(context, engine, player, quad);
+                    NativeAlexandriaRescueBridge.HasQueuedUpperStairTouch(context, engine, player, quad) ||
+                    HasQueuedMountainPathExit(context, engine, field, player, quad);
                 if(presentation==null && quadIcon) {
                     // A talk/Confirm outcome is an interaction object until a walk-exit cue is established.
                     result.Add(PresentedPrompt(ObservedQuad(context,engine,quad,center)));

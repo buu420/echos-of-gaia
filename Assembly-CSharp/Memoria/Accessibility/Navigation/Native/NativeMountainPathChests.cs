@@ -142,7 +142,7 @@ namespace Memoria.Accessibility.Navigation
                     continue;
 
                 target.PhysicalId = identity;
-                target.Label += ". " + instruction;
+                target.Label += ". " + instruction.TrimEnd('.');
                 target.Availability = source.Availability;
                 target.Position = source.Position;
                 target.Evidence = source.Evidence;
@@ -165,7 +165,7 @@ namespace Memoria.Accessibility.Navigation
 
         private static void ExplainMountainPathPrerequisite(NavigationTarget target, string instruction)
         {
-            target.Label += ". " + instruction;
+            target.Label += ". " + instruction.TrimEnd('.');
             target.Availability = instruction;
             target.UseApprovedApproaches = true;
             target.ApproachCandidates = new NavigationPoint[0];

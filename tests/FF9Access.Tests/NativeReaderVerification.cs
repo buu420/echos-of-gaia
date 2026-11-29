@@ -49,6 +49,8 @@ namespace FF9Access.Tests
                     "NativeStoryTargets.Append|NativeFieldTargets.ReviewCondePetieWedding",
                     "NativeStoryTargets.Append|NativeFieldTargets.ReviewMountainPathStory",
                     "NativeFieldTargets.Read|NativeFieldTargets.ReadMountainPathClimb",
+                    "NativeFieldTargets.Read|NativeFieldTargets.HasQueuedMountainPathExit",
+                    "NativeFieldTargets.HasQueuedMountainPathExit|NativeFieldTargets.IsQueuedStockQuadPush",
                     "NativeFieldTargets.Read|NativeFieldTargets.ReadMountainPathStatue",
                     "NativeFieldTargets.FindReviewedStoryPrompt|NativeFieldTargets.FindMountainPathClimb",
                     "NativeInteractionProbe.Read|NativeFieldTargets.ReadMountainPathStatueReadiness",

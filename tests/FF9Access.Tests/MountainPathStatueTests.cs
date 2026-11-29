@@ -6,11 +6,11 @@ namespace FF9Access.Tests
     {
         public static void EachPickupHonorsItsOwnNativeAcquisitionBit()
         {
-            var blue = MountainPathStatues.Find("field:1550:FBG_N29_CPMP_MAP510_CM_MP0_0", 10, 10);
-            var red = MountainPathStatues.Find("field:1551:FBG_N29_CPMP_MAP511_CM_MP1_0", 9, 9);
+            var firstTrail = MountainPathStatues.Find("field:1550:FBG_N29_CPMP_MAP510_CM_MP0_0", 10, 10);
+            var upperTrail = MountainPathStatues.Find("field:1551:FBG_N29_CPMP_MAP511_CM_MP1_0", 9, 9);
             var yellow = MountainPathStatues.Find("field:1555:FBG_N29_CPMP_MAP515_CM_MP5_0", 6, 6);
             var green = MountainPathStatues.Find("field:1557:FBG_N29_CPMP_MAP517_CM_MP7_0", 5, 5);
-            var rows = new[] { blue, red, yellow, green };
+            var rows = new[] { firstTrail, upperTrail, yellow, green };
             var globals = new byte[924];
             for (int i = 0; i < rows.Length; i++)
             {
@@ -24,9 +24,9 @@ namespace FF9Access.Tests
                 TestAssert.False(statue.Exclamation(State(globals)));
                 globals[358] = 0;
             }
-            TestAssert.True(MountainPathStatues.Find(blue.Map, 9, 10) == null);
+            TestAssert.True(MountainPathStatues.Find(firstTrail.Map, 9, 10) == null);
             TestAssert.True(MountainPathStatues.Find("field:1550:modified-scene", 10, 10) == null);
-            TestAssert.False(blue.Offered(State(new byte[358])));
+            TestAssert.False(firstTrail.Offered(State(new byte[358])));
         }
 
         public static void ReturnStatueUsesItsLowerSupportAndNativeCompletionFlag()
