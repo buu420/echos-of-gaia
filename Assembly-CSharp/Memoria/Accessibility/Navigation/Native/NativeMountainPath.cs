@@ -48,7 +48,7 @@ namespace Memoria.Accessibility.Navigation
             new MountainPathScene(1557, "831e8700ac0d6161e2e2c45c6d97603a979e6b4afbf9e15708a0743bc275b4be",
                 "8aac163273b1f668ecfad50855bbe7efa18393e35bb8eb357286e27511c0b3ac",
                 "dc56917e511728777b0ab2b89b221281ffafa88ff1c6739239eeb079b1c7aa5a", 7,
-                "5c7d0019f200fb58be9d5db045b52d27f5dfd60c0aa8059536eb2ae3789ab")
+                "5c7d0019f200fb58be9d5db045b52d27f5dfd60c0aa8059536eb2ae82a3789ab")
         };
 
         private const string MountainForkLowerReturn = "32f77d6151e50ef5dbdd52bbda33beb2429aed63d7a820bec10d3cf6c0f9224d";
