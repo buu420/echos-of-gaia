@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.35 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.35)**
+**[Download 0.1.36 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.36)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,11 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.36 guides players through the second visit to Conde Petie and Mountain
+Path. Story leads from the Shrine to the high priest by the inn stairs, then
+uses the reachable trail or climb. Objects identifies visible chests and the
+four carved statues, with directions to the ledges and the return statue.
 
 0.1.35 improves Story and automatic walking in Fossil Roo, Conde Petie, and
 Black Mage Village. Fossil Roo follows the current switches and boarding
