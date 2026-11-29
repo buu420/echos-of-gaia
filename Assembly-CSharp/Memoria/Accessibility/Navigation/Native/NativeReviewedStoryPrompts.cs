@@ -93,7 +93,8 @@ namespace Memoria.Accessibility.Navigation
                     ReviewedPromptScene(context, engine, field, player, prompt.PlayerUid, prompt.PlayerScript, prompt.Mesh, prompt.Background, prompt.PlayerModel))
                     return prompt;
             }
-            return FindFossilRooVinePrompt(context, engine, field, player, quad);
+            return FindFossilRooVinePrompt(context, engine, field, player, quad) ??
+                FindMountainPathClimb(context, engine, field, player, quad);
         }
 
         private static bool PresentedStoryPrompt(Quad quad, BubbleUI.IconType icon = BubbleUI.IconType.Exclamation)

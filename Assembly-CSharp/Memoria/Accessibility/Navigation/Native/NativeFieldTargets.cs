@@ -155,6 +155,10 @@ namespace Memoria.Accessibility.Navigation
                 if (trenoLadder != null) { result.Add(trenoLadder); continue; }
                 var fossilVine = ReadFossilRooVine(context, engine, field, player, quad, ref currentGeometry, ref geometryRead);
                 if (fossilVine != null) { result.Add(fossilVine); continue; }
+                var mountainClimb = ReadMountainPathClimb(context, engine, field, player, quad, ref currentGeometry, ref geometryRead);
+                if (mountainClimb != null) { result.Add(mountainClimb); continue; }
+                var statue = ReadMountainPathStatue(context, engine, field, player, quad, ref currentGeometry, ref geometryRead);
+                if (statue != null) { result.Add(statue); continue; }
                 bool directExit=ContainsJump(touch);
                 if(FindBackgroundTouchCue(context,quad)!=null) {
                     var touchCue=ReadBackgroundObject(context,engine,field,player,quad,ref currentGeometry,ref geometryRead);

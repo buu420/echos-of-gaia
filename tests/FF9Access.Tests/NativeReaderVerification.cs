@@ -46,6 +46,16 @@ namespace FF9Access.Tests
                     "NativeStoryTargets.Append|NativeStoryPrerequisites.TryAppend",
                     "NativeStoryTargets.Append|NativeAlexandriaRescueBridge.TryAppend",
                     "NativeStoryTargets.Append|NativeFieldTargets.ReviewCondePetieStory",
+                    "NativeStoryTargets.Append|NativeFieldTargets.ReviewCondePetieWedding",
+                    "NativeStoryTargets.Append|NativeFieldTargets.ReviewMountainPathStory",
+                    "NativeFieldTargets.Read|NativeFieldTargets.ReadMountainPathClimb",
+                    "NativeFieldTargets.Read|NativeFieldTargets.ReadMountainPathStatue",
+                    "NativeFieldTargets.FindReviewedStoryPrompt|NativeFieldTargets.FindMountainPathClimb",
+                    "NativeInteractionProbe.Read|NativeFieldTargets.ReadMountainPathStatueReadiness",
+                    "NavigationRuntime.Tick|NativeFieldTargets.ReviewMountainPathExits",
+                    "NavigationRuntime.Tick|NativeFieldTargets.ReviewMountainPathChests",
+                    "NavigationRuntime.Tick|NativeFieldTargets.ReviewMountainPathStatues",
+                    "NativeFieldTargets.ReviewMountainPathStory|NativeFieldTargets.MountainPathConnected",
                     "NavigationRuntime.Tick|NativeFieldTargets.ReviewBlackMageVillage",
                     "NavigationRuntime.ReadMovement|BlackMageVillageRoutes.PassageHandoff",
                     "NativeFieldTargets.Read|NativeFieldTargets.ReadFossilRooVine",
@@ -182,6 +192,8 @@ namespace FF9Access.Tests
                             if(owner=="NativeTelescopeCue" && call=="FieldHUD.IsDisplayTelescopeHUD")throw new Exception("Telescope guidance depends on the mobile-only overlay");
                             bool visibleFieldAdapter = owner == "NativeFieldTargets" &&
                                 (methodName.Contains("FossilRoo") ||
+                                 methodName.Contains("MountainPath") || methodName.Contains("CondeWedding") ||
+                                 methodName.Contains("ReviewCondePetieWedding") ||
                                  methodName.Contains("ReviewBlackMageVillage") || methodName == "CondeWatchmenBlockPassage");
                             if(!readers.Contains(owner) && !visibleFieldAdapter)continue;
                             if(call=="EventEngine.Request" || call.StartsWith("EventInput.") || call.StartsWith("ETb.") || call.StartsWith("Input.") || call.StartsWith("UIManager.set_") || call.StartsWith("FieldWrite.Obj.") || call.StartsWith("FieldWrite.Actor.") || call.StartsWith("FieldWrite.PosObj.") || call.StartsWith("FieldWrite.EventEngine.") || call=="GC.Collect" || call.StartsWith("Thread.") || call.StartsWith("ThreadPool.") || call.StartsWith("File."))

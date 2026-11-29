@@ -97,7 +97,7 @@ namespace Memoria.Accessibility.Navigation
                 case CondeShrine:
                     if (scenario == CondeFindVivi)
                     {
-                        if (!ReviewedStockEntry(engine.GetObjUID(0), 0, "a4f7f56c065e16009e57aa023930c134da265309858a894f079b61de645facfb") ||
+                        if (!ReviewedStockEntry(engine.GetObjUID(0), 0, CondeShrineDirector) ||
                             !(engine.GetObjUID(15) is Actor vivi) || vivi.model != 8 || !ReviewedStockEntry(vivi, 15, CondeVivi))
                             return false;
                         var talk = CondeTalkTarget(catalog, 15);
@@ -123,11 +123,7 @@ namespace Memoria.Accessibility.Navigation
                         : AppendCondeExit(context, catalog, engine, 9, 1505, "aa1e410ba33f5335637e48c219f34827b29db56ae1cb7bdec9344d67ccc92e34",
                             "Climb the stairs to the shrine");
                 case CondeInn:
-                    var front = CondeExit(catalog, engine, 11, 1507, "e74b76220f7d77f4419a063aa3b1e9fd293caa5081042435248a614987b5fb51");
-                    var back = CondeExit(catalog, engine, 12, 1507, "25003df08b7764e9463b2b51242018c80a21ae07071bfbebf1693394b7d13765");
-                    if (back != null && (front == null || NavigationPoint.Distance(context.Position, back.Position) < NavigationPoint.Distance(context.Position, front.Position)))
-                        front = back;
-                    return AppendCondeStory(context, catalog, front, "Leave the inn for the stairs");
+                    return AppendCondeStory(context, catalog, CondeInnExit(context, catalog, engine), "Leave the inn for the stairs");
                 case CondeItemShop:
                     if (forest)
                         return AppendCondeExit(context, catalog, engine, 7, 1502, "d5f3d86aa8eee20fac3a3c98acec21907a9a11cad1fdad457d68c3fb5a518f68",
@@ -137,6 +133,15 @@ namespace Memoria.Accessibility.Navigation
                 default:
                     return false;
             }
+        }
+
+        private static NavigationTarget CondeInnExit(NavigationContext context, CatalogResult catalog, EventEngine engine)
+        {
+            var front = CondeExit(catalog, engine, 11, 1507, "e74b76220f7d77f4419a063aa3b1e9fd293caa5081042435248a614987b5fb51");
+            var back = CondeExit(catalog, engine, 12, 1507, "25003df08b7764e9463b2b51242018c80a21ae07071bfbebf1693394b7d13765");
+            if (back != null && (front == null || NavigationPoint.Distance(context.Position, back.Position) < NavigationPoint.Distance(context.Position, front.Position)))
+                return back;
+            return front;
         }
 
         private static NavigationTarget CondeExit(CatalogResult catalog, EventEngine engine, int uid, int destination, string hash)

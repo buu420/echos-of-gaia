@@ -61,6 +61,9 @@ namespace Memoria.Accessibility.Navigation
                 NativePinnacleRocks.ReviewTargets(context,catalog);
                 NativeFieldTargets.ReviewChestJumps(context, catalog);
                 NativeFieldTargets.ReviewDaliCrateChest(context, catalog);
+                NativeFieldTargets.ReviewMountainPathExits(context, catalog);
+                NativeFieldTargets.ReviewMountainPathChests(context, catalog);
+                NativeFieldTargets.ReviewMountainPathStatues(context, catalog);
                 bool cleyraTrunk = NativeFieldTargets.ReviewCleyraTrunkPassages(context, catalog);
                 bool blackMageVillage = NativeFieldTargets.ReviewBlackMageVillage(context, catalog);
                 NativeFieldExitCues.Tick(context,catalog);

@@ -108,6 +108,8 @@ SOURCE_FILES = [
     'Core/FossilRooStory.cs', 'Core/FossilRooBoardingRoutes.cs', 'Core/FossilRooWalkways.cs', 'Native/NativeFossilRooVines.cs',
     'Native/NativeFieldBackgroundObjects.cs',
     'Core/CondePetiePassages.cs', 'Native/NativeCondePetie.cs',
+    'Native/NativeCondePetieWedding.cs', 'Native/NativeMountainPath.cs', 'Core/MountainPathStatues.cs',
+    'Native/NativeMountainPathStatues.cs', 'Native/NativeMountainPathChests.cs',
     'Core/BlackMageVillageRoutes.cs', 'Native/NativeBlackMageVillage.cs',
     'Core/BurmeciaStatuePassage.cs', 'Core/FieldGeometry.cs', 'Core/FieldExitInwardApproaches.cs', 'Native/NativeBurmeciaUptown.cs',
     'Native/NativeInteractionProbe.cs', 'Native/NavigationRuntime.cs', 'Native/NativeFieldMovement.cs', 'Core/OwnedFieldFollower.cs',
@@ -126,6 +128,7 @@ PREREQUISITE_CHAPTERS = {
     17: ('marsh-and-fossil-route', 'The route through Qu’s Marsh uses the current forward exit until the reed approach. Fossil Roo follows the current switch positions, boarding routes, and reachable ledges. Climbing and dismounting use the original vine prompts and player controls.'),
     18: ('conde-petie-first-visit', 'Story uses the shrine, the item shop, and the forest handoff during the first visit. The upper and lower corridor doors have distinct labels. The watchmen announcement follows the visible guards and the closed native passage.'),
     19: ('black-mage-village-first-visit', 'Story and exits can lead to the item shop’s walk-through passage from the Alley side before the Inn. The original door uses its required facing. Visiting the Inn follows the current speaker and native Rest choice.'),
+    20: ('conde-petie-mountain-path', 'Story leads from the Shrine to the high priest by the inn stairs. On Mountain Path, the current ledge determines the next trail or climb. Visible chests and statues use the reachable trail or the original interaction on their ledge.'),
     33: ('palace-lamps', 'The required candle route has explicit native actions and named room transitions. In the Shadow Chamber, the current floor distinguishes a recoverable lamp change after backtracking from an unsupported position. The Cid cue reads the native timing state; audible delivery and playability have not been tested.'),
     34: ('gulug-lever', 'The presented lever remains the objective until the native completion flag changes. Pull direction and Confirm stay under player control.'),
     42: ('crystal-world-approach', 'At the end of Crystal World, Story follows the visible trail into the original walk-in scene trigger. The gate interaction remains a separate step after that scene.'),
@@ -259,9 +262,14 @@ def build(research, root=ROOT):
     for t in optional['topics']:
         resolved = [g for g in t['gaps'] if re.match(r'B0[1-4]|B09', g)]
         gaps = [g for g in t['gaps'] if g not in resolved]
+        support = t['existingSupport']
+        if t['id'] == 'conde-petie-colored-stones':
+            support = dict(support, dedicatedReader='Stock artwork and interaction regions identify the four pickup statues and return statue.')
+            resolved.append('Visible statues have branch-aware approaches and native Confirm readiness.')
+            gaps = ['Verify visits from all branches and the native insertion menu with a physical controller and screen reader.']
         topics.append(dict(id=t['id'], title=t['title'], guideUrl=t['sourceUrl'], checklist=t['interactionChecklist'], subactivities=t.get('subactivities', []),
                            nativeBindings=[dict(field=b['field'], fieldSha256=b['fieldSha256'], entry=b['entry'], entrySha256=b['entrySha256'], tags=b['tags']) for b in t['nativeStaticBindings']],
-                           existingSupport=t['existingSupport'], correctedBaselineFindings=resolved, remainingGaps=gaps,
+                           existingSupport=support, correctedBaselineFindings=resolved, remainingGaps=gaps,
                            fullyAccessibleProven=False, liveValidated=False))
     steps = load(root / 'docs/accessibility/story-step-coverage.json')
     native_steps = dict(summary=steps['summary'], proofBoundary=steps['proofBoundary'],

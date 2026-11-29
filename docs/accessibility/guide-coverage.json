@@ -997,7 +997,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldStoryRegions.cs",
-      "sha256": "bb195687ed30bada3a1f848fcf6a36df63ac7e51e3c22cd3d8875dac8080fd25"
+      "sha256": "accffeb800c069e8f2afc9daee807dba8ad71a16bbe2667f8b6269e0f8a4e04f"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldExitDestinations.cs",
@@ -1041,7 +1041,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldTargets.cs",
-      "sha256": "b7433ca21eaf94c09079e826b52343bac03260710377309fd0cdbbd1aa290ef2"
+      "sha256": "15f584359098aca82af168beb09990c17d2a9c9774778ff6b9af15a6bd170594"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeTrenoLadders.cs",
@@ -1049,7 +1049,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeReviewedStoryPrompts.cs",
-      "sha256": "74186f7ced78e25fac28d10ce10ad4a6046a617df3492df1228439d745a11fa3"
+      "sha256": "ac126d675eb6fc84f13a87028a468fc6fca8153abc97857de6b793d507fa32dd"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeCleyraTrunkPassages.cs",
@@ -1057,7 +1057,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeStoryTargets.cs",
-      "sha256": "5a9c75cfd14d42d1d30a1d98ec54e447a6a738250a02dee08a885df904a96ca6"
+      "sha256": "7503420e06e41d6915a624b3a71da09994de9de8d33fe95806bd69876c1eb283"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldActorInteractions.cs",
@@ -1121,7 +1121,27 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeCondePetie.cs",
-      "sha256": "4df6cb24905ce66c0dc588358c6c5cef4fb15d087671d6747b47108af766059d"
+      "sha256": "e72c40c262fb17fe9d4c454f1a98e3f80e2ec14961774d1c71433b8912e21dfa"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeCondePetieWedding.cs",
+      "sha256": "55cda71f5a2dd1025f86eb19f98a4754c57a95583e779e8d9d81765bd5b8d234"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeMountainPath.cs",
+      "sha256": "be28f1645e1e54c5a51808886cab9aec4a1db6cb896b6ccf8fcb6a7db21db08c"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/MountainPathStatues.cs",
+      "sha256": "b41f94287ca41bd88d32cf8cf152930db59a93e6bbe0140b67efa087927403d4"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeMountainPathStatues.cs",
+      "sha256": "8845529ac24c23b8e6fa26498ecbb465915a7afd0c0548dcf26584daf2e2a8ba"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeMountainPathChests.cs",
+      "sha256": "11ac74c907548f590a975d28b4a9fb49711755aa13dfc5e4b71c9f8d6a5ce82c"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/BlackMageVillageRoutes.cs",
@@ -1149,11 +1169,11 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeInteractionProbe.cs",
-      "sha256": "69b27c77553d7026e887e06b97c3e61a28e0e2fc1bfe4ddc360ce8091e0c1247"
+      "sha256": "f9b92ae8cfd88a66da2308024a416cdea1a914760ca2ecb0f9490ebe45eb5f84"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "05b8e9b3377b4c25df75ab2dd7683611ab1d787fbd67223b1379a65aba5ae3e2"
+      "sha256": "54d3f481df49b37498b0bcc24bbe9cdc058f4eedefe37d0de5fef0ee07005dda"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",
@@ -2500,9 +2520,9 @@
         6310
       ],
       "staticStatus": "guide-order-and-native-scenes-compared",
-      "runtimeCorrection": null,
+      "runtimeCorrection": "conde-petie-mountain-path",
       "remainingGaps": [
-        "Preserve the native Conde Petie spelling. The second wedding and colored stones are optional. Verify the ceremony gate, ladder/vine movement and party change independently of scene floors."
+        "Story leads from the Shrine to the high priest by the inn stairs. On Mountain Path, the current ledge determines the next trail or climb. Visible chests and statues use the reachable trail or the original interaction on their ledge. Full scene transitions, puzzle inputs, controller and speech still need live validation."
       ],
       "fullyAccessibleProven": false,
       "liveValidated": false
@@ -5231,12 +5251,13 @@
       "existingSupport": {
         "displayedDialogue": "Native Dialog opening, sentence and choice speech; each activity still needs live validation",
         "fieldNavigation": "Presented actors/interaction icons and reviewed exits can enter generic categories; names may be learned only from displayed native dialogue",
-        "dedicatedReader": "No activity-specific reader identified in the inspected source"
+        "dedicatedReader": "Stock artwork and interaction regions identify the four pickup statues and return statue."
       },
-      "correctedBaselineFindings": [],
+      "correctedBaselineFindings": [
+        "Visible statues have branch-aware approaches and native Confirm readiness."
+      ],
       "remainingGaps": [
-        "No reviewed per-setting/device semantic appearance label identified; these actions are in player-script handlers rather than named independent NPCs.",
-        "Validate each icon/region and insertion menu without naming the unrevealed reward."
+        "Verify visits from all branches and the native insertion menu with a physical controller and screen reader."
       ],
       "fullyAccessibleProven": false,
       "liveValidated": false
