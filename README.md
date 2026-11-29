@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.33 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.33)**
+**[Download 0.1.34 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.34)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,11 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.34 fixes the routes to the sand lever in Cleyra's Trunk and the party
+reunion after Antlion. Story takes you to Vivi on the Red Rose. The cage
+announces its swing direction, and the Alexandria rotating staircase has
+Confirm cues for boarding and dismounting on all three trips.
 
 0.1.33 guides Dagger to the ladders at Treno's dock and Doctor Tot's tower.
 Story continues to Baku or the hatch once Dagger climbs. In Gargan Roo,
@@ -37,7 +42,7 @@ appear in Items when the game offers their interaction prompt.
 
 0.1.29 repairs the timed Story route to Garnet in Alexandria Castle.
 Story guides you through the castle and down to the chapel. At the rotating
-bridge, wait for “Jump to the stairs,” then press Confirm. Tests with copied
+bridge, follow the boarding and landing cues for Confirm. Tests with copied
 saves reached the chapel encounter with the countdown running. A separate
 post-fight checkpoint verified the climb to Garnet and the game clearing
 the timer. Physical controller and audible screen-reader checks are open.

@@ -1,4 +1,4 @@
-Echos of Gaia 0.1.33 beta
+Echos of Gaia 0.1.34 beta
 Final Fantasy IX accessibility mod by buu420
 
 Supported: 64-bit Windows 10/11, Windows Steam FFIX app 377840 build 5378074.
@@ -22,6 +22,17 @@ The title screen reads the current language and the choices in the language
 picker. To go from Japanese to English, open Language, Japanese, select
 English (United States), then choose Back. With Japanese game text selected,
 Story offers the named Light the candle target in the opening room.
+
+In Cleyra's Trunk, follow Story across the bridge and to the sand lever.
+Area 9 has two entrances. Story sends you back through Area 8 when you need
+the other passage. After the lever, follow Story to the whirlpool room.
+Use its jump instructions to reach the west landing, then select Story again.
+
+After Antlion, follow Story through Cleyra and down the entrance stairs to
+rejoin the party. On the Red Rose, follow Story to Vivi and press Confirm.
+
+In the cage, tap Left or Right with the swing and switch when it turns.
+Use the D-pad or arrow keys. Enter uses the optional skip when enabled.
 
 At Treno's dock, follow Story to the ladder. Press Confirm, then hold Down.
 When Dagger lands, follow Story onto the dock and to the burly man. The game
@@ -58,8 +69,9 @@ During the timed Alexandria Castle rescue, use Story to follow the route
 through the Queen's Room and down to the chapel. If soldiers interrupt
 movement, open Story again once you regain control. Confirm at the purple
 candelabrum and choose to turn it to open the passage. At the rotating
-bridge, follow the boarding cue and press Confirm when you hear "Jump to
-the stairs" to leave the bridge.
+staircase, press Confirm when you hear "Board." Press Confirm again when
+you hear "Stairs" on a descent or "Entrance" on the return with Garnet.
+Select Story again after dismounting to reach the next room.
 
 On Lindblum's Main Street, select Exit to Lindblum, B.D. Station to reach
 the air cab. On your first visit, the doorway can take you through Vivi's
@@ -175,7 +187,7 @@ includes the return to the Evil Forest trail.
 
 Source, current releases, prerequisite links and reports:
 https://github.com/buu420/echos-of-gaia
-https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.33
+https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.34
 
 Based on BlindGuyNW/Memoria and Albeoris/Memoria. The code retains the MIT
 license; dependency and supplied sound notices remain separate. Final Fantasy
