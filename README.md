@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.36 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.36)**
+**[Download 0.1.37 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.37)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,10 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.37 improves auto-walk through the Iifa Tree spiral and Inner Roots.
+In Madain Sari, Story guides pickup and delivery of the cooking pot, then
+leads downstairs to Eiko on the return visit after the Iifa Tree.
 
 0.1.36 guides players through the second visit to Conde Petie and Mountain
 Path. Story leads from the Shrine to the high priest by the inn stairs, then
