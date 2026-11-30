@@ -64,6 +64,8 @@ namespace Memoria.Accessibility.Navigation
                 NativeFieldTargets.ReviewMountainPathExits(context, catalog);
                 NativeFieldTargets.ReviewMountainPathChests(context, catalog);
                 NativeFieldTargets.ReviewMountainPathStatues(context, catalog);
+                NativeFieldTargets.ReviewMadainSariObjects(context, catalog);
+                NativeFieldTargets.ReviewMadainSariExitLabels(context, catalog);
                 bool cleyraTrunk = NativeFieldTargets.ReviewCleyraTrunkPassages(context, catalog);
                 bool blackMageVillage = NativeFieldTargets.ReviewBlackMageVillage(context, catalog);
                 NativeFieldExitCues.Tick(context,catalog);
@@ -176,6 +178,9 @@ namespace Memoria.Accessibility.Navigation
                         if (_route.FieldIntermediateArrivalRadius > 0 && _route.GeometryFingerprint == geometry.Fingerprint &&
                             FieldChestPassages.TryReview(context, fresh, geometry, out reviewed, out arrival) && arrival == _route.FieldIntermediateArrivalRadius)
                             guideGeometry = reviewed;
+                        if (_route.FieldIntermediateArrivalRadius > 0 && _route.GeometryFingerprint == geometry.Fingerprint &&
+                            IifaTreeWalkways.TryReview(context, fresh, geometry, out reviewed, out arrival) && arrival == _route.FieldIntermediateArrivalRadius)
+                            guideGeometry = reviewed;
                         if (SummitCableCarAisle.TryGuideGeometry(context, fresh, geometry, _route, out reviewed))
                             guideGeometry = reviewed;
                         result.ManualStep=_guideProgress.Read(context,_route,p=>CanGuideFieldStep(context,guideGeometry,p));result.RoutePoint=result.ManualStep.Aim;
@@ -206,6 +211,17 @@ namespace Memoria.Accessibility.Navigation
                     if (GuidanceRouteValidation.FieldApproachChanged(_routeTarget, fresh) ||
                         geometry != null && NavigationPoint.Distance(fresh.Position, _routeTarget.Position) > geometry.Radius)
                     {
+                        // A native prompt can replace the approach of the same actor
+                        // just as it becomes reachable. Finish that interaction approach.
+                        if (_routeTarget.PhysicalIdentity.Equals(fresh.PhysicalIdentity))
+                        {
+                            var ready = ReadReadyFieldInteraction(context, fresh);
+                            if (ready != null)
+                            {
+                                ReleaseOwned(StopReason.Arrived);
+                                return ready;
+                            }
+                        }
                         bool sameBoardingInteraction = FossilRooBoardingRoutes.SameBoardingInteraction(context, _routeTarget, fresh);
                         ReleaseOwned(StopReason.TargetChanged);
                         result.Outcome = sameBoardingInteraction ? MovementOutcome.RouteChanged : MovementOutcome.TargetMoved;
@@ -250,7 +266,9 @@ namespace Memoria.Accessibility.Navigation
         }
         private static void ApplyPlan(NavigationContext context,NavigationTarget target,bool world,bool automatic)
         {
-            if(target.Category==NavigationCategory.Story && !target.PhysicalId.HasValue) {
+            if (target.Category == NavigationCategory.Story && !target.PhysicalId.HasValue ||
+                NativeFieldTargets.IsMadainSariClosedExit(target))
+            {
                 CancelWorldPlan();_fieldPlanner.Cancel();_planning=RouteOperation.None;_route=null;
                 _pending=new MovementObservation{Outcome=MovementOutcome.Unavailable,Evidence=target.Availability,Notice=target.Availability};return;
             }

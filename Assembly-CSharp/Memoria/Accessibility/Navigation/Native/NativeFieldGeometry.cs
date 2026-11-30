@@ -171,6 +171,10 @@ namespace Memoria.Accessibility.Navigation
                 PinnacleRocksWalkways.Review(map, NativeFieldTargets.CurrentBgiHash(field), result);
             if (map == 1501 || map == 1509)
                 CondePetiePassages.ReviewGeometry(context.LogicalMapKey, NativeFieldTargets.CurrentBgiHash(field), result);
+            if (MadainSariWalkways.HasReviewedWalkway(context.LogicalMapKey))
+                MadainSariWalkways.ReviewGeometry(context.LogicalMapKey, NativeFieldTargets.CurrentBgiHash(field), result);
+            if (context.LogicalMapKey == IifaTreeSpiral.Map)
+                IifaTreeSpiral.ReviewGeometry(NativeFieldTargets.CurrentBgiHash(field), result);
             if (map == 1418 || map == 1419)
                 FossilRooWalkways.ReviewGeometry(map, NativeFieldTargets.CurrentBgiHash(field), result);
             BurmeciaStatuePassage.ReviewGeometry(context.LogicalMapKey, result);

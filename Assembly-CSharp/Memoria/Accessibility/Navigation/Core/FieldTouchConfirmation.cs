@@ -15,17 +15,17 @@ namespace Memoria.Accessibility.Navigation
             return Level==7 && Ip==-1 && Depth==0 || IsQueuedPush(30);
         }}
 
-        internal bool IsQueuedPush(int entry)
+        internal bool IsQueuedPush(int entry, int resumeIp = -1)
         {
             // The collision pass schedules Push after event code runs. An idle
             // level-7 object then has one async frame on its event stack.
             return entry>=0 && OriginalBytes && Running && Level==1 && Ip==entry &&
-                Depth==2 && Wait==0 && SavedIp==-1 && (SavedStatus & 0xffffff)==0xff0700;
+                Depth==2 && Wait==0 && SavedIp==resumeIp && (SavedStatus & 0xffffff)==0xff0700;
         }
 
-        internal bool CanConfirmQueuedPush(int entry, bool rendered, FieldInteractionState guard)
+        internal bool CanConfirmQueuedPush(int entry, bool rendered, FieldInteractionState guard, int resumeIp = -1)
         {
-            return CanControl && rendered && ShownUid==Uid && IsQueuedPush(entry) && guard==FieldInteractionState.Available;
+            return CanControl && rendered && ShownUid==Uid && IsQueuedPush(entry, resumeIp) && guard==FieldInteractionState.Available;
         }
     }
 }

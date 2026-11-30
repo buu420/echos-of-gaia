@@ -57,6 +57,16 @@ namespace FF9Access.Tests
             TestAssert.False(Read(QueuedPush(), collisionAllowed: false).Talkable);
         }
 
+        public static void QueuedChestCanResumeItsReviewedScaleLoop()
+        {
+            var queued = QueuedPush();
+            queued.SavedIp = 125;
+
+            TestAssert.False(queued.CanConfirmQueuedPush(PushEntry, true, FieldInteractionState.Available));
+            TestAssert.True(queued.CanConfirmQueuedPush(PushEntry, true, FieldInteractionState.Available, 125));
+            TestAssert.False(queued.CanConfirmQueuedPush(PushEntry, true, FieldInteractionState.Unavailable, 125));
+        }
+
         private static FieldTouchConfirmation QueuedPush()
         {
             return new FieldTouchConfirmation {

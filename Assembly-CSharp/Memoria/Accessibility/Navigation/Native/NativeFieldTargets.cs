@@ -166,7 +166,8 @@ namespace Memoria.Accessibility.Navigation
                 }
                 // A native region can own a required Confirm or walk-in
                 // scene on its current branch and a doorway on another.
-                if(!directExit || NativeStoryTargets.HasCurrentStep(context,engine,quad.sid,Fingerprint(quad.ebData),StoryStepKind.RegionConfirm,quad.uid,true)) {
+                if(!directExit || NativeStoryTargets.HasCurrentStep(context,engine,quad.sid,Fingerprint(quad.ebData),StoryStepKind.RegionConfirm,quad.uid,true) ||
+                    HasMadainSariDoorStory(context, engine, quad)) {
                     var storyRegion=ReadStoryRegion(context,engine,field,player,quad,ref currentGeometry,ref geometryRead);
                     if(storyRegion!=null){LabelReviewedRegion(context,field,quad,storyRegion);result.Add(storyRegion);continue;}
                 }

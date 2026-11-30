@@ -70,7 +70,9 @@ namespace Memoria.Accessibility.Navigation
                     },
                     p => (!needsInterior || FieldRegionApproaches.CanStopInside(surface.Region,p,arrivalMargin)) &&
                         (!requirePrompt || Array.IndexOf(reviewedPrompt.Support, mesh.At(p)?.Id ?? -1) >= 0) && StorySurfacePresented(field,p),
-                    requirePrompt || IsMountainPathUpperTrail(context, quad) ? surface.Region[0] : context.Position);
+                    requirePrompt || IsMountainPathUpperTrail(context, quad)
+                        ? surface.Region[0]
+                        : IifaTreeSpiral.StoryApproachOrigin(context, mesh, quad.uid));
                 // Only points whose own detached trigger path proves the offered current step remain.
                 var prove=_storyProofs.Begin(quad.uid+":"+path,context.Generation+":"+context.LogicalMapKey+":"+context.SaveIdentity+":"+context.PlayerIdentity+":"+context.StoryProgress+":"+Fingerprint(quad.ebData),surface,
                     StoryProofMemory(context,engine),Time.frameCount,point=> {

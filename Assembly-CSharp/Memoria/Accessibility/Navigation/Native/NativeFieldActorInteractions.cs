@@ -156,11 +156,22 @@ namespace Memoria.Accessibility.Navigation
                 SavedIp = BitConverter.ToInt32(actor.buffer, offset),
                 SavedStatus = BitConverter.ToInt32(actor.buffer, offset + 4)
             };
-            if (!state.IsQueuedPush(entry)) return false;
+            int resumeIp = ChestPushResumeIp(context, actor);
+            if (!state.IsQueuedPush(entry, resumeIp)) return false;
             Reset(context);
             var snapshot = FrameSnapshot(engine).WithInstance(ScriptSnapshot.InstanceBytes(actor.buffer, actor.vofs));
             var guard = FieldInteractionGuard.Evaluate(Decode(engine, actor, EventEngine.tagPush), snapshot, _opcodes, true);
-            return state.CanConfirmQueuedPush(entry, rendered, guard);
+            return state.CanConfirmQueuedPush(entry, rendered, guard, resumeIp);
+        }
+
+        private static int ChestPushResumeIp(NavigationContext context, Actor actor)
+        {
+            if (context.LogicalMapKey != MadainSariWalkways.DiningRoom || actor.uid != actor.sid)
+                return -1;
+            string entry = actor.sid == 26 ? "9692b5bedae9cf7d93eac2d24b08316a472cfad00da836b758ccff1199e34810" :
+                actor.sid == 27 ? "fc0cffce81e88b47ae8cbe6de7f991b33fd7635cd2d30ab342bf4578ab2f259a" : null;
+            // These stock chests resume their scale loop after the one-frame wait.
+            return entry != null && Hash(actor.ebData) == entry ? 125 : -1;
         }
 
         private static bool TryBind(NavigationContext context,EventEngine engine,Actor player,Actor actor,out Quad region,out FieldInteractionBinding binding)

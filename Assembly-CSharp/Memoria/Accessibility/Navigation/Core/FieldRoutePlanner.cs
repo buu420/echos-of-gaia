@@ -32,10 +32,15 @@ namespace Memoria.Accessibility.Navigation
                 stagedEntries=FieldExitInwardApproaches.Create(target.InteractionRegion,candidates,geometry,cancelled,target);
                 candidates=stagedEntries.Keys.ToArray();
             }
+            else if (MadainSariWalkways.TryDiningChestApproach(context, target, geometry, out var facingStage, out var chestApproach))
+            {
+                stagedEntries = new Dictionary<NavigationPoint, NavigationPoint> { { facingStage, chestApproach } };
+                candidates = new[] { facingStage };
+            }
             RoutePlan route = failure;
             if (candidates.Length == 0) failure.Failure = RouteFailure.TargetOutsideMesh;
             else route = PlanApproaches(context, target, geometry, start, candidates, failure, cancelled);
-            if (!route.Success && target.IsInteractive && !target.UseApprovedApproaches && target.InteractionUid < 0 &&
+            if (!route.Success && stagedEntries == null && target.IsInteractive && !target.UseApprovedApproaches && target.InteractionUid < 0 &&
                 target.PhysicalIdentity.Kind == TargetKind.FieldActor && (cancelled == null || !cancelled()))
             {
                 var recovered = FieldActorApproaches.Recover(context.Position, target, geometry);
@@ -49,6 +54,16 @@ namespace Memoria.Accessibility.Navigation
             {
                 var cableCar = SummitCableCarAisle.Plan(context, target, geometry);
                 if (cableCar != null) return cableCar;
+
+                if (IifaTreeWalkways.TryReview(context, target, geometry, out reviewed, out float iifaArrival))
+                {
+                    var roots = PlanApproaches(context, target, reviewed, reviewed.Find(start.Id), candidates, new RoutePlan(), cancelled);
+                    if (roots.Success)
+                    {
+                        roots.FieldIntermediateArrivalRadius = iifaArrival;
+                        return roots;
+                    }
+                }
 
                 FieldGeometrySnapshot chestGeometry;
                 float chestArrival;
@@ -90,6 +105,10 @@ namespace Memoria.Accessibility.Navigation
                                 PinnacleRocksWalkways.IntermediateArrivalRadius(context.LogicalMapKey, geometry, route))));
                 route.FieldIntermediateArrivalRadius = Math.Max(route.FieldIntermediateArrivalRadius,
                     CondePetiePassages.IntermediateRadius(context.LogicalMapKey, geometry, route));
+                route.FieldIntermediateArrivalRadius = Math.Max(route.FieldIntermediateArrivalRadius,
+                    MadainSariWalkways.IntermediateRadius(context, target, geometry, route));
+                route.FieldIntermediateArrivalRadius = Math.Max(route.FieldIntermediateArrivalRadius,
+                    IifaTreeSpiral.IntermediateRadius(context, geometry, route));
                 route.FieldIntermediateArrivalRadius = Math.Max(route.FieldIntermediateArrivalRadius,
                     FossilRooBoardingRoutes.IntermediateRadius(context, target, geometry, route));
                 route.FieldIntermediateArrivalRadius = Math.Max(route.FieldIntermediateArrivalRadius,

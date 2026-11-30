@@ -11,8 +11,9 @@ namespace Memoria.Accessibility.Navigation
         private const string EngineRoomGeometry = "DE0CA6D0A17915CF4346DCE6B86F4DD0DF07C414FB3C9F3A03177DC6A2CABF32";
         private const string CleyraEntranceGeometry = "518B8091A6D4ECE84BEDEF2EFE3544AE22954F1903292861C3AA5590DD97FAFC";
 
-        // The Iifa Tree director disables triangles 4, 5, 145 and 146 in this phase.
-        private const string IifaTreeGeometry = "C4F81ECD185F0D1A0156E49869A8E3A6540495D1807E37EAB7C2F50DB9A196F8";
+        // The director disables triangles 4, 5, 145 and 146. The runtime triangles
+        // carry activity flags separately from the original BGI attributes.
+        private const string IifaTreeGeometry = "7332A8B5F6D3C68F748179F2A08DD3ED3893B557517BAE79EFDD1FB01357A2A9";
 
         private static readonly int[,] EngineRoomWalls = { {38, 1}, {39, 2}, {40, 0}, {41, 1} };
         private static readonly int[,] CleyraEntranceWalls =
