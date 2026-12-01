@@ -41,11 +41,30 @@ namespace Memoria.Accessibility.Navigation
             case 1302: return sid==12 && hash=="cc9171c8d4949cb580c3daad8b8cc7e8aad2d370cc6ad0866ee6580942af4c44";
             case 1305: return sid==14 && hash=="4b1bf936225fb3dd9b21af833e9643538bba38383d00fa307474664d69b3bf60";
             case 1460: return BlackMageVillageRoutes.InnDoor(field, sid, uid, hash);
+            case 1803: return sid == 11 && hash == "136d5b370a57ce13e35c04aa531ad61094a01e82b95d029e165b738bb768c6b8";
+            case 1806:
+                return sid == 6 && hash == "9a1edc40ea61c2fa588b41cdc34f07d4331f851c5ac4d3d95a0d54c91c1c1e1f" ||
+                    sid == 9 && hash == "d2ce76ed13987bca58e403ed245ccc85cef76d49dfe977f15bc1a6c6edab5b80";
+            case 1821:
+                return sid == 4 && hash == "5f7884d62e9accbdb43098b48b23643827359a4eabc7bfd78e7e4af91e0ac43e" ||
+                    sid == 5 && hash == "bdab2dad00eca22ed0bb0aa67e430e9f433ea79597a3e6b21ed37bf088131584" ||
+                    sid == 9 && hash == "e28203416693ded63a9a8d45c354366cfc91931b07907352d60b99f9fbf723a0" ||
+                    sid == 10 && hash == "a40d14326b0995cad940f9f41467349c638171d838866ce4a2a1864988133c8c";
+            case 2001: return sid == 3 && hash == "3ba6e3daab689b96ccc7dfdf8cdcd6396cb8513251bd4edd6b244f35ea59b7e4";
             case 2102: return sid==9 && hash=="b5bc9cb45d89eeed1d2c50168644510372700fc934335b89effe3bfa2d8e7b47";
             case 2105: return sid==16 && hash=="bb5c9c5b8e705e94c7d882223c95382a2e5547af1487a16626734865d7d9198f";
             case 2170: return sid==7 && hash=="24c2f539b0f08c00d957cefd8fcd65509016f4dadd82c387c45a251bc49239ac";
             default: return false;
             }
+        }
+
+        // Each floor has its own destination even though the event uses one XZ polygon.
+        internal static int? UpperInwardDestination(int field, int sid, int uid, string hash)
+        {
+            if (!RequiresInwardApproach(field, sid, uid, hash)) return null;
+            if (field == 1214) return 1224;
+            if (field == 1806) return 1821;
+            return null;
         }
 
         // Native MJPOS projects the player onto the first edge of the region,

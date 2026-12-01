@@ -70420,17 +70420,9 @@
       "milestone": 8400,
       "field": 2007,
       "uids": [],
-      "action": "Go upstairs through the royal hallway and climb to the roof",
+      "action": "Climb the castle stairs toward the roof",
       "goal": "Alexandria Castle",
       "rooms": [
-        {
-          "field": 1801,
-          "directorHash": "1203bfa7d2cc4d9a82aba0ac8510e33c81488023018007a43c4dd31519d861bf"
-        },
-        {
-          "field": 1803,
-          "directorHash": "75e6072db478fbc6c047bd833708fd0573612dc15e6b9517744e8ee90c58277c"
-        },
         {
           "field": 1806,
           "directorHash": "5fcc1e44463addd5f2a76338b593e8183384f44323dda3e5438a0420081c3f3c"
@@ -70440,48 +70432,8 @@
           "directorHash": "ea8bd4b831b2f19a5472ea5606c6442bda3527f7f3f5fdf9d653d808a7bf8720"
         },
         {
-          "field": 1808,
-          "directorHash": "9068bfbc9e756de89c22d1dad8145bd19654bd58cdcace5ea4e3e2509ab400db"
-        },
-        {
-          "field": 1809,
-          "directorHash": "858a60dfc8554d517e87b326d0d3134adff0a86759354e210a3d1a3add9e6c0d"
-        },
-        {
-          "field": 1810,
-          "directorHash": "7a1c5fe1f284bfab947a6648a49d698a73e41445e599e990239ae0162fcc1340"
-        },
-        {
           "field": 1821,
           "directorHash": "0b376b8d3f4528c39b35e7e719cba3471061ca60a18bc8a86f77a0e8e5fdddd3"
-        },
-        {
-          "field": 1822,
-          "directorHash": "af74328ca1c08a192b0fc0befa44088b5f7435d468de82d7150e6123b6ce07da"
-        },
-        {
-          "field": 2001,
-          "directorHash": "2e648cffaddbaccdfb16768bb655929807d4cbbca8e27c16859fb99f253545da"
-        },
-        {
-          "field": 2002,
-          "directorHash": "ca50185b976282965a15e0e1e4273f1f34df8f409704d6d1822bfa67ab428d37"
-        },
-        {
-          "field": 2003,
-          "directorHash": "491af982a5de58e4478b672517003e5babe951502d2745e2138911c5b45e54f1"
-        },
-        {
-          "field": 2004,
-          "directorHash": "180117cd9d6a61a0a3df63647f6fac82b368e9e47fc4c02b48a789d316179766"
-        },
-        {
-          "field": 2005,
-          "directorHash": "bba1cfe02a3b42c488106166ba2f66e4b3efa683a06f2b56eb19b11b7e5e3ef8"
-        },
-        {
-          "field": 2006,
-          "directorHash": "e69ad40e1e53e60f8163eb2cca6d4aa440432556b0e774a5e781847599b41d74"
         },
         {
           "field": 2007,
@@ -70495,66 +70447,6 @@
       "guards": [],
       "links": [
         {
-          "from": 1801,
-          "to": 1821,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 195,
-          "hash": "8123328e5cee41e382381e664192830d74e41400481c302324ecdd4a8d1abb94",
-          "guards": []
-        },
-        {
-          "from": 1803,
-          "to": 1806,
-          "sid": 10,
-          "uid": 10,
-          "tag": 2,
-          "offset": 212,
-          "hash": "de0fda685db65ee7ee35baad801fd92efee773a8b034ad58a1ce91e4ca9434f5",
-          "guards": []
-        },
-        {
-          "from": 1803,
-          "to": 1806,
-          "sid": 11,
-          "uid": 11,
-          "tag": 2,
-          "offset": 353,
-          "hash": "136d5b370a57ce13e35c04aa531ad61094a01e82b95d029e165b738bb768c6b8",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1807,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 211,
-          "hash": "9a1edc40ea61c2fa588b41cdc34f07d4331f851c5ac4d3d95a0d54c91c1c1e1f",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1821,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 539,
-          "hash": "9a1edc40ea61c2fa588b41cdc34f07d4331f851c5ac4d3d95a0d54c91c1c1e1f",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1803,
-          "sid": 7,
-          "uid": 7,
-          "tag": 2,
-          "offset": 191,
-          "hash": "f7011f37114e104f6f69d383fa7def8bb1c137b2d16562701a192f5c20b69520",
-          "guards": []
-        },
-        {
           "from": 1806,
           "to": 1821,
           "sid": 9,
@@ -70562,56 +70454,6 @@
           "tag": 2,
           "offset": 561,
           "hash": "d2ce76ed13987bca58e403ed245ccc85cef76d49dfe977f15bc1a6c6edab5b80",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1807,
-          "sid": 12,
-          "uid": 12,
-          "tag": 2,
-          "offset": 211,
-          "hash": "78ab46d7d429b8ef46aae6bc91f9132f4bed9441c7217d8987131b38f0e122d5",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1806,
-          "sid": 17,
-          "uid": 17,
-          "tag": 2,
-          "offset": 203,
-          "hash": "1bf38adf37f521a7336dc744cc5eb03b61126d0a561e1b91bef3abb6a9e1b307",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1809,
-          "sid": 18,
-          "uid": 18,
-          "tag": 2,
-          "offset": 203,
-          "hash": "c3d9dc0daaa239f6209a7d705a6bd45fd85f62f3c1d464eb23974a2b9b5291c7",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1809,
-          "sid": 19,
-          "uid": 19,
-          "tag": 2,
-          "offset": 203,
-          "hash": "659bb252c387bd8967ed8fe83c98ac336d8e2df5c89788951006b2c8e349d7e5",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1806,
-          "sid": 20,
-          "uid": 20,
-          "tag": 2,
-          "offset": 203,
-          "hash": "5e6d3f97e9e6775e1955c9f7870e2b794370ff61844cc0c9fbdd890a0abe4aba",
           "guards": []
         },
         {
@@ -70625,86 +70467,6 @@
           "guards": []
         },
         {
-          "from": 1808,
-          "to": 1807,
-          "sid": 7,
-          "uid": 7,
-          "tag": 2,
-          "offset": 203,
-          "hash": "e18d748e4cef4c1795c643da5e6f01bfab5c3377a54e8d202a3ea67533f23fd0",
-          "guards": []
-        },
-        {
-          "from": 1809,
-          "to": 1807,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 191,
-          "hash": "04e801339379e0784ece6eefdac5de233afdde447f42f9ff938acd9449fcb63d",
-          "guards": []
-        },
-        {
-          "from": 1809,
-          "to": 1810,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 191,
-          "hash": "c78b9746ece4affff751b459fc2ed318d25d1be646e32c7690d65e98011a2633",
-          "guards": []
-        },
-        {
-          "from": 1809,
-          "to": 1807,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 191,
-          "hash": "61a3f78d60d6aa38d75dd3f0cd601fc60d325753cbc975bbc8c95408a5fbb123",
-          "guards": []
-        },
-        {
-          "from": 1810,
-          "to": 1809,
-          "sid": 7,
-          "uid": 7,
-          "tag": 2,
-          "offset": 191,
-          "hash": "c09b2f9e64f6f79c117c47fade5509a601b98ae2f7c96a8543b2823289c325a2",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 1806,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 191,
-          "hash": "00fa4d5595241395b4c2f7472b06b8f03b11c8a9b1b352cedbd732db32c6473b",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 1801,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 342,
-          "hash": "5f7884d62e9accbdb43098b48b23643827359a4eabc7bfd78e7e4af91e0ac43e",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 2001,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 342,
-          "hash": "bdab2dad00eca22ed0bb0aa67e430e9f433ea79597a3e6b21ed37bf088131584",
-          "guards": []
-        },
-        {
           "from": 1821,
           "to": 2008,
           "sid": 9,
@@ -70712,56 +70474,6 @@
           "tag": 2,
           "offset": 386,
           "hash": "e28203416693ded63a9a8d45c354366cfc91931b07907352d60b99f9fbf723a0",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 2008,
-          "sid": 10,
-          "uid": 10,
-          "tag": 2,
-          "offset": 342,
-          "hash": "a40d14326b0995cad940f9f41467349c638171d838866ce4a2a1864988133c8c",
-          "guards": []
-        },
-        {
-          "from": 1822,
-          "to": 1807,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 199,
-          "hash": "3d726963b1504dfecfae420e4ed07df02b894c8b03f3c410112b9eeb1c5581aa",
-          "guards": []
-        },
-        {
-          "from": 2001,
-          "to": 1821,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 342,
-          "hash": "3ba6e3daab689b96ccc7dfdf8cdcd6396cb8513251bd4edd6b244f35ea59b7e4",
-          "guards": []
-        },
-        {
-          "from": 2008,
-          "to": 2007,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 203,
-          "hash": "7ec819e57f9b47f9f9fab6f5aa08e242f7b7646b12fca505265e204e5050d31b",
-          "guards": []
-        },
-        {
-          "from": 2008,
-          "to": 1821,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 363,
-          "hash": "7ec819e57f9b47f9f9fab6f5aa08e242f7b7646b12fca505265e204e5050d31b",
           "guards": []
         },
         {
@@ -70773,79 +70485,12 @@
           "offset": 288,
           "hash": "5e91aeea23f663828f005355ffa8b97ee31addde660f1d637d635f95364c87cc",
           "guards": []
-        },
-        {
-          "from": 2007,
-          "to": 2006,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 239,
-          "hash": "87a55a1ea8b21aeb4ce058b14f25ab6143f8c5f8de6e619dfd0506de97717ed6",
-          "guards": []
-        },
-        {
-          "from": 2006,
-          "to": 2005,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 239,
-          "hash": "0432edd16fac9e32a28a2d9c7a32ddcd7ac75914f6c224a3306329d1fd974842",
-          "guards": []
-        },
-        {
-          "from": 2006,
-          "to": 2007,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 219,
-          "hash": "e6f046065cf26824dd3110853a681699a75e964ae926ae63465a2f23956d25cc",
-          "guards": []
-        },
-        {
-          "from": 2005,
-          "to": 2004,
-          "sid": 1,
-          "uid": 1,
-          "tag": 2,
-          "offset": 243,
-          "hash": "f0725c9d8790d87fd0d6ba1eca4708c2510a42994749298ea456b685ea0312e9",
-          "guards": []
-        },
-        {
-          "from": 2004,
-          "to": 2003,
-          "sid": 1,
-          "uid": 1,
-          "tag": 2,
-          "offset": 239,
-          "hash": "3dc6550918469783b32932188009c8019457d6b3f84f6b75a8926c4f2f323bc8",
-          "guards": []
-        },
-        {
-          "from": 2004,
-          "to": 2002,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 286,
-          "hash": "1174b02e1ec21d868d01021f6d373e786738c59852784e3138af13fca2a433c7",
-          "guards": []
         }
       ],
       "scope": [
-        1801,
-        1803,
         1806,
         1807,
-        1808,
-        1809,
-        1810,
         1821,
-        1822,
-        2001,
         2007,
         2008
       ]
@@ -70861,14 +70506,6 @@
       "goal": "Alexandria Castle",
       "rooms": [
         {
-          "field": 1801,
-          "directorHash": "1203bfa7d2cc4d9a82aba0ac8510e33c81488023018007a43c4dd31519d861bf"
-        },
-        {
-          "field": 1803,
-          "directorHash": "75e6072db478fbc6c047bd833708fd0573612dc15e6b9517744e8ee90c58277c"
-        },
-        {
           "field": 1806,
           "directorHash": "5fcc1e44463addd5f2a76338b593e8183384f44323dda3e5438a0420081c3f3c"
         },
@@ -70877,32 +70514,8 @@
           "directorHash": "ea8bd4b831b2f19a5472ea5606c6442bda3527f7f3f5fdf9d653d808a7bf8720"
         },
         {
-          "field": 1808,
-          "directorHash": "9068bfbc9e756de89c22d1dad8145bd19654bd58cdcace5ea4e3e2509ab400db"
-        },
-        {
-          "field": 1809,
-          "directorHash": "858a60dfc8554d517e87b326d0d3134adff0a86759354e210a3d1a3add9e6c0d"
-        },
-        {
-          "field": 1810,
-          "directorHash": "7a1c5fe1f284bfab947a6648a49d698a73e41445e599e990239ae0162fcc1340"
-        },
-        {
           "field": 1821,
           "directorHash": "0b376b8d3f4528c39b35e7e719cba3471061ca60a18bc8a86f77a0e8e5fdddd3"
-        },
-        {
-          "field": 1822,
-          "directorHash": "af74328ca1c08a192b0fc0befa44088b5f7435d468de82d7150e6123b6ce07da"
-        },
-        {
-          "field": 2001,
-          "directorHash": "2e648cffaddbaccdfb16768bb655929807d4cbbca8e27c16859fb99f253545da"
-        },
-        {
-          "field": 2002,
-          "directorHash": "ca50185b976282965a15e0e1e4273f1f34df8f409704d6d1822bfa67ab428d37"
         },
         {
           "field": 2003,
@@ -70932,66 +70545,6 @@
       "guards": [],
       "links": [
         {
-          "from": 1801,
-          "to": 1821,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 195,
-          "hash": "8123328e5cee41e382381e664192830d74e41400481c302324ecdd4a8d1abb94",
-          "guards": []
-        },
-        {
-          "from": 1803,
-          "to": 1806,
-          "sid": 10,
-          "uid": 10,
-          "tag": 2,
-          "offset": 212,
-          "hash": "de0fda685db65ee7ee35baad801fd92efee773a8b034ad58a1ce91e4ca9434f5",
-          "guards": []
-        },
-        {
-          "from": 1803,
-          "to": 1806,
-          "sid": 11,
-          "uid": 11,
-          "tag": 2,
-          "offset": 353,
-          "hash": "136d5b370a57ce13e35c04aa531ad61094a01e82b95d029e165b738bb768c6b8",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1807,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 211,
-          "hash": "9a1edc40ea61c2fa588b41cdc34f07d4331f851c5ac4d3d95a0d54c91c1c1e1f",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1821,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 539,
-          "hash": "9a1edc40ea61c2fa588b41cdc34f07d4331f851c5ac4d3d95a0d54c91c1c1e1f",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1803,
-          "sid": 7,
-          "uid": 7,
-          "tag": 2,
-          "offset": 191,
-          "hash": "f7011f37114e104f6f69d383fa7def8bb1c137b2d16562701a192f5c20b69520",
-          "guards": []
-        },
-        {
           "from": 1806,
           "to": 1821,
           "sid": 9,
@@ -70999,56 +70552,6 @@
           "tag": 2,
           "offset": 561,
           "hash": "d2ce76ed13987bca58e403ed245ccc85cef76d49dfe977f15bc1a6c6edab5b80",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1807,
-          "sid": 12,
-          "uid": 12,
-          "tag": 2,
-          "offset": 211,
-          "hash": "78ab46d7d429b8ef46aae6bc91f9132f4bed9441c7217d8987131b38f0e122d5",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1806,
-          "sid": 17,
-          "uid": 17,
-          "tag": 2,
-          "offset": 203,
-          "hash": "1bf38adf37f521a7336dc744cc5eb03b61126d0a561e1b91bef3abb6a9e1b307",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1809,
-          "sid": 18,
-          "uid": 18,
-          "tag": 2,
-          "offset": 203,
-          "hash": "c3d9dc0daaa239f6209a7d705a6bd45fd85f62f3c1d464eb23974a2b9b5291c7",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1809,
-          "sid": 19,
-          "uid": 19,
-          "tag": 2,
-          "offset": 203,
-          "hash": "659bb252c387bd8967ed8fe83c98ac336d8e2df5c89788951006b2c8e349d7e5",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1806,
-          "sid": 20,
-          "uid": 20,
-          "tag": 2,
-          "offset": 203,
-          "hash": "5e6d3f97e9e6775e1955c9f7870e2b794370ff61844cc0c9fbdd890a0abe4aba",
           "guards": []
         },
         {
@@ -71062,86 +70565,6 @@
           "guards": []
         },
         {
-          "from": 1808,
-          "to": 1807,
-          "sid": 7,
-          "uid": 7,
-          "tag": 2,
-          "offset": 203,
-          "hash": "e18d748e4cef4c1795c643da5e6f01bfab5c3377a54e8d202a3ea67533f23fd0",
-          "guards": []
-        },
-        {
-          "from": 1809,
-          "to": 1807,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 191,
-          "hash": "04e801339379e0784ece6eefdac5de233afdde447f42f9ff938acd9449fcb63d",
-          "guards": []
-        },
-        {
-          "from": 1809,
-          "to": 1810,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 191,
-          "hash": "c78b9746ece4affff751b459fc2ed318d25d1be646e32c7690d65e98011a2633",
-          "guards": []
-        },
-        {
-          "from": 1809,
-          "to": 1807,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 191,
-          "hash": "61a3f78d60d6aa38d75dd3f0cd601fc60d325753cbc975bbc8c95408a5fbb123",
-          "guards": []
-        },
-        {
-          "from": 1810,
-          "to": 1809,
-          "sid": 7,
-          "uid": 7,
-          "tag": 2,
-          "offset": 191,
-          "hash": "c09b2f9e64f6f79c117c47fade5509a601b98ae2f7c96a8543b2823289c325a2",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 1806,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 191,
-          "hash": "00fa4d5595241395b4c2f7472b06b8f03b11c8a9b1b352cedbd732db32c6473b",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 1801,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 342,
-          "hash": "5f7884d62e9accbdb43098b48b23643827359a4eabc7bfd78e7e4af91e0ac43e",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 2001,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 342,
-          "hash": "bdab2dad00eca22ed0bb0aa67e430e9f433ea79597a3e6b21ed37bf088131584",
-          "guards": []
-        },
-        {
           "from": 1821,
           "to": 2008,
           "sid": 9,
@@ -71149,106 +70572,6 @@
           "tag": 2,
           "offset": 386,
           "hash": "e28203416693ded63a9a8d45c354366cfc91931b07907352d60b99f9fbf723a0",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 2008,
-          "sid": 10,
-          "uid": 10,
-          "tag": 2,
-          "offset": 342,
-          "hash": "a40d14326b0995cad940f9f41467349c638171d838866ce4a2a1864988133c8c",
-          "guards": []
-        },
-        {
-          "from": 1822,
-          "to": 1807,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 199,
-          "hash": "3d726963b1504dfecfae420e4ed07df02b894c8b03f3c410112b9eeb1c5581aa",
-          "guards": []
-        },
-        {
-          "from": 2001,
-          "to": 1821,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 342,
-          "hash": "3ba6e3daab689b96ccc7dfdf8cdcd6396cb8513251bd4edd6b244f35ea59b7e4",
-          "guards": []
-        },
-        {
-          "from": 2008,
-          "to": 2007,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 203,
-          "hash": "7ec819e57f9b47f9f9fab6f5aa08e242f7b7646b12fca505265e204e5050d31b",
-          "guards": []
-        },
-        {
-          "from": 2008,
-          "to": 1821,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 363,
-          "hash": "7ec819e57f9b47f9f9fab6f5aa08e242f7b7646b12fca505265e204e5050d31b",
-          "guards": []
-        },
-        {
-          "from": 2008,
-          "to": 2007,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 288,
-          "hash": "5e91aeea23f663828f005355ffa8b97ee31addde660f1d637d635f95364c87cc",
-          "guards": []
-        },
-        {
-          "from": 2007,
-          "to": 2006,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 239,
-          "hash": "87a55a1ea8b21aeb4ce058b14f25ab6143f8c5f8de6e619dfd0506de97717ed6",
-          "guards": []
-        },
-        {
-          "from": 2006,
-          "to": 2005,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 239,
-          "hash": "0432edd16fac9e32a28a2d9c7a32ddcd7ac75914f6c224a3306329d1fd974842",
-          "guards": []
-        },
-        {
-          "from": 2006,
-          "to": 2007,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 219,
-          "hash": "e6f046065cf26824dd3110853a681699a75e964ae926ae63465a2f23956d25cc",
-          "guards": []
-        },
-        {
-          "from": 2005,
-          "to": 2004,
-          "sid": 1,
-          "uid": 1,
-          "tag": 2,
-          "offset": 243,
-          "hash": "f0725c9d8790d87fd0d6ba1eca4708c2510a42994749298ea456b685ea0312e9",
           "guards": []
         },
         {
@@ -71262,27 +70585,50 @@
           "guards": []
         },
         {
-          "from": 2004,
-          "to": 2002,
+          "from": 2005,
+          "to": 2004,
+          "sid": 1,
+          "uid": 1,
+          "tag": 2,
+          "offset": 243,
+          "hash": "f0725c9d8790d87fd0d6ba1eca4708c2510a42994749298ea456b685ea0312e9",
+          "guards": []
+        },
+        {
+          "from": 2006,
+          "to": 2005,
           "sid": 2,
           "uid": 2,
           "tag": 2,
-          "offset": 286,
-          "hash": "1174b02e1ec21d868d01021f6d373e786738c59852784e3138af13fca2a433c7",
+          "offset": 239,
+          "hash": "0432edd16fac9e32a28a2d9c7a32ddcd7ac75914f6c224a3306329d1fd974842",
+          "guards": []
+        },
+        {
+          "from": 2007,
+          "to": 2006,
+          "sid": 5,
+          "uid": 5,
+          "tag": 2,
+          "offset": 239,
+          "hash": "87a55a1ea8b21aeb4ce058b14f25ab6143f8c5f8de6e619dfd0506de97717ed6",
+          "guards": []
+        },
+        {
+          "from": 2008,
+          "to": 2007,
+          "sid": 6,
+          "uid": 6,
+          "tag": 2,
+          "offset": 288,
+          "hash": "5e91aeea23f663828f005355ffa8b97ee31addde660f1d637d635f95364c87cc",
           "guards": []
         }
       ],
       "scope": [
-        1801,
-        1803,
         1806,
         1807,
-        1808,
-        1809,
-        1810,
         1821,
-        1822,
-        2001,
         2003,
         2004,
         2005,
@@ -71336,7 +70682,7 @@
       "milestone": 8710,
       "field": 2006,
       "uids": [],
-      "action": "Go upstairs through the royal hallway and follow the roof passage",
+      "action": "Climb the castle stairs and follow the roof passage",
       "goal": "Alexandria Castle",
       "rooms": [
         {
@@ -71376,24 +70722,12 @@
           "directorHash": "af74328ca1c08a192b0fc0befa44088b5f7435d468de82d7150e6123b6ce07da"
         },
         {
+          "field": 1824,
+          "directorHash": "3a940738631c97dcac76775f0c29bab12ca6bf05db955acbccf8eeb6a4d6a20d"
+        },
+        {
           "field": 2001,
           "directorHash": "2e648cffaddbaccdfb16768bb655929807d4cbbca8e27c16859fb99f253545da"
-        },
-        {
-          "field": 2002,
-          "directorHash": "ca50185b976282965a15e0e1e4273f1f34df8f409704d6d1822bfa67ab428d37"
-        },
-        {
-          "field": 2003,
-          "directorHash": "491af982a5de58e4478b672517003e5babe951502d2745e2138911c5b45e54f1"
-        },
-        {
-          "field": 2004,
-          "directorHash": "180117cd9d6a61a0a3df63647f6fac82b368e9e47fc4c02b48a789d316179766"
-        },
-        {
-          "field": 2005,
-          "directorHash": "bba1cfe02a3b42c488106166ba2f66e4b3efa683a06f2b56eb19b11b7e5e3ef8"
         },
         {
           "field": 2006,
@@ -71406,6 +70740,10 @@
         {
           "field": 2008,
           "directorHash": "b278c991f559c3d4b4df94f916f0835591c6366e4d5b5628aa6a658ef1ac6c17"
+        },
+        {
+          "field": 2009,
+          "directorHash": "3e26361761e1e150c73db034a9e3c4ffbb17dd0a48a268a2d56a0a845fb3504e"
         }
       ],
       "guards": [],
@@ -71423,31 +70761,11 @@
         {
           "from": 1803,
           "to": 1806,
-          "sid": 10,
-          "uid": 10,
-          "tag": 2,
-          "offset": 212,
-          "hash": "de0fda685db65ee7ee35baad801fd92efee773a8b034ad58a1ce91e4ca9434f5",
-          "guards": []
-        },
-        {
-          "from": 1803,
-          "to": 1806,
           "sid": 11,
           "uid": 11,
           "tag": 2,
           "offset": 353,
           "hash": "136d5b370a57ce13e35c04aa531ad61094a01e82b95d029e165b738bb768c6b8",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1807,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 211,
-          "hash": "9a1edc40ea61c2fa588b41cdc34f07d4331f851c5ac4d3d95a0d54c91c1c1e1f",
           "guards": []
         },
         {
@@ -71461,66 +70779,6 @@
           "guards": []
         },
         {
-          "from": 1806,
-          "to": 1803,
-          "sid": 7,
-          "uid": 7,
-          "tag": 2,
-          "offset": 191,
-          "hash": "f7011f37114e104f6f69d383fa7def8bb1c137b2d16562701a192f5c20b69520",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1821,
-          "sid": 9,
-          "uid": 9,
-          "tag": 2,
-          "offset": 561,
-          "hash": "d2ce76ed13987bca58e403ed245ccc85cef76d49dfe977f15bc1a6c6edab5b80",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1807,
-          "sid": 12,
-          "uid": 12,
-          "tag": 2,
-          "offset": 211,
-          "hash": "78ab46d7d429b8ef46aae6bc91f9132f4bed9441c7217d8987131b38f0e122d5",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1806,
-          "sid": 17,
-          "uid": 17,
-          "tag": 2,
-          "offset": 203,
-          "hash": "1bf38adf37f521a7336dc744cc5eb03b61126d0a561e1b91bef3abb6a9e1b307",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1809,
-          "sid": 18,
-          "uid": 18,
-          "tag": 2,
-          "offset": 203,
-          "hash": "c3d9dc0daaa239f6209a7d705a6bd45fd85f62f3c1d464eb23974a2b9b5291c7",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1809,
-          "sid": 19,
-          "uid": 19,
-          "tag": 2,
-          "offset": 203,
-          "hash": "659bb252c387bd8967ed8fe83c98ac336d8e2df5c89788951006b2c8e349d7e5",
-          "guards": []
-        },
-        {
           "from": 1807,
           "to": 1806,
           "sid": 20,
@@ -71528,16 +70786,6 @@
           "tag": 2,
           "offset": 203,
           "hash": "5e6d3f97e9e6775e1955c9f7870e2b794370ff61844cc0c9fbdd890a0abe4aba",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1806,
-          "sid": 21,
-          "uid": 21,
-          "tag": 2,
-          "offset": 247,
-          "hash": "193e50a1667e1e4dc1b0f5ce229cfea19c42e4a6d7ef91121d91d03fecd367c3",
           "guards": []
         },
         {
@@ -71562,16 +70810,6 @@
         },
         {
           "from": 1809,
-          "to": 1810,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 191,
-          "hash": "c78b9746ece4affff751b459fc2ed318d25d1be646e32c7690d65e98011a2633",
-          "guards": []
-        },
-        {
-          "from": 1809,
           "to": 1807,
           "sid": 4,
           "uid": 4,
@@ -71588,46 +70826,6 @@
           "tag": 2,
           "offset": 191,
           "hash": "c09b2f9e64f6f79c117c47fade5509a601b98ae2f7c96a8543b2823289c325a2",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 1806,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 191,
-          "hash": "00fa4d5595241395b4c2f7472b06b8f03b11c8a9b1b352cedbd732db32c6473b",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 1801,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 342,
-          "hash": "5f7884d62e9accbdb43098b48b23643827359a4eabc7bfd78e7e4af91e0ac43e",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 2001,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 342,
-          "hash": "bdab2dad00eca22ed0bb0aa67e430e9f433ea79597a3e6b21ed37bf088131584",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 2008,
-          "sid": 9,
-          "uid": 9,
-          "tag": 2,
-          "offset": 386,
-          "hash": "e28203416693ded63a9a8d45c354366cfc91931b07907352d60b99f9fbf723a0",
           "guards": []
         },
         {
@@ -71651,6 +70849,16 @@
           "guards": []
         },
         {
+          "from": 1824,
+          "to": 1806,
+          "sid": 2,
+          "uid": 2,
+          "tag": 2,
+          "offset": 191,
+          "hash": "6db257ea82b07bb04eafaccac0e88edb011ea3c788837dab168975ff63d7bce1",
+          "guards": []
+        },
+        {
           "from": 2001,
           "to": 1821,
           "sid": 3,
@@ -71658,36 +70866,6 @@
           "tag": 2,
           "offset": 342,
           "hash": "3ba6e3daab689b96ccc7dfdf8cdcd6396cb8513251bd4edd6b244f35ea59b7e4",
-          "guards": []
-        },
-        {
-          "from": 2008,
-          "to": 2007,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 203,
-          "hash": "7ec819e57f9b47f9f9fab6f5aa08e242f7b7646b12fca505265e204e5050d31b",
-          "guards": []
-        },
-        {
-          "from": 2008,
-          "to": 1821,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 363,
-          "hash": "7ec819e57f9b47f9f9fab6f5aa08e242f7b7646b12fca505265e204e5050d31b",
-          "guards": []
-        },
-        {
-          "from": 2008,
-          "to": 2007,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 288,
-          "hash": "5e91aeea23f663828f005355ffa8b97ee31addde660f1d637d635f95364c87cc",
           "guards": []
         },
         {
@@ -71701,53 +70879,23 @@
           "guards": []
         },
         {
-          "from": 2006,
-          "to": 2005,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 239,
-          "hash": "0432edd16fac9e32a28a2d9c7a32ddcd7ac75914f6c224a3306329d1fd974842",
-          "guards": []
-        },
-        {
-          "from": 2006,
+          "from": 2008,
           "to": 2007,
-          "sid": 4,
-          "uid": 4,
+          "sid": 5,
+          "uid": 5,
           "tag": 2,
-          "offset": 219,
-          "hash": "e6f046065cf26824dd3110853a681699a75e964ae926ae63465a2f23956d25cc",
+          "offset": 203,
+          "hash": "7ec819e57f9b47f9f9fab6f5aa08e242f7b7646b12fca505265e204e5050d31b",
           "guards": []
         },
         {
-          "from": 2005,
-          "to": 2004,
-          "sid": 1,
-          "uid": 1,
-          "tag": 2,
-          "offset": 243,
-          "hash": "f0725c9d8790d87fd0d6ba1eca4708c2510a42994749298ea456b685ea0312e9",
-          "guards": []
-        },
-        {
-          "from": 2004,
-          "to": 2003,
-          "sid": 1,
-          "uid": 1,
-          "tag": 2,
-          "offset": 239,
-          "hash": "3dc6550918469783b32932188009c8019457d6b3f84f6b75a8926c4f2f323bc8",
-          "guards": []
-        },
-        {
-          "from": 2004,
-          "to": 2002,
+          "from": 2009,
+          "to": 1806,
           "sid": 2,
           "uid": 2,
           "tag": 2,
-          "offset": 286,
-          "hash": "1174b02e1ec21d868d01021f6d373e786738c59852784e3138af13fca2a433c7",
+          "offset": 191,
+          "hash": "4acc36a866eec703c9d5289a13389cb5b968be1e06432ed35aa25c0fb9066feb",
           "guards": []
         }
       ],
@@ -71761,10 +70909,12 @@
         1810,
         1821,
         1822,
+        1824,
         2001,
         2006,
         2007,
-        2008
+        2008,
+        2009
       ]
     },
     {
@@ -71833,28 +70983,12 @@
           "directorHash": "af74328ca1c08a192b0fc0befa44088b5f7435d468de82d7150e6123b6ce07da"
         },
         {
+          "field": 1824,
+          "directorHash": "3a940738631c97dcac76775f0c29bab12ca6bf05db955acbccf8eeb6a4d6a20d"
+        },
+        {
           "field": 2001,
           "directorHash": "2e648cffaddbaccdfb16768bb655929807d4cbbca8e27c16859fb99f253545da"
-        },
-        {
-          "field": 2002,
-          "directorHash": "ca50185b976282965a15e0e1e4273f1f34df8f409704d6d1822bfa67ab428d37"
-        },
-        {
-          "field": 2003,
-          "directorHash": "491af982a5de58e4478b672517003e5babe951502d2745e2138911c5b45e54f1"
-        },
-        {
-          "field": 2004,
-          "directorHash": "180117cd9d6a61a0a3df63647f6fac82b368e9e47fc4c02b48a789d316179766"
-        },
-        {
-          "field": 2005,
-          "directorHash": "bba1cfe02a3b42c488106166ba2f66e4b3efa683a06f2b56eb19b11b7e5e3ef8"
-        },
-        {
-          "field": 2006,
-          "directorHash": "e69ad40e1e53e60f8163eb2cca6d4aa440432556b0e774a5e781847599b41d74"
         },
         {
           "field": 2007,
@@ -71863,6 +70997,10 @@
         {
           "field": 2008,
           "directorHash": "b278c991f559c3d4b4df94f916f0835591c6366e4d5b5628aa6a658ef1ac6c17"
+        },
+        {
+          "field": 2009,
+          "directorHash": "3e26361761e1e150c73db034a9e3c4ffbb17dd0a48a268a2d56a0a845fb3504e"
         }
       ],
       "guards": [],
@@ -71880,31 +71018,11 @@
         {
           "from": 1803,
           "to": 1806,
-          "sid": 10,
-          "uid": 10,
-          "tag": 2,
-          "offset": 212,
-          "hash": "de0fda685db65ee7ee35baad801fd92efee773a8b034ad58a1ce91e4ca9434f5",
-          "guards": []
-        },
-        {
-          "from": 1803,
-          "to": 1806,
           "sid": 11,
           "uid": 11,
           "tag": 2,
           "offset": 353,
           "hash": "136d5b370a57ce13e35c04aa531ad61094a01e82b95d029e165b738bb768c6b8",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1807,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 211,
-          "hash": "9a1edc40ea61c2fa588b41cdc34f07d4331f851c5ac4d3d95a0d54c91c1c1e1f",
           "guards": []
         },
         {
@@ -71918,66 +71036,6 @@
           "guards": []
         },
         {
-          "from": 1806,
-          "to": 1803,
-          "sid": 7,
-          "uid": 7,
-          "tag": 2,
-          "offset": 191,
-          "hash": "f7011f37114e104f6f69d383fa7def8bb1c137b2d16562701a192f5c20b69520",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1821,
-          "sid": 9,
-          "uid": 9,
-          "tag": 2,
-          "offset": 561,
-          "hash": "d2ce76ed13987bca58e403ed245ccc85cef76d49dfe977f15bc1a6c6edab5b80",
-          "guards": []
-        },
-        {
-          "from": 1806,
-          "to": 1807,
-          "sid": 12,
-          "uid": 12,
-          "tag": 2,
-          "offset": 211,
-          "hash": "78ab46d7d429b8ef46aae6bc91f9132f4bed9441c7217d8987131b38f0e122d5",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1806,
-          "sid": 17,
-          "uid": 17,
-          "tag": 2,
-          "offset": 203,
-          "hash": "1bf38adf37f521a7336dc744cc5eb03b61126d0a561e1b91bef3abb6a9e1b307",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1809,
-          "sid": 18,
-          "uid": 18,
-          "tag": 2,
-          "offset": 203,
-          "hash": "c3d9dc0daaa239f6209a7d705a6bd45fd85f62f3c1d464eb23974a2b9b5291c7",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1809,
-          "sid": 19,
-          "uid": 19,
-          "tag": 2,
-          "offset": 203,
-          "hash": "659bb252c387bd8967ed8fe83c98ac336d8e2df5c89788951006b2c8e349d7e5",
-          "guards": []
-        },
-        {
           "from": 1807,
           "to": 1806,
           "sid": 20,
@@ -71985,16 +71043,6 @@
           "tag": 2,
           "offset": 203,
           "hash": "5e6d3f97e9e6775e1955c9f7870e2b794370ff61844cc0c9fbdd890a0abe4aba",
-          "guards": []
-        },
-        {
-          "from": 1807,
-          "to": 1806,
-          "sid": 21,
-          "uid": 21,
-          "tag": 2,
-          "offset": 247,
-          "hash": "193e50a1667e1e4dc1b0f5ce229cfea19c42e4a6d7ef91121d91d03fecd367c3",
           "guards": []
         },
         {
@@ -72019,16 +71067,6 @@
         },
         {
           "from": 1809,
-          "to": 1810,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 191,
-          "hash": "c78b9746ece4affff751b459fc2ed318d25d1be646e32c7690d65e98011a2633",
-          "guards": []
-        },
-        {
-          "from": 1809,
           "to": 1807,
           "sid": 4,
           "uid": 4,
@@ -72045,46 +71083,6 @@
           "tag": 2,
           "offset": 191,
           "hash": "c09b2f9e64f6f79c117c47fade5509a601b98ae2f7c96a8543b2823289c325a2",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 1806,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 191,
-          "hash": "00fa4d5595241395b4c2f7472b06b8f03b11c8a9b1b352cedbd732db32c6473b",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 1801,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 342,
-          "hash": "5f7884d62e9accbdb43098b48b23643827359a4eabc7bfd78e7e4af91e0ac43e",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 2001,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 342,
-          "hash": "bdab2dad00eca22ed0bb0aa67e430e9f433ea79597a3e6b21ed37bf088131584",
-          "guards": []
-        },
-        {
-          "from": 1821,
-          "to": 2008,
-          "sid": 9,
-          "uid": 9,
-          "tag": 2,
-          "offset": 386,
-          "hash": "e28203416693ded63a9a8d45c354366cfc91931b07907352d60b99f9fbf723a0",
           "guards": []
         },
         {
@@ -72108,6 +71106,16 @@
           "guards": []
         },
         {
+          "from": 1824,
+          "to": 1806,
+          "sid": 2,
+          "uid": 2,
+          "tag": 2,
+          "offset": 191,
+          "hash": "6db257ea82b07bb04eafaccac0e88edb011ea3c788837dab168975ff63d7bce1",
+          "guards": []
+        },
+        {
           "from": 2001,
           "to": 1821,
           "sid": 3,
@@ -72128,83 +71136,13 @@
           "guards": []
         },
         {
-          "from": 2008,
-          "to": 1821,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 363,
-          "hash": "7ec819e57f9b47f9f9fab6f5aa08e242f7b7646b12fca505265e204e5050d31b",
-          "guards": []
-        },
-        {
-          "from": 2008,
-          "to": 2007,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 288,
-          "hash": "5e91aeea23f663828f005355ffa8b97ee31addde660f1d637d635f95364c87cc",
-          "guards": []
-        },
-        {
-          "from": 2007,
-          "to": 2006,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 239,
-          "hash": "87a55a1ea8b21aeb4ce058b14f25ab6143f8c5f8de6e619dfd0506de97717ed6",
-          "guards": []
-        },
-        {
-          "from": 2006,
-          "to": 2005,
+          "from": 2009,
+          "to": 1806,
           "sid": 2,
           "uid": 2,
           "tag": 2,
-          "offset": 239,
-          "hash": "0432edd16fac9e32a28a2d9c7a32ddcd7ac75914f6c224a3306329d1fd974842",
-          "guards": []
-        },
-        {
-          "from": 2006,
-          "to": 2007,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 219,
-          "hash": "e6f046065cf26824dd3110853a681699a75e964ae926ae63465a2f23956d25cc",
-          "guards": []
-        },
-        {
-          "from": 2005,
-          "to": 2004,
-          "sid": 1,
-          "uid": 1,
-          "tag": 2,
-          "offset": 243,
-          "hash": "f0725c9d8790d87fd0d6ba1eca4708c2510a42994749298ea456b685ea0312e9",
-          "guards": []
-        },
-        {
-          "from": 2004,
-          "to": 2003,
-          "sid": 1,
-          "uid": 1,
-          "tag": 2,
-          "offset": 239,
-          "hash": "3dc6550918469783b32932188009c8019457d6b3f84f6b75a8926c4f2f323bc8",
-          "guards": []
-        },
-        {
-          "from": 2004,
-          "to": 2002,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 286,
-          "hash": "1174b02e1ec21d868d01021f6d373e786738c59852784e3138af13fca2a433c7",
+          "offset": 191,
+          "hash": "4acc36a866eec703c9d5289a13389cb5b968be1e06432ed35aa25c0fb9066feb",
           "guards": []
         }
       ],
@@ -72218,9 +71156,11 @@
         1810,
         1821,
         1822,
+        1824,
         2001,
         2007,
-        2008
+        2008,
+        2009
       ]
     },
     {

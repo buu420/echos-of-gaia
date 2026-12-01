@@ -51,7 +51,7 @@ namespace Memoria.Accessibility.Navigation
             // The hall's lower branch can pass this legacy proof on its own.
             // Keep the upper floor points for the complete facing-aware replay.
             int field=FF9StateSystem.Common.FF9.fldMapNo;
-            if(field==1214 && FieldExitDestinations.RequiresInwardApproach(field,obj.sid,obj.uid,hash))return;
+            if (FieldExitDestinations.UpperInwardDestination(field, obj.sid, obj.uid, hash).HasValue) return;
             var code=Decode(engine,obj,EventEngine.tagPush);bool positionRead=false,requests=false;
             foreach(var instruction in code) {
                 if(instruction.Expression!=null && Array.IndexOf(instruction.Expression,(byte)0x78)>=0)positionRead=true;

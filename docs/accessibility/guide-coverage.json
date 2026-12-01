@@ -617,7 +617,7 @@
     },
     {
       "path": "docs/accessibility/story-action-chains.json",
-      "sha256": "74fed7e8ca6a324121ea7d5694743afdf1f63daac2350666cbff2ab600fb2783"
+      "sha256": "26bd47f989c9b77b42ae126d60aa1c34bd1b0e62bafed4fd467402684f42eedd"
     },
     {
       "path": "docs/accessibility/story-palace-actions.json",
@@ -865,7 +865,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldExitDestinations.cs",
-      "sha256": "7447de8db5fb33d7a21f6ac0afad7948733e0306638b0ca2f1ce12e8419fa979"
+      "sha256": "e1f7f88d2e16d7d5b1b1a6ee40ce99bdaaf086e0f69f64eadd8c44a6b0078810"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/ScriptStoryAnalyzer.cs",
@@ -929,7 +929,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldExitDestinations.cs",
-      "sha256": "7447de8db5fb33d7a21f6ac0afad7948733e0306638b0ca2f1ce12e8419fa979"
+      "sha256": "e1f7f88d2e16d7d5b1b1a6ee40ce99bdaaf086e0f69f64eadd8c44a6b0078810"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/SummitCableCarAisle.cs",
@@ -1001,7 +1001,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldExitDestinations.cs",
-      "sha256": "e8d61dc52ce602e0a44447f384631c533e528f18336de5bf90d5c267863f6c0c"
+      "sha256": "0a6d2d3caa34f4aa2622f7c5146bbeeed9057b7887296a10e5948519bc1eb506"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeOpeningPositionTargets.cs",
@@ -1041,7 +1041,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldTargets.cs",
-      "sha256": "ee66fa09dca0d61fd089103d7fad8159ef851da9e70683720721f38fc8fec0d0"
+      "sha256": "2a7bf832f4308cfbd0ce2123f43d367c430c3da61aafec3c32ca78ef34ee1e5d"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeTrenoLadders.cs",
@@ -1161,11 +1161,23 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldExitInwardApproaches.cs",
-      "sha256": "d5bf93ff2f605e9b24c3d2b3cb59d04d189c22b6d227236ac7b5c732d141a7f7"
+      "sha256": "1da1a8c0cc2ec4c44cb0bce018f1526f2315fdce48b6f0ba5f41c21f0d4554c2"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeBurmeciaUptown.cs",
       "sha256": "63be22f45ede5d00265bf90b1940229a1271dede652eff5c8115198fa75df1c5"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/AlexandriaHallWalkways.cs",
+      "sha256": "5e4739aa2b9b14218c1e1753f25b701ece39ff0b209a17f4468a306d3f18b816"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/AlexandriaAltarStairs.cs",
+      "sha256": "a8bfc5269f2859065da5d1f5343d669bb49f5203d14d02a116afeb54c2983443"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeAlexandriaHallway.cs",
+      "sha256": "f5e44c682cba64c344007b604181fa9bd357a722173cdf84652897f9d97b6f9b"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeInteractionProbe.cs",
@@ -1173,11 +1185,11 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "f523b938e9387559c99cad99ff9edb1cc4734b78008e16c59b775ee36116f168"
+      "sha256": "3ff36b6eeef806c4588ec302075b3f1e43b215fbf0e6ef2c71d3743d5265b8e8"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",
-      "sha256": "3fd6d499e51f424050801a80c05b17c50776cb74d747538feda37fbb4d74c33c"
+      "sha256": "1e01407bd877f813379d970f6057e3fe495c97d1e613f459718252078df167f1"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/OwnedFieldFollower.cs",
@@ -1237,7 +1249,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldExitRoutes.cs",
-      "sha256": "6e18c396a2e0e4bfb2047c9ee7d03a2e49f373695458420f3f0d646740a29110"
+      "sha256": "5e23b8da183d8356a1b49334ca7cd5d3b9261f8589169658ebb7385851a0718f"
     }
   ],
   "nativeFieldIdentity": "8a1aad6c4928624e1b999279f085e45fe0d40227e47972ee13b52abd96931043",

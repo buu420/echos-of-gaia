@@ -44,7 +44,8 @@ namespace Memoria.Accessibility.Navigation
                 // when its current path cannot be proven (FieldExitFunctions.Generated.cs).
                 bool confirm=trigger==EventEngine.tagTalk;
                 route.RequireInwardApproach=!confirm && FieldExitDestinations.RequiresInwardApproach(field,quad.sid,quad.uid,hash);
-                if(field==1214 && route.RequireInwardApproach)route.InwardApproachDestination=1224;
+                if (route.RequireInwardApproach)
+                    route.InwardApproachDestination = FieldExitDestinations.UpperInwardDestination(field, quad.sid, quad.uid, hash);
                 route.Function=FieldExitFunctions.Function(field,quad.sid,hash,confirm);
                 route.Continuation=FieldExitFunctions.SceneContinuation(field,quad.sid,quad.uid,trigger,hash,StationSceneHash);
                 foreach(int possible in FieldExitFunctions.Possible(field,quad.sid,hash,confirm)) {

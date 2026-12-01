@@ -369,7 +369,9 @@ namespace Memoria.Accessibility.Navigation
             var animationFrames=new Dictionary<int,IList<DoorTileObservation>>();
             if(field.scene!=null)foreach(int animation in binding.Animations)if(animation>=0 && animation<field.scene.animList.Count)animationFrames[animation]=ReadFrames(field,animation);
             var panorama=plain || animationFrames.Count>0?ReadPassagePanorama(context,field,quad,hash,surface.Region):null;
+            bool hallwayStairs = AlexandriaHallwayStairsPresented(context, geometry, field, engine, player, quad, hash);
             Func<NavigationPoint,bool> presented=p=> {
+                if (hallwayStairs && p.Y > 100) return true;
                 bool onScreen=EntranceOnScreen(field,Vector(p));
                 // A plain walk-off belongs to the whole current camera panorama.
                 // Native trigger priority, floor clearance and the active opaque
@@ -387,6 +389,21 @@ namespace Memoria.Accessibility.Navigation
                 return false;
             };
             Func<NavigationPoint,bool> nativeFirst=p=>engine.NavigationTouchQuadAt(p.X,p.Z)==quad;
+            NavigationPoint approach;
+            if (FF9StateSystem.Common.FF9.fldMapNo == 1821 && (quad.uid == 9 || quad.uid == 10) &&
+                AlexandriaHallWalkways.TryWestDoor(context, geometry, CurrentBgiHash(field), quad.uid, quad.sid, hash, out _, out var stairDoor) &&
+                nativeFirst(stairDoor) && presented(stairDoor))
+                return new ExitPresentation
+                {
+                    Visible = true,
+                    ApproachEnabled = true,
+                    Approach = stairDoor,
+                    ApproachCandidates = new[] { stairDoor },
+                    Evidence = VisibilityEvidence.NativeDoorTile,
+                    Cue = "Rendered altar stairway door",
+                    SourceFingerprint = hash
+                };
+
             var approaches=surface.Approaches;
             Func<NavigationPoint,bool> approachPresented=presented;
             if(plain && surfaceReview?.VisibleApproach is NavigationPoint trail && trail.IsFinite &&
@@ -402,10 +419,10 @@ namespace Memoria.Accessibility.Navigation
                     approachPresented=p=>true;
                 }
             }
-            NavigationPoint approach;
             if(FieldDoorEvidence.TryTriggerSurface(binding.Walk || surfaceReview!=null,true,approaches,approachPresented,nativeFirst,context.Position,out approach)) {
                 var safe=new List<NavigationPoint>();foreach(var point in approaches)if(nativeFirst(point))safe.Add(point);
                 string cue=surfaceReview!=null?surfaceReview.Cue:plain?(EntranceOnScreen(field,Vector(approach))?"Rendered native walk-out surface":"Rendered native passage on the scrolling field panorama"):"Current rendered door tile at native trigger surface";
+                if (hallwayStairs && approach.Y > 100) cue = "Rendered staircase to the upper doorway";
                 if(_cueLogs.Count<64 && _cueLogs.Add("surface:"+quad.uid+":"+field.camIdx))Log.Message("[FF9Access] Entrance trigger surface: map={0}; uid={1}; sid={2}; camera={3}; candidates={4}; approach={5}; cue={6}",context.LogicalMapKey,quad.uid,quad.sid,field.camIdx,safe.Count,Vector(approach),cue);
                 return new ExitPresentation{Visible=true,ApproachEnabled=true,Approach=approach,ApproachCandidates=safe.ToArray(),Evidence=surfaceReview!=null?VisibilityEvidence.ReviewedBackground:plain?VisibilityEvidence.ObservedRegion:VisibilityEvidence.NativeDoorTile,Cue=cue,SourceFingerprint=hash};
             }

@@ -81,6 +81,7 @@ internal static partial class Program
         PostPinnacleCases();
         AlexandriaPrisonLadder();
         AlexandriaTimedRescue();
+        AlexandriaAttackCases();
         PrimaVistaCabinDescent();
         GateAndDetourCases();
         PalaceResourceCases();

@@ -112,6 +112,7 @@ SOURCE_FILES = [
     'Native/NativeMountainPathStatues.cs', 'Native/NativeMountainPathChests.cs',
     'Core/BlackMageVillageRoutes.cs', 'Native/NativeBlackMageVillage.cs',
     'Core/BurmeciaStatuePassage.cs', 'Core/FieldGeometry.cs', 'Core/FieldExitInwardApproaches.cs', 'Native/NativeBurmeciaUptown.cs',
+    'Core/AlexandriaHallWalkways.cs', 'Core/AlexandriaAltarStairs.cs', 'Native/NativeAlexandriaHallway.cs',
     'Native/NativeInteractionProbe.cs', 'Native/NavigationRuntime.cs', 'Native/NativeFieldMovement.cs', 'Core/OwnedFieldFollower.cs',
     'Native/NavigationLifecycleBridge.cs',
     'Native/NativeOpeningTicketBooth.cs', 'Native/NativeTicketBoothPresentation.cs',

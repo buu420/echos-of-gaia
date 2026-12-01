@@ -17,6 +17,11 @@ namespace Memoria.Accessibility.Navigation
             var approaches = new Dictionary<NavigationPoint, NavigationPoint>();
             if (region == null || region.Length < 3) return approaches;
             if (cancelled != null && cancelled()) return approaches;
+            if (AlexandriaHallWalkways.TryWestStage(target, geometry, candidates, out var hallStage, out var hallEntry))
+            {
+                approaches.Add(hallStage, hallEntry);
+                return approaches;
+            }
             if (target != null && target.PhysicalIdentity.Kind == TargetKind.FieldExit && target.PhysicalIdentity.NativeId == 7 &&
                 target.PhysicalIdentity.MapKey == "field:762:FBG_N13_BRMC_MAP274_BU_HAL_1" &&
                 geometry.Fingerprint == "8D406CAF00DF6F755B4D499493656F5DD26CD031325353EFCDF545EBE3A78662")

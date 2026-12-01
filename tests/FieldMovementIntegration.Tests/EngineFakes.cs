@@ -79,7 +79,8 @@ namespace Memoria.Accessibility.Navigation
         public static int Interruptions;
         public static bool FailCapture,ReleasedWhenCaptured;
         public static object State;
-        public static FieldGeometrySnapshot Read(NavigationContext context){return new FieldGeometrySnapshot{Fingerprint="mesh"};}
+        public static FieldGeometrySnapshot Geometry;
+        public static FieldGeometrySnapshot Read(NavigationContext context){return Geometry ?? new FieldGeometrySnapshot{Fingerprint="mesh"};}
         public static void CaptureInterruption(NavigationContext context,NavigationTarget target,RoutePlan route,object state)
         {
             Interruptions++;State=state;

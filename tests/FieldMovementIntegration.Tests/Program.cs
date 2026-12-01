@@ -19,11 +19,12 @@ internal static class Program
         Time.realtimeSinceStartup = 0;
         target=new NavigationTarget{Id=new TargetIdentity(TargetKind.FieldExit,"field:100",15),Generation=1};
         NativeFieldGeometry.Interruptions=0;NativeFieldGeometry.State=null;NativeFieldGeometry.FailCapture=false;
+        NativeFieldGeometry.Geometry = null;
         Memoria.Prime.Log.FailWrite=false;
     }
-    private static void Start(float turnRadius=0)
+    private static void Start(float turnRadius=0, string geometryFingerprint="mesh")
     {
-        var route=new RoutePlan{Success=true,Generation=1,TargetId=target.Id,Transport=context.Transport,GeometryFingerprint="mesh",FieldIntermediateArrivalRadius=turnRadius,ApproachPoint=new NavigationPoint(50,0,6500),Waypoints=new[]{new NavigationPoint(25,0,1500),new NavigationPoint(50,0,6500)}};
+        var route=new RoutePlan{Success=true,Generation=1,TargetId=target.Id,Transport=context.Transport,GeometryFingerprint=geometryFingerprint,FieldIntermediateArrivalRadius=turnRadius,ApproachPoint=new NavigationPoint(50,0,6500),Waypoints=new[]{new NavigationPoint(25,0,1500),new NavigationPoint(50,0,6500)}};
         Require(NativeFieldMovement.TryStart(context,target,route,++nextOwner)==MovementStartResult.Started,"owned movement did not start");
         controller.hasTarget=true;controller.moveTarget=controller.movePaths[controller.movePaths.Count-1];controller.movePaths.RemoveAt(controller.movePaths.Count-1);
         controller.curPos=new Vector3(20,0,1490);controller.lastPos=controller.curPos;controller.stillCount=31;
@@ -129,9 +130,42 @@ internal static class Program
         Require(controller.AccessibilityPathOwner == 0, "the deadline should release ownership");
     }
 
+    private static void GarnetsAscentReplansOnlyForTheOriginalFloorClosures()
+    {
+        const string room = "field:2008:FBG_N02_ALXC_MAP879_AC_STR_0";
+        string[] meshes =
+        {
+            "EDD527373345CAE9FC6EF6B9C9ACD3E3A9236DAFE3D6B60D9AEF92BFD73ED25C",
+            "70DEA9B3C02B021AEA0E53478FE7FA864F1C0FEA25EDBAE0FDE462E816BDBF5B",
+            "D21576CF9C8B9C65AB720298C650C187CFB0E8120009868BB505C335AEE71AFD",
+            "11CB8F80A6E93F590BDA8975DE76666CD80C717EE674C151798BB02A4F16186C"
+        };
+        int[] observedHeights = { 799, 1547, 2274 };
+        context.LogicalMapKey = room;
+        context.PlayerIdentity = controller.originalActor.uid = 9;
+        context.StoryProgress = 8340;
+        target.Id = new TargetIdentity(TargetKind.FieldExit, room, 6);
+        target.NextFields = new[] { 2007 };
+        for (int index = 0; index < observedHeights.Length; index++)
+        {
+            Start(geometryFingerprint: meshes[index]);
+            context.Position = new NavigationPoint(0, observedHeights[index], 0);
+            NativeFieldGeometry.Geometry = new FieldGeometrySnapshot { Generation = 1, Fingerprint = meshes[index + 1] };
+            NativeFieldMovement.CheckLiveGate(controller);
+            Require(controller.AccessibilityPathOwner == 0 && controller.movePaths.Count == 0, "floor closure kept the old path");
+            Require(NativeFieldMovement.ReadOutcome(context, target).Outcome == FieldOutcome.RouteChanged, "floor closure did not request a fresh plan");
+        }
+        Start(geometryFingerprint: meshes[2]);
+        NativeFieldGeometry.Geometry.Fingerprint = "unreviewed change";
+        NativeFieldMovement.CheckLiveGate(controller);
+        var outcome = NativeFieldMovement.ReadOutcome(context, target);
+        Require(outcome.Outcome == FieldOutcome.Interrupted && outcome.Reason == StopReason.PathInvalid,
+            "unreviewed geometry change restarted movement");
+    }
+
     private static int Main()
     {
-        var tests=new Action[]{ClearCapturesOwnedPathBeforeItIsDestroyed,UnownedNativePathDoesNotCaptureOrChange,CaptureFailureCannotPreventCancellation,RepeatedClearDoesNotCaptureEveryFrame,NativeCausesRemainDistinctAndStillFramesReportStalled,ProbeAndLogFailuresCannotPreventTheNativeStop,PreviousCollisionIsNeverAssumedToBeCurrent,ReviewedTurnRadiusFollowsOnlyTheOwningPath,QueuedReviewedPromptCanBecomeReady,QueuedReviewedPromptHasABoundedWait};
+        var tests=new Action[]{ClearCapturesOwnedPathBeforeItIsDestroyed,UnownedNativePathDoesNotCaptureOrChange,CaptureFailureCannotPreventCancellation,RepeatedClearDoesNotCaptureEveryFrame,NativeCausesRemainDistinctAndStillFramesReportStalled,ProbeAndLogFailuresCannotPreventTheNativeStop,PreviousCollisionIsNeverAssumedToBeCurrent,ReviewedTurnRadiusFollowsOnlyTheOwningPath,QueuedReviewedPromptCanBecomeReady,QueuedReviewedPromptHasABoundedWait,GarnetsAscentReplansOnlyForTheOriginalFloorClosures};
         int failures=0;
         foreach(var test in tests)try{Reset();test();Console.WriteLine("PASS "+test.Method.Name);}catch(Exception e){failures++;Console.WriteLine("FAIL "+test.Method.Name+": "+e.Message);}
         Console.WriteLine("FieldMovementIntegration: "+(tests.Length-failures)+" passed, "+failures+" failed");return failures==0?0:1;

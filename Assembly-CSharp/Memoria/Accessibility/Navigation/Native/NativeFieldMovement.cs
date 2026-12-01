@@ -73,10 +73,15 @@ namespace Memoria.Accessibility.Navigation
                 if (geometry != null && _route != null && geometry.Fingerprint == _route.GeometryFingerprint) return;
                 bool radiusChanged = geometry != null && _route != null &&
                     FossilRooBoardingRoutes.RadiusChanged(context, _target, geometry, _plannedBodyRadius, _route.GeometryFingerprint);
+                bool altarFloorClosed = _route != null &&
+                    AlexandriaAltarStairs.FloorClosedDuringAscent(context, _target, geometry, _route.GeometryFingerprint);
                 ReleaseCurrent(StopReason.PathInvalid);
-                _interruption = radiusChanged
-                    ? new FieldMovementOutcome { Outcome = FieldOutcome.RouteChanged, Evidence = "The gargant trail changed the native movement radius" }
-                    : new FieldMovementOutcome { Outcome = FieldOutcome.Interrupted, Reason = StopReason.PathInvalid, Evidence = "Current field walkmesh changed" };
+                if (radiusChanged || altarFloorClosed)
+                    _interruption = new FieldMovementOutcome { Outcome = FieldOutcome.RouteChanged, Evidence = altarFloorClosed
+                        ? "The castle staircase closed a floor behind Garnet"
+                        : "The gargant trail changed the native movement radius" };
+                else
+                    _interruption = new FieldMovementOutcome { Outcome = FieldOutcome.Interrupted, Reason = StopReason.PathInvalid, Evidence = "Current field walkmesh changed" };
             }
         }
         public static void OnManualClick(FieldMapActorController controller)

@@ -183,7 +183,7 @@ namespace Memoria.Accessibility.Navigation
                             guideGeometry = reviewed;
                         if (SummitCableCarAisle.TryGuideGeometry(context, fresh, geometry, _route, out reviewed))
                             guideGeometry = reviewed;
-                        result.ManualStep=_guideProgress.Read(context,_route,p=>CanGuideFieldStep(context,guideGeometry,p));result.RoutePoint=result.ManualStep.Aim;
+                        result.ManualStep=_guideProgress.Read(context,_route,p=>CanGuideFieldStep(context,guideGeometry,fresh,p));result.RoutePoint=result.ManualStep.Aim;
                     }
                     bool segmentClear=!_route.Success || result.ManualStep!=null && !result.ManualStep.NeedReplan;
                     result.Outcome=GuidanceRouteValidation.Check(_route,_routeTarget,fresh,geometry==null?null:geometry.Fingerprint,geometry==null?1:geometry.Radius,false,segmentClear);
@@ -254,7 +254,11 @@ namespace Memoria.Accessibility.Navigation
             return new MovementObservation { Outcome = MovementOutcome.ReadyToInteract, Evidence = readiness.Evidence };
         }
 
-        private static bool CanGuideFieldStep(NavigationContext context,FieldGeometrySnapshot geometry,NavigationPoint point){return geometry!=null && geometry.IsSegmentClear(context.Position,point);}
+        private static bool CanGuideFieldStep(NavigationContext context, FieldGeometrySnapshot geometry, NavigationTarget target, NavigationPoint point)
+        {
+            return geometry != null && (geometry.IsSegmentClear(context.Position, point) ||
+                AlexandriaHallWalkways.IsWestGuidanceLeg(context, target, geometry, point));
+        }
         private static bool CanGuideWorldStep(NavigationContext context,WorldGeometrySnapshot geometry,NavigationPoint point,NavigationTarget target,NavigationPoint approach){return GuidanceRouteValidation.WorldLeg(geometry,context,point,target,approach);}
         private static void CancelWorldPlan(){_worldPlanner.Cancel();_worldRequest=0;}
         private static void BeginPlan(RouteOperation operation,NavigationTarget target,bool quiet=false)
