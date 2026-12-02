@@ -132,7 +132,7 @@ search hint for the Invincible.
 
 When sailing the Blue Narciss to Black Mage Village or Desert Palace, Story
 offers a shoreline once it comes into view. When the screen reader says
-disembarking is ready, use Cancel in English or Confirm in Japanese. On foot,
+disembarking is ready, use Cancel. On foot,
 Story leads to the village or lists the visible sand pits. A pit's spoken
 description can mention a visible plume. Inspecting and choosing a pit are
 player actions.

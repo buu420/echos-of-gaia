@@ -96,13 +96,6 @@ public static class FF9TextTool
     }
 }
 namespace Assets.Sources.Scripts.UI.Common { }
-namespace Memoria.Assets
-{
-    public static class Localization
-    {
-        public static string CurrentSymbol = "US";
-    }
-}
 namespace Memoria.Accessibility.Navigation
 {
     internal static class NativeWorldEntrances

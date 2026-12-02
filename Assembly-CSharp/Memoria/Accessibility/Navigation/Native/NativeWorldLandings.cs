@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Memoria.Assets;
 using UnityEngine;
 
 namespace Memoria.Accessibility.Navigation
 {
     internal static class NativeWorldLandings
     {
+        internal const string DisembarkNotice = "Ready to disembark. Press Cancel.";
         private const string World03BoatInput = "e85c8f8310dc248763ab5c96163276c0a3c1a55537e39ee675b6191c8549162f";
         private const string World09BoatInput = "75178a6849056d0649124285a6df16758c10325e298959f66091c2a1bf54e530";
         private const string World03Director = "91abd486d74b76ce2a5aac1a1651da85175c344a761a4ef08a70bbfef0d2f952";
@@ -98,12 +98,6 @@ namespace Memoria.Accessibility.Navigation
         }
 
         private static bool WorldViewActive => ff9.w_blockReady && ff9.w_frameEventEnable && ff9.w_naviMode != 2;
-
-        // The stock boat script listens for Cancel. EBin swaps Confirm and
-        // Cancel for Japanese event scripts.
-        internal static string DisembarkNotice => Localization.CurrentSymbol == "JP"
-            ? "Ready to disembark. Press Confirm."
-            : "Ready to disembark. Press Cancel.";
 
         internal static NavigationPoint ReadNavigationPosition(EventEngine engine, Actor actor)
         {
