@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Assets.Sources.Scripts.UI.Common;
 
 namespace Memoria.Accessibility.Navigation
 {
@@ -13,11 +14,13 @@ namespace Memoria.Accessibility.Navigation
         private const string World09Director = "a98a4cfab5d909a9a048809d2d2a21de1d86de1eae6d36acbd4dfae946fcd747";
         internal static void Append(List<WorldTargetObservation> result, NavigationContext context, EventEngine engine, WorldGeometrySnapshot geometry)
         {
-            int id = WorldBoatLanding.Destination(context.StoryProgress);
-            if (id < 0 || ff9.world == null || geometry?.Complete != true || geometry.Rules == null || !HasStockDirector(engine))
+            bool palaceSearch = context.Transport.Kind == TransportKind.Foot &&
+                WorldBoatLanding.Destination(context.StoryProgress) == WorldBoatLanding.PalaceShore;
+            if ((!palaceSearch && context.Transport.Kind != TransportKind.Boat) || ff9.world == null ||
+                geometry?.Complete != true || geometry.Rules == null || !HasStockDirector(engine))
                 return;
 
-            if (id == WorldBoatLanding.PalaceShore && context.Transport.Kind == TransportKind.Foot)
+            if (palaceSearch)
             {
                 AppendPalaceSearchArea(result, context, geometry);
                 return;
@@ -25,19 +28,36 @@ namespace Memoria.Accessibility.Navigation
             if (!IsBlueNarciss(context, engine, geometry))
                 return;
 
-            // At these counters the story has named the next destination.
-            // The route uses its coast, which is already visible on the full map.
-            var point = WorldBoatLanding.LandingPoint(id);
-            var shore = geometry.Probe(point, geometry.Rules.CurrentTerrainId, null);
-            if (shore == null || WorldTerrainRules.Topography(shore.TerrainId) != WorldBoatLanding.BoatTerrain)
-                return;
-
-            result.Add(new WorldTargetObservation
+            foreach (var site in WorldBoatLanding.Sites)
             {
-                Id = new TargetIdentity(TargetKind.WorldLocation, context.LogicalMapKey, id),
-                Label = id == WorldBoatLanding.VillageShore ? "Black Mage Village Shore" : "Desert Palace Shore",
-                Position = point, Available = true, Observed = true
-            });
+                if (context.StoryProgress < site.FirstProgress || !HasShoreApproach(geometry, site))
+                    continue;
+
+                string label = site.Label;
+                if (label == null)
+                {
+                    string region = FF9TextTool.WorldLocationText(site.Region);
+                    if (String.IsNullOrEmpty(region))
+                        continue;
+                    label = region + ", beach landing";
+                }
+
+                result.Add(new WorldTargetObservation
+                {
+                    Id = new TargetIdentity(TargetKind.WorldLocation, context.LogicalMapKey, site.Id),
+                    Label = label, Position = site.Point, Available = true, Observed = true
+                });
+            }
+        }
+
+        private static bool HasShoreApproach(WorldGeometrySnapshot geometry, WorldBoatLanding.Site site)
+        {
+            const int beachWater = WorldBoatLanding.BoatTerrain << 2;
+            if (!TryGetOff(geometry, site.Point, beachWater, 0, out var ashore))
+                return false;
+
+            var shore = geometry.ProbeFromSky(ashore, beachWater, null);
+            return shore != null && ff9.m_GetIDArea(shore.TerrainId) == site.Region;
         }
 
         private static void AppendPalaceSearchArea(List<WorldTargetObservation> result, NavigationContext context, WorldGeometrySnapshot geometry)
@@ -61,11 +81,12 @@ namespace Memoria.Accessibility.Navigation
         internal static bool? ArrivalReady(NavigationContext context, NavigationTarget target, WorldGeometrySnapshot geometry)
         {
             var physical = target.PhysicalIdentity;
-            int id = physical.NativeId;
-            if (physical.Kind != TargetKind.WorldLocation || !WorldBoatLanding.IsLanding(id))
+            var site = physical.Kind == TargetKind.WorldLocation ? WorldBoatLanding.Find(physical.NativeId) : null;
+            if (site == null)
                 return null;
-            if (WorldBoatLanding.Destination(context.StoryProgress) != id || !WorldBoatLanding.IsNearBeach(context.Position, id) ||
-                WorldTerrainRules.Topography(geometry?.Rules?.CurrentTerrainId ?? -1) != WorldBoatLanding.BoatTerrain)
+            int terrain = geometry?.Rules?.CurrentTerrainId ?? -1;
+            if (context.StoryProgress < site.FirstProgress || !WorldBoatLanding.IsNearBeach(context.Position, site.Id) ||
+                WorldTerrainRules.Topography(terrain) != WorldBoatLanding.BoatTerrain)
                 return false;
 
             var engine = UnityEngine.Object.FindObjectOfType<EventEngine>();
@@ -78,6 +99,13 @@ namespace Memoria.Accessibility.Navigation
             if (map == null || map.Length <= 37 || map[35] != 0 || map[37] != 0)
                 return false;
 
+            return TryGetOff(geometry, context.Position, terrain, ff9.w_moveCHRControl_RotTrue, out _);
+        }
+
+        private static bool TryGetOff(WorldGeometrySnapshot geometry, NavigationPoint point, int terrain, float heading,
+            out NavigationPoint ashore)
+        {
+            ashore = default;
             var controls = ff9.w_moveCHRControl;
             if (controls == null || controls.Length <= 7)
                 return false;
@@ -85,8 +113,8 @@ namespace Memoria.Accessibility.Navigation
             var boat = controls[7];
             if (foot?.limit == null || foot.limit.Length != 2 || foot.flg_gake != 0 || boat == null || boat.radius <= 0)
                 return false;
-            return WorldBoatLanding.TryGetOff(geometry, context.Position, geometry.Rules.CurrentTerrainId, ff9.w_moveCHRControl_RotTrue,
-                boat.radius, foot.limit[0], foot.limit[1], ff9.w_movementGroundStatus[0], ff9.w_movementGroundStatus[1]);
+            return WorldBoatLanding.TryGetOff(geometry, point, terrain, heading, boat.radius, foot.limit[0], foot.limit[1],
+                ff9.w_movementGroundStatus[0], ff9.w_movementGroundStatus[1], out ashore);
         }
 
         private static bool WorldViewActive => ff9.w_blockReady && ff9.w_frameEventEnable && ff9.w_naviMode != 2;

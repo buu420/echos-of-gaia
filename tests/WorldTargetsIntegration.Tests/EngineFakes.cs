@@ -60,6 +60,7 @@ public static class ff9
     public static Transport[] w_moveCHRControl = new Transport[8];
     public static uint[] w_movementGroundStatus = { 0x5c126670, 0x18ff3cff };
     public static float S(int value) => value / 256f;
+    public static int m_GetIDArea(int terrain) => (terrain & 0x3f00) >> 8;
 }
 public sealed class WMWorld { public WMBlock[,] InitialBlocks = new WMBlock[24, 20]; }
 public sealed class WMBlock
@@ -86,6 +87,8 @@ public static class WMUIData
 }
 public static class FF9TextTool
 {
+    public static string WorldLocationText(int region) => region == 4 ? "Native region" : "Other region";
+
     public static string[] GetTableText(uint table)
     {
         var text = new string[65];

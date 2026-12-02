@@ -9,34 +9,87 @@ namespace Memoria.Accessibility.Navigation
         internal const int PalaceSearchArea = 70;
         internal const int BoatTerrain = 53;
         private const float ArrivalArea = 2f;
+        private const int BeachIdStart = 128;
+        private const int FirstVoyage = 9400;
+        private const int PalaceBriefing = 9450;
         // Open ground east of the two native sand pit trigger cells.
         internal static readonly NavigationPoint PalaceSearchPoint = new NavigationPoint(1256f, 2.734375f, -270f);
 
+        internal sealed class Site
+        {
+            internal readonly int Id, Region, FirstProgress;
+            internal readonly NavigationPoint Point;
+            internal readonly string Label;
+
+            internal Site(int id, int region, int firstProgress, NavigationPoint point, string label)
+            {
+                Id = id;
+                Region = region;
+                FirstProgress = firstProgress;
+                Point = point;
+                Label = label;
+            }
+
+            internal Site(int region, int x, int z)
+                : this(BeachIdStart + region, region, FirstVoyage, new NavigationPoint(x / 256f, 0, z / 256f), null)
+            {
+            }
+        }
+
+        // The stock world mesh supplies a sailing approach to each beach region.
+        // These are native fixed-point water coordinates with a verified foot landing.
+        // The Black Mage Village landing is the named approach to beach region 29.
+        internal static readonly Site[] Sites =
+        {
+            new Site(VillageShore, 29, FirstVoyage, new NavigationPoint(955.054932f, 0, -307.120911f), "Black Mage Village Shore"),
+            new Site(PalaceShore, 37, PalaceBriefing, new NavigationPoint(1288.304810f, 0, -309.229248f), "Desert Palace Shore"),
+            new Site(4, 228379, -252314),
+            new Site(5, 262246, -262451),
+            new Site(13, 213811, -181393),
+            new Site(16, 278938, -255273),
+            new Site(17, 325822, -267009),
+            new Site(18, 303646, -258270),
+            new Site(19, 281617, -270000),
+            new Site(25, 291463, -166390),
+            new Site(30, 272400, -91658),
+            new Site(31, 260919, -118644),
+            new Site(33, 222014, -51713),
+            new Site(37, 333791, -102604),
+            new Site(38, 285447, -57577),
+            new Site(46, 55603, -205210),
+            new Site(47, 82022, -227696),
+            new Site(49, 158766, -292858),
+            new Site(50, 125747, -288699),
+            new Site(51, 131045, -51920),
+            new Site(52, 116326, -61703),
+            new Site(58, 253637, -22789)
+        };
+
         internal static int Destination(int progress)
         {
-            if (progress >= 9400 && progress < 9450)
+            if (progress >= FirstVoyage && progress < PalaceBriefing)
                 return VillageShore;
-            if (progress >= 9450 && progress < 9510)
+            if (progress >= PalaceBriefing && progress < 9510)
                 return PalaceShore;
             return -1;
         }
 
-        internal static bool IsLanding(int id)
+        internal static Site Find(int id)
         {
-            return id == VillageShore || id == PalaceShore;
+            foreach (var site in Sites)
+                if (site.Id == id)
+                    return site;
+            return null;
         }
 
-        internal static NavigationPoint LandingPoint(int id)
-        {
-            // Points on the original sailing side of a shared coast. The native
-            // get-off probe places the player a few units inland on the walking side.
-            return id == VillageShore ? new NavigationPoint(955.054932f, 0, -307.120911f) :
-                new NavigationPoint(1288.304810f, 0, -309.229248f);
-        }
+        internal static bool IsLanding(int id) => Find(id) != null;
+
+        internal static NavigationPoint LandingPoint(int id) => Find(id)?.Point ?? default;
 
         internal static bool IsNearBeach(NavigationPoint current, int id)
         {
-            return WorldCoordinates.Distance(current, LandingPoint(id)) <= ArrivalArea;
+            var site = Find(id);
+            return site != null && WorldCoordinates.Distance(current, site.Point) <= ArrivalArea;
         }
 
         internal static bool IsNearPalaceShore(NavigationPoint position)
@@ -44,12 +97,6 @@ namespace Memoria.Accessibility.Navigation
             // Keep the embarked objective from sending a player back to the
             // ship immediately after landing, before the pits come into view.
             return WorldCoordinates.Distance(position, LandingPoint(PalaceShore)) <= 130f;
-        }
-
-        internal static bool TryGetOff(WorldGeometrySnapshot geometry, NavigationPoint position, int terrain,
-            float heading, int boatRadius, uint walkingHigh, uint walkingLow, uint groundHigh, uint groundLow)
-        {
-            return TryGetOff(geometry, position, terrain, heading, boatRadius, walkingHigh, walkingLow, groundHigh, groundLow, out _);
         }
 
         internal static bool TryGetOff(WorldGeometrySnapshot geometry, NavigationPoint position, int terrain,

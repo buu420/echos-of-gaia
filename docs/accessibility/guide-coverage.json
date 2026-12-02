@@ -965,7 +965,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldBoatLanding.cs",
-      "sha256": "fc900fd8c5ba5df51a275b40e99c437c15b5fb415fee13f341f2455cc2213c6c"
+      "sha256": "b9bbe6359a7ff62d177e4b874d541afb170e0a6a5f156ffe26661d04375e643e"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldEntranceScripts.cs",
@@ -997,7 +997,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldLandings.cs",
-      "sha256": "6010f6ddf2ef2e63918f06055b0e65678fb641bd286d815952c7e0afd7cad8ed"
+      "sha256": "0ca24243b1ff49f6233160469fddc0a5ece39d50aab477011d8a656617f21b50"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldLandmarks.cs",
@@ -1009,7 +1009,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldMovement.cs",
-      "sha256": "216e83965fe45d0e26a71d25e5a09f9da59a0fa3933f701590ccf881ab0c0913"
+      "sha256": "9414d1fca7a2207dbc91a6fc31cfc427bc6667bdafd3772c0df47bec7aa38f2b"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationContext.cs",

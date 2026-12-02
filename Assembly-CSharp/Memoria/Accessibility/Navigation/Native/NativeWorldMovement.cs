@@ -116,7 +116,8 @@ namespace Memoria.Accessibility.Navigation
             public WorldMovementState Read(NavigationContext context,NavigationTarget target)
             {
                 var physical = target.PhysicalIdentity;
-                bool landing = physical.Kind == TargetKind.WorldLocation && WorldBoatLanding.IsLanding(physical.NativeId) && WorldBoatLanding.IsNearBeach(context.Position, physical.NativeId);
+                bool landing = context.Transport.Kind == TransportKind.Boat && physical.Kind == TargetKind.WorldLocation &&
+                    WorldBoatLanding.IsNearBeach(context.Position, physical.NativeId);
                 bool? readiness = landing ? NativeWorldLandings.ArrivalReady(context, target, NativeWorldGeometry.Read(context, target)) : null;
                 bool memoria = NativeWorldLandmarks.IsMemoria(target);
                 if (memoria)

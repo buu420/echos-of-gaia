@@ -42,7 +42,7 @@ internal static partial class Program
             Position = new NavigationPoint(924.3607f, -0.703125f, -183.408f), Foreground = true, CanInspect = true
         };
         var berth = WorldBoatLanding.LandingPoint(WorldBoatLanding.VillageShore);
-        var geometry = BoatBeach(context.Generation, berth, WorldBoatLanding.BoatTerrain);
+        var geometry = BoatBeaches(context.Generation, (berth, WorldBoatLanding.BoatTerrain, 29));
         WorldTargetObservation Shore() => NativeWorldTargets.Read(context, geometry)
             .SingleOrDefault(target => target.Id.NativeId == WorldBoatLanding.VillageShore);
 
@@ -68,7 +68,7 @@ internal static partial class Program
         Require(Shore() == null, "The shore appeared before the story briefing.");
         context.StoryProgress = villageProgress;
         ff9.w_naviMode = 2;
-        Require(NativeWorldTargets.Read(context, BoatBeach(context.Generation, berth, 54))
+        Require(NativeWorldTargets.Read(context, BoatBeaches(context.Generation, (berth, 54, 29)))
             .All(target => target.Id.NativeId != WorldBoatLanding.VillageShore), "The story landing bypassed the active terrain proof.");
 
         context.Position = berth;
@@ -94,13 +94,27 @@ internal static partial class Program
         context.StoryProgress = 9450;
         context.Position = new NavigationPoint(950.1289f, -0.703125f, -305.0586f);
         var palaceBerth = WorldBoatLanding.LandingPoint(WorldBoatLanding.PalaceShore);
-        var palaceGeometry = BoatBeach(context.Generation, palaceBerth, WorldBoatLanding.BoatTerrain);
-        var secondVoyage = NativeWorldTargets.Read(context, palaceGeometry);
-        Require(secondVoyage.Any(item => item.Id.NativeId == WorldBoatLanding.PalaceShore) && Shore() == null,
-            "Story did not switch to the distant Desert Palace shore at the reported checkpoint.");
+        var regional = WorldBoatLanding.Sites.Single(site => site.Region == 4);
+        var wrongRegion = WorldBoatLanding.Sites.Single(site => site.Region == 5);
+        var voyageGeometry = BoatBeaches(context.Generation, (berth, WorldBoatLanding.BoatTerrain, 29),
+            (palaceBerth, WorldBoatLanding.BoatTerrain, 37), (regional.Point, WorldBoatLanding.BoatTerrain, 4),
+            (wrongRegion.Point, WorldBoatLanding.BoatTerrain, 4));
+        var secondVoyage = new WorldTargetCatalog().Build(context, NativeWorldTargets.Read(context, voyageGeometry), null);
+        Require(secondVoyage.Targets.Any(item => item.Id.NativeId == WorldBoatLanding.PalaceShore && item.Category == NavigationCategory.Towns) &&
+            secondVoyage.Targets.Any(item => item.Id.NativeId == WorldBoatLanding.VillageShore) &&
+            secondVoyage.Targets.Any(item => item.Id.NativeId == regional.Id && item.Label == "Native region, beach landing") &&
+            secondVoyage.Targets.All(item => item.Id.NativeId != wrongRegion.Id && item.NativeLocationId != 33),
+            "The sailing list omitted a distant beach or included an inland or mismatched beach target.");
         context.StoryProgress = 9510;
-        Require(NativeWorldTargets.Read(context, palaceGeometry).All(item => item.Id.NativeId != WorldBoatLanding.PalaceShore),
-            "The Palace landing was still offered after the first entrance.");
+        Require(NativeWorldTargets.Read(context, voyageGeometry).Any(item => item.Id.NativeId == WorldBoatLanding.PalaceShore),
+            "The learned Palace shore disappeared after the first entrance.");
+        context.Position = berth;
+        Require(NativeWorldLandings.ArrivalReady(context, target, voyageGeometry) == true,
+            "An earlier shore lost its ordinary disembark action after story progress.");
+        context.Position = regional.Point;
+        target.Id = new TargetIdentity(TargetKind.WorldLocation, context.LogicalMapKey, regional.Id);
+        Require(NativeWorldLandings.ArrivalReady(context, target, voyageGeometry) == true,
+            "The regional landing did not expose the native disembark action.");
 
         var actor = new Actor
         {
@@ -118,22 +132,31 @@ internal static partial class Program
         Console.WriteLine("PASS Blue Narciss native harbor targets, learned shore routes, committed pose and disembark gates");
     }
 
-    private static WorldGeometrySnapshot BoatBeach(long generation, NavigationPoint berth, int terrain)
+    private static WorldGeometrySnapshot BoatBeaches(long generation, params (NavigationPoint Point, int Terrain, int Region)[] sites)
     {
-        int block = (int)(berth.X / 64) + 24 * (int)(-berth.Z / 64);
-        var a = new NavigationPoint(berth.X - 5, 0, berth.Z - 6);
-        var b = new NavigationPoint(berth.X + .3f, 0, berth.Z - 6);
-        var c = new NavigationPoint(berth.X - 5, 0, berth.Z + 6);
-        var d = new NavigationPoint(berth.X + .3f, 0, berth.Z + 6);
-        var e = new NavigationPoint(berth.X + 6, 0, berth.Z - 6);
-        var f = new NavigationPoint(berth.X + 6, 0, berth.Z + 6);
-        return new WorldGeometrySnapshot(generation, "shore", new[]
+        var faces = sites.SelectMany((site, index) =>
         {
-            Face(0, terrain, a, b, c), Face(1, terrain, b, d, c),
-            Face(2, 30, b, e, d), Face(3, 30, e, f, d)
-        }, new TransportRules { ControlMode = 7, ControlType = 2, LimitHigh = 0x02600000, CurrentTerrainId = terrain << 2 }, true);
+            var berth = site.Point;
+            int block = (int)(berth.X / 64) + 24 * (int)(-berth.Z / 64);
+            int sea = site.Terrain << 2, land = 30 << 2 | site.Region << 8;
+            var a = new NavigationPoint(berth.X - 5, 0, berth.Z - 6);
+            var b = new NavigationPoint(berth.X + .3f, 0, berth.Z - 6);
+            var c = new NavigationPoint(berth.X - 5, 0, berth.Z + 6);
+            var d = new NavigationPoint(berth.X + .3f, 0, berth.Z + 6);
+            var e = new NavigationPoint(berth.X + 6, 0, berth.Z - 6);
+            var f = new NavigationPoint(berth.X + 6, 0, berth.Z + 6);
+            return new[]
+            {
+                Face(0, sea, a, b, c), Face(1, sea, b, d, c),
+                Face(2, land, b, e, d), Face(3, land, e, f, d)
+            };
 
-        WorldSurface Face(int id, int terrain, params NavigationPoint[] points) =>
-            new WorldSurface { Id = id, BlockId = block, TerrainId = terrain << 2, NormalY = 1, Vertices = points };
+            WorldSurface Face(int id, int terrain, params NavigationPoint[] points) =>
+                new WorldSurface { Id = 4 * index + id, BlockId = block, TerrainId = terrain, NormalY = 1, Vertices = points };
+        }).ToArray();
+        return new WorldGeometrySnapshot(generation, "shore", faces, new TransportRules
+        {
+            ControlMode = 7, ControlType = 2, LimitHigh = 0x02600000, CurrentTerrainId = sites[0].Terrain << 2
+        }, true);
     }
 }
