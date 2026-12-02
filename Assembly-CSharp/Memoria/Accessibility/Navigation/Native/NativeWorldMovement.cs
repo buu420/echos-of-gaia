@@ -39,21 +39,60 @@ namespace Memoria.Accessibility.Navigation
                 return;
             }
             _outcome=_owned.Tick(context,fresh);
-            if(_outcome.Outcome==WorldOutcome.Moving && !_owned.NativeTown)ValidateNextNativeStep(context,fresh);
+            bool nativeBoat = context.Transport.Kind == TransportKind.Boat && ff9.w_moveCHRControl_No == 7 &&
+                ff9.w_moveCHRControlPtr?.type == 2;
+            if (_outcome.Outcome == WorldOutcome.Moving && !_owned.NativeTown && !nativeBoat)
+                ValidateNextNativeStep(context, fresh);
         }
+
+        // Stock ship movement has already applied throttle, inertia and
+        // the coastline turn to this candidate. Validate before it moves.
+        internal static bool AllowBoatStep(Vector3 next)
+        {
+            if (_owned.Owner == 0 || _route.Transport.Kind != TransportKind.Boat)
+                return true;
+
+            var context = NativeNavigationContext.Read();
+            if (!context.CanControl || context.Generation != _route.Generation || !_route.Transport.Equals(context.Transport))
+            {
+                ReleaseCurrent(StopReason.UnknownContext);
+                _outcome = new WorldMovementOutcome { Outcome = WorldOutcome.Interrupted, Reason = StopReason.UnknownContext };
+                return false;
+            }
+
+            var world = ff9.w_moveActorPtr.World;
+            if (world != null && world.Settings.WrapWorld)
+                next = world.GetAbsolutePositionOf(next);
+            return ValidateStep(context, _target, new NavigationPoint(next.x, next.y, next.z));
+        }
+
         private static void ValidateNextNativeStep(NavigationContext context,NavigationTarget target)
         {
             WorldSteeringCommand command;if(!WorldMovementOverlay.TryRead(out command))return;
-            var geometry=NativeWorldGeometry.Read(context,target);var control=ff9.w_moveCHRControlPtr;
-            if(geometry==null || !geometry.Complete){RejectStep();return;}
+            var control=ff9.w_moveCHRControlPtr;
             float heading;
             if(control.type==0)heading=(-ff9.ratan2(-command.LY,command.LX)+90)+ff9.w_cameraSysDataCamera.rotation;
             else heading=ff9.w_moveActorPtr.rot[1]+ff9.PsxRot(control.speed_rotation*command.LX>>7);
             float speed=control.type==0?Mathf.Abs(ff9.S(control.speed_move)):Mathf.Max(Mathf.Abs(ff9.w_moveCHRControl_XZSpeed),Mathf.Abs(ff9.S(control.speed_move)))*(ff9.w_moveDoping?2:1);
-            var next=WorldCoordinates.Canonical(new NavigationPoint(context.Position.X+ff9.rsin(heading+180)*speed,context.Position.Y,context.Position.Z+ff9.rcos(heading+180)*speed));
-            var cache=new PrivateWorldCache(geometry.NativeCache);var hit=geometry.Probe(context.Position,geometry.Rules.CurrentTerrainId,cache);WorldSurface end;
-            int startCell=WorldGeometrySnapshot.Cell(context.Position),goalCell=target.PhysicalIdentity.Kind==TargetKind.WorldLocation?WorldGeometrySnapshot.Cell(_route.ApproachPoint):-1;
-            if(!geometry.Segment(context.Position,next,hit,cache,startCell,goalCell,out end))RejectStep();
+            var next = new NavigationPoint(context.Position.X + ff9.rsin(heading + 180) * speed, context.Position.Y,
+                context.Position.Z + ff9.rcos(heading + 180) * speed);
+            ValidateStep(context, target, next);
+        }
+
+        private static bool ValidateStep(NavigationContext context, NavigationTarget target, NavigationPoint next)
+        {
+            var geometry = NativeWorldGeometry.Read(context, target);
+            if (geometry != null && geometry.Complete)
+            {
+                var cache = new PrivateWorldCache(geometry.NativeCache);
+                var start = geometry.Probe(context.Position, geometry.Rules.CurrentTerrainId, cache);
+                int startCell = WorldGeometrySnapshot.Cell(context.Position);
+                int goalCell = target.PhysicalIdentity.Kind == TargetKind.WorldLocation ? WorldGeometrySnapshot.Cell(_route.ApproachPoint) : -1;
+                if (geometry.Segment(context.Position, WorldCoordinates.Canonical(next), start, cache, startCell, goalCell, out _))
+                    return true;
+            }
+            RejectStep();
+            return false;
         }
         private static void RejectStep(){ReleaseCurrent(StopReason.PathInvalid);_outcome=new WorldMovementOutcome{Outcome=WorldOutcome.Interrupted,Reason=StopReason.PathInvalid,Evidence="Next native movement step does not pass the current terrain probe"};}
         private sealed class NativePort : IWorldMovementPort

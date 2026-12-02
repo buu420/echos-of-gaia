@@ -5451,6 +5451,9 @@ public static class ff9
                     Boolean flag3 = ff9.w_movementRoundCheck(ref pos2, rotation, ff9.w_moveCHRControl_No, num9, ref id, ref num4);
                     if (flag3)
                     {
+                        if (ff9.w_moveCHRControl_No == 7 && ff9.w_moveCHRControlPtr.type == 2 &&
+                            !Memoria.Accessibility.Navigation.NativeWorldMovement.AllowBoatStep(pos2))
+                            break;
                         ff9.w_moveActorPtr.pos = pos2;
                         status.id = id;
                         status.ground_height = pos2.y;

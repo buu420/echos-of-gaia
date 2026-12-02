@@ -770,6 +770,7 @@ namespace FF9Access.Tests
                     "HonoInputManager|GetHorizontalNavigation|Input.GetAxis",
                     "HonoInputManager|GetVerticalNavigation|Input.GetAxis",
                     "ff9|w_movementControl|NativeWorldMovement.BeforeMovement",
+                    "ff9|w_movementControl|NativeWorldMovement.AllowBoatStep",
                     "ff9|w_moveGetPadStateLX|WorldMovementOverlay.TryLX",
                     "ff9|w_moveGetPadStateLY|WorldMovementOverlay.TryLY",
                     "ff9|w_moveGetPadStateR|WorldMovementOverlay.TryThrottle",

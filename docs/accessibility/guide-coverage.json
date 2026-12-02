@@ -712,6 +712,10 @@
       "sha256": "152fba9d25b4b85e4eeb3daaa3c9ebb5f96aef925615893ab0c3a262448d99f5"
     },
     {
+      "path": "Assembly-CSharp/Global/ff9/ff9.cs",
+      "sha256": "ae0f264ee8f89741c01398c00fbd283781831ff99464f9c534911f741e7ff205"
+    },
+    {
       "path": "Assembly-CSharp/Global/Dialog/Dialog.cs",
       "sha256": "68536496d93109c88a1e0db535949f02942cea90b1eb5045047e212ebcb9d83e"
     },
@@ -1002,6 +1006,10 @@
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldTargets.cs",
       "sha256": "8aecc5f75f767c7f6db2296f15c4ff04b86bdd4a5c9820a9c5e871a218f1d8b3"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldMovement.cs",
+      "sha256": "216e83965fe45d0e26a71d25e5a09f9da59a0fa3933f701590ccf881ab0c0913"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationContext.cs",
