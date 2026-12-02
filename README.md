@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.39 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.39)**
+**[Download 0.1.40 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.40)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,13 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.40 adds reachable harbors and beach landings to Towns while you steer
+the Blue Narciss. Select Desert Palace Shore after the story briefing and
+start auto-travel. Press Cancel at the landing when prompted, then use
+Story to reach the sand pit area. Turn the world camera with the shoulder
+controls to hear the visible pits and sand plumes. The full map lists the
+destinations the game currently marks.
 
 0.1.39 improves Blue Narciss navigation and card-game speech. Once you've seen
 the Black Mage Village shore, it stays selectable when you open the full map.

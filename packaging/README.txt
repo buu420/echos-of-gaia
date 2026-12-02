@@ -1,4 +1,4 @@
-Echos of Gaia 0.1.39 beta
+Echos of Gaia 0.1.40 beta
 Final Fantasy IX accessibility mod by buu420
 
 Supported: 64-bit Windows 10/11, Windows Steam FFIX app 377840 build 5378074.
@@ -23,10 +23,16 @@ picker. To go from Japanese to English, open Language, Japanese, select
 English (United States), then choose Back. With Japanese game text selected,
 Story offers the named Light the candle target in the opening room.
 
-On the Blue Narciss, the Black Mage Village shore stays available when the
-full map opens after you see it. Use Cancel when you hear that disembarking
-is ready. Talk to Blank on the bridge to resume sailing. In Lindblum Castle,
-select the Royal Chamber exit to find the guard who opens it.
+While steering the Blue Narciss, open Towns for reachable harbors and beach
+landings. After the story briefing, select Desert Palace Shore and start
+auto-travel. Press Cancel when you hear that disembarking is ready. Follow
+Story inland and use the shoulder controls to turn the camera and hear
+visible sand pits and plumes. Use Confirm at the pit you choose. Talk to
+Blank on the bridge to resume sailing.
+
+The full map lists the game's current markers in Towns. Close it before
+starting auto-travel. In Lindblum Castle, select the Royal Chamber exit
+to find the guard who opens it.
 
 In Tetra Master or Memoria's Tetra Triad and Triple Triad modes, use the
 bumpers in the deck picker to hear the visible values of each copy.
@@ -227,7 +233,7 @@ includes the return to the Evil Forest trail.
 
 Source, current releases, prerequisite links and reports:
 https://github.com/buu420/echos-of-gaia
-https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.39
+https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.40
 
 Based on BlindGuyNW/Memoria and Albeoris/Memoria. The code retains the MIT
 license; dependency and supplied sound notices remain separate. Final Fantasy
