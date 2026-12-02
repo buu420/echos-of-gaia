@@ -100,6 +100,7 @@ namespace FF9Access.Tests
                     "NativeFieldMovement.ReadOutcome|NativeFieldTargets.RoyalChamberGuardApproachPending",
                     "NavigationRuntime.ReadReadyFieldInteraction|NativeFieldTargets.RoyalChamberGuardApproachPending",
                     "NavigationRuntime.ReadMovement|NativeWorldLandings.ArrivalReady",
+                    "NavigationRuntime.ReadMovement|NativeWorldLandings.get_DisembarkNotice",
                     "NativePort.Read|NativeWorldLandings.ArrivalReady",
                     "NativeBurmeciaUptown.Review|NativeFieldTargets.CurrentBgiHash",
                     "NativeBurmeciaUptown.AddStory|StoryTargetCatalog.Wrap",

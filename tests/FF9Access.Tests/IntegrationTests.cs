@@ -72,6 +72,33 @@ namespace FF9Access.Tests
             TestAssert.Equal(RouteOperation.None, ready.RouteOperation);
         }
 
+        public static void NativeArrivalNoticeReplacesGenericInteractionSpeech()
+        {
+            foreach (var motion in new[] { NavigationCommand.StartGuidance, NavigationCommand.StartAutomatic })
+            {
+                var context = TestFixtures.Context("world:1");
+                context.Transport = new TransportIdentity(TransportKind.Boat, 12, 8);
+                var catalog = new CatalogResult();
+                catalog.Targets.Add(new NavigationTarget
+                {
+                    Id = new TargetIdentity(TargetKind.WorldLocation, context.LogicalMapKey, WorldBoatLanding.VillageShore),
+                    Category = NavigationCategory.Towns,
+                    Label = "Black Mage Village Shore",
+                    Generation = context.Generation
+                });
+                var coordinator = new NavigationCoordinator();
+                coordinator.Tick(context, new[] { motion }, catalog, null);
+                var arrived = coordinator.Tick(context, new NavigationCommand[0], catalog, new MovementObservation
+                {
+                    Outcome = MovementOutcome.ReadyToInteract,
+                    Notice = "Ready to disembark. Press Cancel."
+                });
+                TestAssert.Equal(RouteMode.Arrived, arrived.Session.Mode);
+                TestAssert.Equal(1, arrived.Messages.Count);
+                TestAssert.Equal("Ready to disembark. Press Cancel.", arrived.Messages[0]);
+            }
+        }
+
         public static void TargetAndMovementCommandsTakePriorityOverAnOldArrival()
         {
             foreach(var command in new[]{NavigationCommand.NextTarget,NavigationCommand.Stop,NavigationCommand.ManualMovement,NavigationCommand.Confirm,NavigationCommand.ToggleAutomatic,NavigationCommand.ToggleGuidance}) {

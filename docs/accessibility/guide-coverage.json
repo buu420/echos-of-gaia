@@ -993,7 +993,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldLandings.cs",
-      "sha256": "a448f045e3c5892a94bcdfb3c2d8734ce76a5d81a00637f5ec965e5f06e71f58"
+      "sha256": "01dfb28c40edef2b37b2f0c36fc86f4270a22647b687f6adf69dde064d1ad9ca"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldLandmarks.cs",
@@ -1045,7 +1045,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/NavigationCoordinator.cs",
-      "sha256": "b94fa5edc203d20269a1445345dc5d522c99815f346e7ff666367c0dccb4b6ec"
+      "sha256": "33bb420496fbe13962d14b409f1f14da6bd894bc61be415315f358d1b62e2341"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldVisibleLabels.cs",
@@ -1221,7 +1221,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "7c04e5373200d7fb871def3b8d09df086e26f74b437a251231e6f877b7af73b5"
+      "sha256": "7eb46c65a642b4024f33bf9ff56f6eadc0c6e31b8ba553aa215445a6ec56b4c4"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",

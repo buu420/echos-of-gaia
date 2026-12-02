@@ -2,11 +2,17 @@ using System;
 using System.Linq;
 using System.Text;
 using Memoria.Accessibility.Navigation;
+using Memoria.Assets;
 
 internal static partial class Program
 {
     private static void CheckBlueNarcissTargets()
     {
+        Require(NativeWorldLandings.DisembarkNotice == "Ready to disembark. Press Cancel.", "English landing used the wrong native action");
+        Localization.CurrentSymbol = "JP";
+        Require(NativeWorldLandings.DisembarkNotice == "Ready to disembark. Press Confirm.", "Japanese landing used the wrong native action");
+        Localization.CurrentSymbol = "US";
+
         var engine = EventEngine.Instance;
         var helm = new Obj
         {

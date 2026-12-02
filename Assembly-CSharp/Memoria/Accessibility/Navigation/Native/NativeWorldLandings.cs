@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Memoria.Assets;
 using UnityEngine;
 
 namespace Memoria.Accessibility.Navigation
@@ -97,6 +98,12 @@ namespace Memoria.Accessibility.Navigation
         }
 
         private static bool WorldViewActive => ff9.w_blockReady && ff9.w_frameEventEnable && ff9.w_naviMode != 2;
+
+        // The stock boat script listens for Cancel. EBin swaps Confirm and
+        // Cancel for Japanese event scripts.
+        internal static string DisembarkNotice => Localization.CurrentSymbol == "JP"
+            ? "Ready to disembark. Press Confirm."
+            : "Ready to disembark. Press Cancel.";
 
         internal static NavigationPoint ReadNavigationPosition(EventEngine engine, Actor actor)
         {

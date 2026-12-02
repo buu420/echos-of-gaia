@@ -191,7 +191,7 @@ namespace Memoria.Accessibility.Navigation
                 }else {
                     var geometry=NativeWorldGeometry.Read(context,fresh);
                     if (NativeWorldLandings.ArrivalReady(context, fresh, geometry) == true)
-                        return new MovementObservation { Outcome = MovementOutcome.ReadyToInteract, Evidence = "The Blue Narciss can disembark here" };
+                        return new MovementObservation { Outcome = MovementOutcome.ReadyToInteract, Notice = NativeWorldLandings.DisembarkNotice };
                     if(_route.Success && _guideProgress!=null && geometry!=null) {
                         result.ManualStep=_guideProgress.Read(context,_route,p=>CanGuideWorldStep(context,geometry,p,fresh,_route.ApproachPoint));result.RoutePoint=result.ManualStep.Aim;
                     }
@@ -234,6 +234,8 @@ namespace Memoria.Accessibility.Navigation
                 if(context.LogicalMapKey.StartsWith("world:")) {
                     var outcome=NativeWorldMovement.ReadOutcome(context,fresh);result.Reason=outcome.Reason;result.Evidence=outcome.Evidence;
                     result.Outcome=outcome.Outcome==WorldOutcome.Moving?MovementOutcome.Moving:outcome.Outcome==WorldOutcome.TargetMoved?MovementOutcome.TargetMoved:outcome.Outcome==WorldOutcome.ReadyToInteract?MovementOutcome.ReadyToInteract:outcome.Outcome==WorldOutcome.ApproachReached || outcome.Outcome==WorldOutcome.Arrived?MovementOutcome.ApproachReached:outcome.Outcome==WorldOutcome.Interrupted?MovementOutcome.Interrupted:MovementOutcome.Unavailable;
+                    if (outcome.Outcome == WorldOutcome.ReadyToInteract && context.Transport.Kind == TransportKind.Boat)
+                        result.Notice = NativeWorldLandings.DisembarkNotice;
                 }else {
                     var outcome=NativeFieldMovement.ReadOutcome(context,fresh);result.Reason=outcome.Reason;result.Evidence=outcome.Evidence;
                     result.Outcome=outcome.Outcome==FieldOutcome.Moving?MovementOutcome.Moving:outcome.Outcome==FieldOutcome.ReadyToInteract?MovementOutcome.ReadyToInteract:outcome.Outcome==FieldOutcome.TurnNeeded?MovementOutcome.TurnNeeded:outcome.Outcome==FieldOutcome.ArrivedExit?MovementOutcome.ArrivedExit:outcome.Outcome==FieldOutcome.ApproachReached?MovementOutcome.ApproachReached:outcome.Outcome==FieldOutcome.Interrupted?MovementOutcome.Interrupted:outcome.Outcome==FieldOutcome.RouteChanged?MovementOutcome.RouteChanged:MovementOutcome.Unavailable;
