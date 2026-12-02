@@ -1790,9 +1790,16 @@ public class Dialog : MonoBehaviour
             return;
         try
         {
+            Int32 selectedChoice = this.SelectChoice;
+            Boolean inCardGame = UIManager.Instance?.UnityScene == UIManager.Scene.QuadMist;
+            // The card prompts can receive a focus event and a key event
+            // for the same movement in one frame.
+            if (inCardGame && !initial && this.lastCardChoiceFrame == Time.frameCount && this.lastCardChoice == selectedChoice)
+                return;
+
             String[] phrases = this.ChoicePhrases;
             String displayed = Memoria.Accessibility.Navigation.DisplayedChoice.Read(
-                phrases, this.SelectChoice, this.EndChoiceRow - this.startChoiceRow, this.disableIndexes);
+                phrases, selectedChoice, this.EndChoiceRow - this.startChoiceRow, this.disableIndexes);
             String choice = StripFormattingTags(displayed);
             String text = String.IsNullOrEmpty(choice) ? String.Empty : (initial ? "Choose option. " : "") + choice;
             if (initial && !this.typeAnimationEffect && phrases.Length > 0)
@@ -1802,8 +1809,15 @@ public class Dialog : MonoBehaviour
                     text = String.IsNullOrEmpty(text) ? question : question + " " + text;
             }
             if (!String.IsNullOrEmpty(text))
+            {
                 Memoria.Accessibility.AudioDescriptions.NativeAudioDescriptions.SpeakDialogue(
                     this, text, true, !initial || !PreserveForestDialogueSpeech());
+                if (inCardGame)
+                {
+                    this.lastCardChoiceFrame = Time.frameCount;
+                    this.lastCardChoice = selectedChoice;
+                }
+            }
         }
         catch (Exception e)
         {
@@ -1875,6 +1889,8 @@ public class Dialog : MonoBehaviour
     private List<Single> choiceYPositions; // Dummied
 
     private Boolean isChoiceReady;
+    private Int32 lastCardChoiceFrame = -1;
+    private Int32 lastCardChoice = -1;
 
     public static Byte DialogMaximumDepth = 68;
     public static Byte DialogAdditionalRaiseDepth = 22;
