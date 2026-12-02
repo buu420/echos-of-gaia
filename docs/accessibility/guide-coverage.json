@@ -997,7 +997,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldLandings.cs",
-      "sha256": "450fd4a3d5b09224aa24923059513f053a9ed85ce0591e89ab996066ba678de8"
+      "sha256": "6010f6ddf2ef2e63918f06055b0e65678fb641bd286d815952c7e0afd7cad8ed"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldLandmarks.cs",
@@ -1265,7 +1265,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/ArrivalNotice.cs",
-      "sha256": "14035cd4c2ea8e1c5a3314d08796ec8a7eb2262c83eb8f6f3a483a2b751afd8d"
+      "sha256": "24873d34ce5cea466e818b87e255a51770ff992210ea3e6df03f87ccea96e43e"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/ObservedIdentityStore.cs",

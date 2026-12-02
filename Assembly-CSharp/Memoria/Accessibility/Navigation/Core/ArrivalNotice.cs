@@ -6,6 +6,10 @@ namespace Memoria.Accessibility.Navigation
     {
         public static string ApproachReached(NavigationTarget target,bool viewingPoint)
         {
+            var physical = target?.PhysicalIdentity;
+            if (physical?.Kind == TargetKind.WorldLocation && physical.Value.NativeId == WorldBoatLanding.PalaceSearchArea)
+                return "Desert Palace sand pit area reached. Review Story for visible pits. Use the shoulder controls to turn the camera and see more.";
+
             string label=target==null?"the selected target":target.Label;
             if(viewingPoint)return "Reached a viewing point for "+label+". This object has no interaction.";
             if(target!=null && target.IsInteractive)return "Reached "+label+". The game is not offering an interaction there yet.";

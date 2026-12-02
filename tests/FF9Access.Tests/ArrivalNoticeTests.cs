@@ -27,5 +27,18 @@ namespace FF9Access.Tests
             TestAssert.True(update.Messages.Any(m=>m.StartsWith("Reached Alexandrian Soldier")));
             TestAssert.False(update.Messages.Any(m=>m.Contains("ordinary game action")));
         }
+
+        public static void PalaceSearchArrivalExplainsHowToLookForPits()
+        {
+            var target = new NavigationTarget
+            {
+                Id = new TargetIdentity(TargetKind.Story, "world:1", 9510),
+                PhysicalId = new TargetIdentity(TargetKind.WorldLocation, "world:1", WorldBoatLanding.PalaceSearchArea)
+            };
+            string notice = ArrivalNotice.ApproachReached(target, false);
+            TestAssert.True(notice.Contains("Review Story for visible pits"));
+            TestAssert.True(notice.Contains("shoulder controls to turn the camera"));
+            TestAssert.False(notice.Contains("Press Confirm"));
+        }
     }
 }

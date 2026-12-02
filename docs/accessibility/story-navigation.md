@@ -133,7 +133,8 @@ search hint for the Invincible.
 When the story names Black Mage Village or Desert Palace, Story can guide
 the Blue Narciss to the corresponding shore. Use Cancel when disembarking
 is ready. At Desert Palace, follow Story inland to the sand pit area. Story
-lists pits as the camera reveals them and reads observed sand plumes. Use
+lists pits as the camera reveals them and reads observed sand plumes. Turn
+the camera with the game's shoulder controls to review more pits. Use
 Confirm when the native interaction prompt appears at the pit you choose.
 
 On the full world map, Towns includes the game's marked places. A marker

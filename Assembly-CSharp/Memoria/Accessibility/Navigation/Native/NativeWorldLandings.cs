@@ -54,7 +54,7 @@ namespace Memoria.Accessibility.Navigation
             {
                 Id = new TargetIdentity(TargetKind.WorldLocation, context.LogicalMapKey, WorldBoatLanding.PalaceSearchArea),
                 Label = "Desert Palace sand pit search area", Position = point, Available = true, Observed = true,
-                Availability = "Approach the desert and review the sand pits as they come into view."
+                Availability = "Approach the desert. Turn the world camera with the shoulder controls to bring the sand pits into view."
             });
         }
 
