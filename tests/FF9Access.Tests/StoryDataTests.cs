@@ -171,8 +171,9 @@ namespace FF9Access.Tests
             TestAssert.Equal(2, listener.GetProperty("sid").GetInt32());
             TestAssert.Equal(4, listener.GetProperty("playerSid").GetInt32());
             TestAssert.Equal(9400, listener.GetProperty("minimum").GetInt32());
-            TestAssert.Equal(9401, listener.GetProperty("maximum").GetInt32());
-            TestAssert.Equal(9410, listener.GetProperty("milestones").EnumerateArray().Single().GetInt32());
+            TestAssert.Equal(9510, listener.GetProperty("maximum").GetInt32());
+            TestAssert.True(listener.GetProperty("milestones").EnumerateArray()
+                .Select(milestone => milestone.GetInt32()).SequenceEqual(new[] { 9410, 9510 }));
             TestAssert.Equal("6b3c4da86f33c8280e0bebf12db7938205d3ee0697e2c9e58d1da82ff6c8d7ba",
                 listener.GetProperty("hash").GetString());
             TestAssert.Equal("29968866dae1f734d672b4279f177df8c51c3c1e6dc55497020b61970caa87a0",

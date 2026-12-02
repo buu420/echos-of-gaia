@@ -52,6 +52,7 @@ namespace Memoria.Accessibility.Navigation
         public NavigationPoint Position;
         public TransportIdentity Transport;
         public bool CanControl, Foreground, CanInspect;
+        public bool WorldMapOpen;
         public bool MinigameInspection;
         public bool MenuOpen;
         public string CurrentLocation, CurrentRegion;

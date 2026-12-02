@@ -112,6 +112,7 @@ namespace Memoria.Accessibility.Navigation
     }
     internal static class NativeWorldLandmarks
     {
+        internal static bool SandPitsEnabled() => true;
         internal static bool InCamera;
         internal static bool VisibleEntrance(int[] tags, NavigationPoint marker, NavigationContext context, WorldGeometrySnapshot geometry) => InCamera;
         internal static bool OnScreen(UnityEngine.Vector3 point) => InCamera;

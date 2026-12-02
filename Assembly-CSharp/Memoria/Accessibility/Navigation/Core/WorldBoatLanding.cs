@@ -6,8 +6,11 @@ namespace Memoria.Accessibility.Navigation
     {
         internal const int VillageShore = 68;
         internal const int PalaceShore = 69;
+        internal const int PalaceSearchArea = 70;
         internal const int BoatTerrain = 53;
         private const float ArrivalArea = 2f;
+        // Open ground east of the two native sand pit trigger cells.
+        internal static readonly NavigationPoint PalaceSearchPoint = new NavigationPoint(1256f, 2.734375f, -270f);
 
         internal static int Destination(int progress)
         {

@@ -79,6 +79,55 @@ namespace FF9Access.Tests
             var update=new NavigationCoordinator().Tick(Context(),new[]{NavigationCommand.ModifierOpened},result,null);
             TestAssert.True(update.Messages[0].Contains(result.UnavailableReason));
         }
+
+        public static void FullMapKeepsShownMarkersWithoutMakingThemRoutes()
+        {
+            var context = Context();
+            var reachable = Target(1, 4);
+            var acrossWater = Target(2, 36);
+            var closed = Target(3, 5);
+            var unmarked = Target(4, 36);
+            reachable.NativeLocationId = 1;
+            acrossWater.NativeLocationId = 2;
+            closed.NativeLocationId = 3;
+            closed.WorldEntranceTags = Array.Empty<int>();
+            unmarked.Evidence = VisibilityEvidence.NativeDoorTile;
+            unmarked.NativeLocationId = 4;
+            var source = Catalog(reachable, acrossWater, closed, unmarked);
+            var geometry = Strip();
+            var index = WorldReachabilityIndex.Build(geometry);
+            context.WorldMapOpen = true;
+            context.CanControl = false;
+            context.CanInspect = true;
+
+            var pending = WorldTargetCatalog.Filter(context, source, geometry, null);
+            TestAssert.Equal(3, pending.Targets.Count);
+            TestAssert.True(pending.Targets.All(WorldTargetCatalog.IsMapMarkerOnly));
+            var ready = WorldTargetCatalog.Filter(context, source, geometry, index);
+            TestAssert.Equal(3, ready.Targets.Count);
+            TestAssert.True(ready.Find(reachable.Id).ApproachCandidates.Length > 0);
+            TestAssert.True(WorldTargetCatalog.IsMapMarkerOnly(ready.Find(acrossWater.Id)));
+            TestAssert.True(WorldTargetCatalog.IsMapMarkerOnly(ready.Find(closed.Id)));
+
+            var coordinator = new NavigationCoordinator();
+            var chart = coordinator.Tick(context, new[] { NavigationCommand.StartAutomatic }, ready, null);
+            TestAssert.Equal(reachable.Id, chart.Selected.Id);
+            TestAssert.Equal(RouteOperation.None, chart.RouteOperation);
+            TestAssert.True(chart.Messages.Contains("Close the full map before traveling."));
+            var remote = coordinator.Tick(context, new[] { NavigationCommand.NextTarget, NavigationCommand.StartAutomatic }, ready, null);
+            TestAssert.Equal(acrossWater.Id, remote.Selected.Id);
+            TestAssert.Equal(RouteOperation.None, remote.RouteOperation);
+            TestAssert.True(remote.Messages.Any(line => line.Contains("map marker, Route unavailable from here")));
+            coordinator.Tick(context, new[] { NavigationCommand.PreviousTarget }, ready, null);
+
+            context.WorldMapOpen = false;
+            context.CanControl = true;
+            var travel = WorldTargetCatalog.Filter(context, source, geometry, index);
+            TestAssert.Equal(1, travel.Targets.Count);
+            var route = coordinator.Tick(context, new[] { NavigationCommand.StartAutomatic }, travel, null);
+            TestAssert.Equal(reachable.Id, route.Selected.Id);
+            TestAssert.Equal(RouteOperation.StartAutomatic, route.RouteOperation);
+        }
         public static void OldVehicleRulesCannotBeAppliedToNewTransport()
         {
             var foot=Strip();var index=WorldReachabilityIndex.Build(foot);

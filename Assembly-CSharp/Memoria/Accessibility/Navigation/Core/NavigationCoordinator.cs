@@ -29,7 +29,7 @@ namespace Memoria.Accessibility.Navigation
             context=context??new NavigationContext();catalog=catalog??new CatalogResult();commands=commands??new NavigationCommand[0];
             var update=new NavigationUpdate{Context=context,Category=_category,Movement=movement,IsPlanning=movement!=null && movement.IsPlanning,ControllerNaming=controllerNaming};
             RouteMode old=Session.Mode;var decision=Session.Update(context,NavigationSignal.None);
-            if(context.CanControl && (_map!=context.LogicalMapKey || _save!=context.SaveIdentity || !_transport.Equals(context.Transport))) {bool followStory=_map!=null && _category==NavigationCategory.Story;_map=context.LogicalMapKey;_save=context.SaveIdentity;_transport=context.Transport;_category=followStory?NavigationCategory.Story:_map.StartsWith("world:")?NavigationCategory.Towns:NavigationCategory.Exits;_hasSelection=_lost=false;}
+            if((context.CanControl || context.WorldMapOpen && context.CanInspect) && (_map!=context.LogicalMapKey || _save!=context.SaveIdentity || !_transport.Equals(context.Transport))) {bool followStory=_map!=null && _category==NavigationCategory.Story;_map=context.LogicalMapKey;_save=context.SaveIdentity;_transport=context.Transport;_category=followStory?NavigationCategory.Story:_map.StartsWith("world:")?NavigationCategory.Towns:NavigationCategory.Exits;_hasSelection=_lost=false;}
             if(!_hasSelection)SelectFirst(catalog);
             update.Selected=_hasSelection?catalog.Find(_selected):null;
             if(context.CanControl && _hasSelection && update.Selected==null && _category==NavigationCategory.Story) {
@@ -83,11 +83,13 @@ namespace Memoria.Accessibility.Navigation
                     update.Selected=_hasSelection?catalog.Find(_selected):null;signal=NavigationSignal.TargetChanged;update.Messages.Add(SelectionText(catalog));
                 }else if(command==NavigationCommand.ToggleGuidance || command==NavigationCommand.StartGuidance) {
                     if(update.Selected==null){update.Messages.Add(SelectionText(catalog));continue;}
+                    if (context.WorldMapOpen) { update.Messages.Add(WorldMapTravelMessage(update.Selected)); continue; }
                     signal=command==NavigationCommand.StartGuidance?NavigationSignal.StartGuidance:NavigationSignal.ToggleGuidance;
                 }else if(command==NavigationCommand.ToggleAutomatic || command==NavigationCommand.StartAutomatic) {
                     if(command==NavigationCommand.ToggleAutomatic && Session.Mode==RouteMode.Moving)signal=NavigationSignal.Stop;
                     else if(update.Selected==null){update.Messages.Add(SelectionText(catalog));continue;}
                     else if(InformationOnly(update.Selected)){update.Messages.Add(InformationText(update.Selected));continue;}
+                    else if (context.WorldMapOpen) { update.Messages.Add(WorldMapTravelMessage(update.Selected)); continue; }
                     else signal=NavigationSignal.StartAutomatic;
                 }else if(command==NavigationCommand.Stop)signal=NavigationSignal.Stop;
                 else if(command==NavigationCommand.ManualMovement)signal=NavigationSignal.ManualMovement;
@@ -118,10 +120,17 @@ namespace Memoria.Accessibility.Navigation
         }
         private void SelectFirst(CatalogResult catalog){foreach(var target in catalog.Targets)if(target.Category==_category){_selected=target.Id;_hasSelection=true;break;}}
         private List<NavigationTarget> Choices(CatalogResult catalog){var result=new List<NavigationTarget>();foreach(var target in catalog.Targets)if(target.Category==_category)result.Add(target);return result;}
-        private static bool InformationOnly(NavigationTarget target){return target!=null && target.Category==NavigationCategory.Story && !target.PhysicalId.HasValue;}
+        private static bool InformationOnly(NavigationTarget target){return target!=null && (target.Category==NavigationCategory.Story && !target.PhysicalId.HasValue || WorldTargetCatalog.IsMapMarkerOnly(target));}
         private static string InformationText(NavigationTarget target){return System.String.IsNullOrEmpty(target.Availability)?target.Label:target.Availability;}
+        private static string WorldMapTravelMessage(NavigationTarget target) => InformationOnly(target)
+            ? InformationText(target) : "Close the full map before traveling.";
         private string SelectionText(CatalogResult catalog){var choices=Choices(catalog);if(choices.Count==0)return _category+". "+(catalog.UnavailableReason??("No "+_category.ToString().ToLowerInvariant()+" currently presented."));for(int i=0;i<choices.Count;i++)if(choices[i].Id.Equals(_selected))return _category+". "+SelectionLabel(choices[i])+", "+(i+1)+" of "+choices.Count+".";return "Selected target unavailable.";}
-        public static string SelectionLabel(NavigationTarget target){return target.Label+(target.Evidence==VisibilityEvidence.ObservedFieldLandmark?", last seen":"");}
+        public static string SelectionLabel(NavigationTarget target)
+        {
+            if (WorldTargetCatalog.IsMapMarkerOnly(target))
+                return target.Label + ", map marker, " + InformationText(target).TrimEnd('.');
+            return target.Label + (target.Evidence == VisibilityEvidence.ObservedFieldLandmark ? ", last seen" : "");
+        }
         private static string Label(NavigationTarget target){return target==null?"the selected target":target.Label;}
         private static NavigationCategory[] Categories(NavigationContext context){return context.LogicalMapKey!=null && context.LogicalMapKey.StartsWith("world:")?new[]{NavigationCategory.Story,NavigationCategory.Towns,NavigationCategory.Regions,NavigationCategory.Vehicles}:new[]{NavigationCategory.Story,NavigationCategory.Exits,NavigationCategory.People,NavigationCategory.Objects,NavigationCategory.Items};}
         public static string ModifierHelp(string naming){return "D-pad left and right categories; up and down targets; L3 guidance; R3 automatic travel; "+(naming=="PlayStation"?"Circle":naming=="Generic"?"right face button":"B")+" stop. Release the trigger after choosing.";}

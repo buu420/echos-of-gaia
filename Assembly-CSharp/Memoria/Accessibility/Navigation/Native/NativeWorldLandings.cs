@@ -11,40 +11,25 @@ namespace Memoria.Accessibility.Navigation
         private const string World09BoatInput = "75178a6849056d0649124285a6df16758c10325e298959f66091c2a1bf54e530";
         private const string World03Director = "91abd486d74b76ce2a5aac1a1651da85175c344a761a4ef08a70bbfef0d2f952";
         private const string World09Director = "a98a4cfab5d909a9a048809d2d2a21de1d86de1eae6d36acbd4dfae946fcd747";
-        private static WMWorld _seenWorld;
-        private static long _seenGeneration;
-        private static string _seenSave;
-        private static TransportIdentity _seenTransport;
-        private static int _seenLanding = -1;
-        private static bool _seen;
-
         internal static void Append(List<WorldTargetObservation> result, NavigationContext context, EventEngine engine, WorldGeometrySnapshot geometry)
         {
             int id = WorldBoatLanding.Destination(context.StoryProgress);
-            var world = ff9.world;
-            if (_seenWorld != world || _seenGeneration != context.Generation || _seenSave != context.SaveIdentity ||
-                !_seenTransport.Equals(context.Transport) || _seenLanding != id)
-            {
-                _seen = false;
-                _seenWorld = world;
-                _seenGeneration = context.Generation;
-                _seenSave = context.SaveIdentity;
-                _seenTransport = context.Transport;
-                _seenLanding = id;
-            }
-            if (id < 0 || world == null || !IsBlueNarciss(context, engine, geometry))
+            if (id < 0 || ff9.world == null || geometry?.Complete != true || geometry.Rules == null || !HasStockDirector(engine))
                 return;
 
+            if (id == WorldBoatLanding.PalaceShore && context.Transport.Kind == TransportKind.Foot)
+            {
+                AppendPalaceSearchArea(result, context, geometry);
+                return;
+            }
+            if (!IsBlueNarciss(context, engine, geometry))
+                return;
+
+            // At these counters the story has named the next destination.
+            // The route uses its coast, which is already visible on the full map.
             var point = WorldBoatLanding.LandingPoint(id);
             var shore = geometry.Probe(point, geometry.Rules.CurrentTerrainId, null);
             if (shore == null || WorldTerrainRules.Topography(shore.TerrainId) != WorldBoatLanding.BoatTerrain)
-                return;
-
-            // The full map hides the camera view and pauses sailing. Keep a
-            // previous sighting while the same stock shore remains reachable.
-            if (!_seen)
-                _seen = CanSeeShore(context, world, point);
-            if (!_seen)
                 return;
 
             result.Add(new WorldTargetObservation
@@ -55,15 +40,22 @@ namespace Memoria.Accessibility.Navigation
             });
         }
 
-        private static bool CanSeeShore(NavigationContext context, WMWorld world, NavigationPoint point)
+        private static void AppendPalaceSearchArea(List<WorldTargetObservation> result, NavigationContext context, WorldGeometrySnapshot geometry)
         {
-            if (!WorldViewActive || world.InitialBlocks == null || WorldCoordinates.Distance(context.Position, point) > 160f)
-                return false;
+            if (geometry.Rules.ControlMode != 0 || !NativeWorldLandmarks.SandPitsEnabled())
+                return;
 
-            int x = (int)(point.X / 64), z = (int)(-point.Z / 64);
-            var block = world.InitialBlocks[x, z];
-            return block != null && block.IsReady && block.Form == 1 && block.Transform != null &&
-                NativeWorldLandmarks.OnScreen(block.Transform.TransformPoint(new Vector3(point.X - x * 64, point.Y, point.Z + z * 64)));
+            var point = WorldBoatLanding.PalaceSearchPoint;
+            var floor = geometry.Probe(point, geometry.Rules.CurrentTerrainId, null);
+            if (floor == null || floor.BlockId != 115 || floor.TerrainId != 0x2744 ||
+                !WorldTerrainRules.CanTraverse(geometry.Rules, floor, floor))
+                return;
+            result.Add(new WorldTargetObservation
+            {
+                Id = new TargetIdentity(TargetKind.WorldLocation, context.LogicalMapKey, WorldBoatLanding.PalaceSearchArea),
+                Label = "Desert Palace sand pit search area", Position = point, Available = true, Observed = true,
+                Availability = "Approach the desert and review the sand pits as they come into view."
+            });
         }
 
         internal static bool? ArrivalReady(NavigationContext context, NavigationTarget target, WorldGeometrySnapshot geometry)
@@ -112,8 +104,16 @@ namespace Memoria.Accessibility.Navigation
 
         internal static bool HasLinkedHarborCells(EventEngine engine)
         {
-            return HasStockBoatInput(engine) && ScriptMatches(engine, 0,
-                FF9StateSystem.Common.FF9.wldMapNo == 9003 ? World03Director : World09Director);
+            return HasStockBoatInput(engine) && HasStockDirector(engine);
+        }
+
+        private static bool HasStockDirector(EventEngine engine)
+        {
+            if (engine == null || engine.gMode != 3 || ff9.w_frameDisc != 1)
+                return false;
+            int worldMap = FF9StateSystem.Common.FF9.wldMapNo;
+            string expected = worldMap == 9003 ? World03Director : worldMap == 9009 ? World09Director : null;
+            return expected != null && ScriptMatches(engine, 0, expected);
         }
 
         private static bool IsBlueNarciss(NavigationContext context, EventEngine engine, WorldGeometrySnapshot geometry)

@@ -29,6 +29,7 @@ namespace Memoria.Accessibility.Navigation
             if (geometry == null || !geometry.Complete || geometry.Rules == null || index == null || !index.Matches(geometry))
             {
                 result.UnavailableReason = "World destinations are being checked.";
+                AppendMapMarkers(context, catalog, result, "Close the full map to check the route.");
                 return result;
             }
             var start = geometry.Probe(context.Position, geometry.Rules.CurrentTerrainId, new PrivateWorldCache(geometry.NativeCache));
@@ -36,6 +37,7 @@ namespace Memoria.Accessibility.Navigation
             if (components.Count == 0)
             {
                 result.UnavailableReason = "The current world position could not be matched to a reachable area.";
+                AppendMapMarkers(context, catalog, result, "Route unavailable from here.");
                 return result;
             }
 
@@ -78,7 +80,11 @@ namespace Memoria.Accessibility.Navigation
                     }
                 }
                 if (approaches.Count == 0)
+                {
+                    if (context.WorldMapOpen && IsMapMarker(target))
+                        result.Targets.Add(WithApproaches(target, target.Position, new NavigationPoint[0], true, "Route unavailable from here."));
                     continue;
+                }
 
                 var position = target.Position;
                 if (hasEntrance || target.Id.Kind == TargetKind.RegionPoint)
@@ -92,15 +98,41 @@ namespace Memoria.Accessibility.Navigation
 
                 // Sort entrance candidates by distance from the landmark, with
                 // a stable target position while the player moves around.
-                result.Targets.Add(new NavigationTarget
-                {
-                    Id = target.Id, Category = target.Category, Label = target.Label, Position = position,
-                    Evidence = target.Evidence, Generation = target.Generation, NativeLocationId = target.NativeLocationId,
-                    IsInteractive = target.IsInteractive, Availability = target.Availability,
-                    UseApprovedApproaches = hasEntrance, ApproachCandidates = approaches.ToArray()
-                });
+                result.Targets.Add(WithApproaches(target, position, approaches.ToArray(), hasEntrance, target.Availability));
             }
             return result;
+        }
+
+        internal static bool IsMapMarkerOnly(NavigationTarget target)
+        {
+            return IsMapMarker(target) && target.ApproachCandidates?.Length == 0;
+        }
+
+        private static bool IsMapMarker(NavigationTarget target)
+        {
+            return target != null && target.Id.Kind == TargetKind.WorldLocation && target.NativeLocationId >= 0 &&
+                target.Evidence == VisibilityEvidence.NativeMarker;
+        }
+
+        private static void AppendMapMarkers(NavigationContext context, CatalogResult catalog, CatalogResult result, string availability)
+        {
+            if (!context.WorldMapOpen)
+                return;
+            foreach (var target in catalog.Targets)
+                if (IsMapMarker(target))
+                    result.Targets.Add(WithApproaches(target, target.Position, new NavigationPoint[0], true, availability));
+        }
+
+        private static NavigationTarget WithApproaches(NavigationTarget target, NavigationPoint position, NavigationPoint[] approaches,
+            bool approved, string availability)
+        {
+            return new NavigationTarget
+            {
+                Id = target.Id, Category = target.Category, Label = target.Label, Position = position,
+                Evidence = target.Evidence, Generation = target.Generation, NativeLocationId = target.NativeLocationId,
+                IsInteractive = target.IsInteractive, Availability = availability,
+                UseApprovedApproaches = approved, ApproachCandidates = approaches
+            };
         }
 
         public CatalogResult Build(NavigationContext context, IList<WorldTargetObservation> observations, RegionObservations regions)

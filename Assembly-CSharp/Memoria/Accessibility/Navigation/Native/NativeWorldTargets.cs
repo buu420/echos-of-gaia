@@ -30,9 +30,15 @@ namespace Memoria.Accessibility.Navigation
                         continue;
 
                     int[] entrances = ground || sailing ? NativeWorldEntrances.OpenTags(id + 1) : null;
-                    if (sailing && (entrances == null || entrances.Length == 0))
-                        continue;
                     bool marked = WMUIData.LocationAvailable(id);
+                    if (sailing && (entrances == null || entrances.Length == 0))
+                    {
+                        if (!context.WorldMapOpen || !marked)
+                            continue;
+                        // The chart still displays inland places while sailing.
+                        // Keep the empty entrance list so they cannot become sea routes.
+                        entrances = new int[0];
+                    }
                     if (!marked && (entrances == null || entrances.Length == 0))
                         continue;
                     var point = new NavigationPoint(ff9.S(position.tx), 0, ff9.S(position.ty));

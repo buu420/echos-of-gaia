@@ -126,7 +126,7 @@ public sealed class FieldMapActorController { public Memoria.Accessibility.Navig
 public sealed class FieldMap:UnityEngine.Object {public string BgiHash;public int camIdx;public object scene;}
 public sealed class WMActor { public Actor originalActor; public UnityEngine.Vector3 RealPosition; }
 public static class WMUIData { public static int ActiveMapNo; }
-public static class ff9 { public static WMActor w_moveActorPtr; }
+public static class ff9 { public static WMActor w_moveActorPtr; public static int w_naviMode; }
 public sealed class UIManager:UnityEngine.Object
 {
     public enum UIState { FieldHUD,WorldHUD,Tutorial,Menu }

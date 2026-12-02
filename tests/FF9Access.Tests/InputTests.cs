@@ -17,6 +17,26 @@ namespace FF9Access.Tests
             TestAssert.True(broker.FilterButton(NavigationButton.Automatic,true));TestAssert.True(broker.FilterButton(NavigationButton.DpadUp,true));
 
         }
+        public static void FullWorldMapAllowsBrowsingWithoutApplyingMovement()
+        {
+            var context = TestFixtures.Context("world:1");
+            context.CanControl = false;
+            context.CanInspect = true;
+            context.WorldMapOpen = true;
+            var broker = Broker();
+            broker.Update(context, Pad());
+            broker.Update(context, BrowsePad());
+            var raw = BrowsePad(NavigationButton.DpadDown | NavigationButton.Confirm);
+            raw.MoveX = 1;
+            var commands = broker.Update(context, raw);
+            TestAssert.True(Array.IndexOf(commands, NavigationCommand.NextTarget) >= 0);
+            TestAssert.False(Array.IndexOf(commands, NavigationCommand.ManualMovement) >= 0);
+            TestAssert.False(Array.IndexOf(commands, NavigationCommand.Confirm) >= 0);
+            TestAssert.False(broker.FilterButton(NavigationButton.DpadDown, true));
+            var ordinary = Pad(NavigationButton.DpadRight);
+            broker.Update(context, ordinary);
+            TestAssert.True(broker.FilterButton(NavigationButton.DpadRight, true));
+        }
         public static void MinigameStickClickReadsStatusWithoutCapturingDigOrMovement()
         {
             var broker=Broker();var context=TestFixtures.Context();context.CanControl=false;context.CanInspect=true;context.MinigameInspection=true;

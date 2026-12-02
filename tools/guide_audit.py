@@ -99,7 +99,7 @@ SOURCE_FILES = [
     'Native/NativeWorldLandmarks.cs', 'Native/NativeWorldTargets.cs',
     'Native/NativeNavigationContext.cs',
     'Native/NativeSceneReferences.cs', 'Native/NativeDisplayedIdentity.cs',
-    'Native/NativeFieldGeometry.cs', 'Native/NativeNavigationInput.cs',
+    'Native/NativeFieldGeometry.cs', 'Native/NativeNavigationInput.cs', 'Core/NavigationInputBroker.cs',
     'Native/NativeFieldAreaNames.cs', 'Native/NativeFieldStoryRegions.cs',
     'Native/NativeFieldExitDestinations.cs',
     'Native/NativeOpeningPositionTargets.cs',

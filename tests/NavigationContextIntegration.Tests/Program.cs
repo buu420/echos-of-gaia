@@ -185,6 +185,16 @@ internal static class Program
         var actor=engine.Controlled;actor.wmActor=new WMActor{originalActor=actor};ff9.w_moveActorPtr=actor.wmActor;
         dialogs.ActiveDialogList.Add(new Dialog{FlagButtonInh=true});
         Require(NativeNavigationContext.Read().CanControl,"world walking was blocked by a hint");
+        ff9.w_naviMode = 2;
+        try
+        {
+            var chart = NativeNavigationContext.Read();
+            Require(chart.WorldMapOpen && chart.CanInspect && !chart.CanControl, "The full world map did not preserve inspection without movement");
+        }
+        finally
+        {
+            ff9.w_naviMode = 0;
+        }
         dialogs.ActiveDialogList.Add(new Dialog{HasChoices=true});RequireBlocked("world choice");
     }
     private static void BattleAndUnknownActorStayBlocked()

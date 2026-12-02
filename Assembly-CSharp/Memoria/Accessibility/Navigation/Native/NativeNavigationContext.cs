@@ -15,6 +15,7 @@ namespace Memoria.Accessibility.Navigation
             context.MenuOpen = UIManager.IsUIStateMenu(ui.State) || ui.IsPause;
             bool world = state.mode == 3;
             bool hud = ui.State == (world ? UIManager.UIState.WorldHUD : UIManager.UIState.FieldHUD);
+            context.WorldMapOpen = world && hud && ff9.w_naviMode == 2;
             var dialogs=NativeSceneReferences.Read<DialogManager>();
             bool nativeControl = (state.mode == 1 || world) && ui.IsPlayerControlEnable && engine.GetUserControl() && EventInput.IsMovementControl;
             // Visible includes persistent instructions shown while ordinary walking is
@@ -53,7 +54,7 @@ namespace Memoria.Accessibility.Navigation
             if (!context.Foreground) context.GateReason = GateReason.Background;
             else if (!hud || ui.IsPause || ui.IsLoading || context.MinigameInspection || EventHUD.CurrentHUD != MinigameHUD.None) context.GateReason = GateReason.Menu;
             else if (blockingDialog) context.GateReason = GateReason.Dialogue;
-            else if (!nativeControl) context.GateReason = GateReason.NoControl;
+            else if (!nativeControl || context.WorldMapOpen) context.GateReason = GateReason.NoControl;
             else context.GateReason = context.Position.IsFinite ? GateReason.None : GateReason.UnknownActor;
             context.CanControl = context.GateReason == GateReason.None;
             if (!world) {

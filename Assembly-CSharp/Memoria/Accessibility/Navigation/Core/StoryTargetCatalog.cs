@@ -151,6 +151,7 @@ namespace Memoria.Accessibility.Navigation
             }
             string goal=String.IsNullOrEmpty(_stage.Goal)?"the next story scene":_stage.Goal;
             var selected=new List<NavigationTarget>();int best=Int32.MaxValue;
+            NavigationTarget searchArea = null;
             bool world=context.LogicalMapKey.StartsWith("world:");int here;bool currentKnown=_distance.TryGetValue(field,out here);
             bool landingFromBoat=world && context.Transport.Kind==TransportKind.Boat && WorldBoatLanding.IsLanding(_stage.BoatLanding);
             bool findSandPits=world && context.Transport.Kind==TransportKind.Foot && _stage.BoatLanding==WorldBoatLanding.PalaceShore;
@@ -168,6 +169,9 @@ namespace Memoria.Accessibility.Navigation
                 else if(world && target.Category==NavigationCategory.Towns) {
                     if(landingFromBoat) {
                         if(target.PhysicalIdentity.Kind==TargetKind.WorldLocation && target.PhysicalIdentity.NativeId==_stage.BoatLanding)score=1;
+                    } else if (findSandPits && WorldLocationId(target) == WorldBoatLanding.PalaceSearchArea &&
+                        target.ApproachCandidates?.Length > 0) {
+                        searchArea = target;
                     } else if(WorldPlace(target,goal))score=1;
                     else if(context.Transport.Kind==TransportKind.Foot && Contains(_stage.WorldWaypoints,WorldLocationId(target)))score=2;
                 }
@@ -179,6 +183,10 @@ namespace Memoria.Accessibility.Navigation
                 if(score==Int32.MaxValue || target.ApproachCandidates!=null && target.ApproachCandidates.Length==0)continue;
                 if(score<best){selected.Clear();best=score;}if(score==best)selected.Add(target);
             }
+            // Keep a selected approach stable while the native camera reveals
+            // individual pits. The player chooses a pit after reviewing them.
+            if (searchArea != null)
+                selected.Add(searchArea);
             if(selected.Count==0 && world && context.Transport.Kind==TransportKind.Foot &&
                 (!findSandPits || !WorldBoatLanding.IsNearPalaceShore(context.Position)) && !String.IsNullOrEmpty(_stage.RequiredVehicle)) {
                 foreach(var target in catalog.Targets)if(target.Category==NavigationCategory.Vehicles && target.Label==_stage.RequiredVehicle &&
@@ -209,6 +217,7 @@ namespace Memoria.Accessibility.Navigation
             }
             foreach(var physical in selected) {
                 string action=landingFromBoat?"Sail to "+physical.Label+" to disembark":
+                    physical == searchArea ? "Walk inland to look for the Desert Palace sand pits" :
                     best==0 && _stage.ActionUids!=null?(String.IsNullOrEmpty(physical.StoryAction)?_stage.Instruction:physical.StoryAction):world && physical.Category==NavigationCategory.Vehicles?"Approach "+physical.Label+" for travel toward "+goal:
                     best==0?(!String.IsNullOrEmpty(physical.StoryAction)?physical.StoryAction:!String.IsNullOrEmpty(physical.StoryVerb)?physical.StoryVerb+" "+physical.Label:"Continue the story with "+physical.Label+". "+scene):
                     !String.IsNullOrEmpty(_stage.Instruction)?_stage.Instruction.Trim()+" Continue via "+physical.Label:

@@ -59,9 +59,11 @@ namespace Memoria.Accessibility.Navigation
             }
 
             if (context.Transport.Kind == TransportKind.Foot &&
-                WorldConfiguration.UseWorldEffect(WorldEffect.SandPit) && context.StoryProgress >= 9450 && context.StoryProgress < 9890)
+                SandPitsEnabled() && context.StoryProgress >= 9450 && context.StoryProgress < 9890)
                 AppendSandPits(result, context, world);
         }
+
+        internal static bool SandPitsEnabled() => WorldConfiguration.UseWorldEffect(WorldEffect.SandPit);
 
         private static bool MemoriaAvailable(NavigationContext context, EventEngine engine)
         {
@@ -161,6 +163,7 @@ namespace Memoria.Accessibility.Navigation
                 {
                     Id = new TargetIdentity(TargetKind.WorldLocation, context.LogicalMapKey, 64 + i),
                     Position = point, Label = label, Available = true, Visible = true,
+                    Availability = "Use Confirm when the interaction prompt appears.",
                     WorldEntranceTags = new[] { PitTags[i] }, WorldEntranceRadius = 7f
                 });
             }

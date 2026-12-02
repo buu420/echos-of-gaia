@@ -93,6 +93,18 @@ namespace FF9Access.Tests
             TestAssert.Equal(north.Id,input.Targets[4].PhysicalIdentity);
             TestAssert.Equal(east.Id,input.Targets[5].PhysicalIdentity);
 
+            var search = Town(WorldBoatLanding.PalaceSearchArea, "Desert Palace sand pit search area");
+            search.ApproachCandidates = new[] { WorldBoatLanding.PalaceSearchPoint };
+            input = Targets(ship, search);
+            catalog.Append(context, input, -1);
+            var approach = input.Targets[2];
+            TestAssert.Equal(search.Id, approach.PhysicalIdentity);
+            TestAssert.Equal("Walk inland to look for the Desert Palace sand pits", approach.Label);
+            input = Targets(ship, search, north);
+            catalog.Append(context, input, -1);
+            TestAssert.Equal(north.Id, input.Targets[3].PhysicalIdentity);
+            TestAssert.Equal(approach.Id, input.Targets[4].Id);
+
             context.Position=WorldBoatLanding.LandingPoint(WorldBoatLanding.PalaceShore);
             input=Targets(ship);
             catalog.Append(context,input,-1);

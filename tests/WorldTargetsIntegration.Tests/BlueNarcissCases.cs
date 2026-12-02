@@ -29,8 +29,6 @@ internal static partial class Program
         ff9.w_moveCHRControl[0] = new ff9.Transport { limit = new uint[] { 0x0010667f, 0xd8ff3cff } };
         ff9.w_moveCHRControl[7] = new ff9.Transport { radius = 560 };
         ff9.world = new WMWorld();
-        var beachBlock = new WMBlock();
-        ff9.world.InitialBlocks[14, 4] = beachBlock;
 
         ff9.w_naviLocationPos[0, 25] = new ff9.navipos { vx = 1, vy = 1, tx = 220658, ty = -283260 };
         ff9.w_naviLocationPos[0, 33] = new ff9.navipos { vx = 1, vy = 1, tx = 244480, ty = -78080 };
@@ -50,25 +48,28 @@ internal static partial class Program
 
         NativeWorldLandmarks.InCamera = true;
         ff9.w_naviMode = 2;
-        Require(Shore() == null, "A previously unseen shore appeared from the native full map.");
+        context.WorldMapOpen = true;
+        Require(Shore()?.Observed == true, "The first story destination vanished on the full map.");
         var locations = NativeWorldTargets.Read(context, geometry);
-        Require(locations.Count == 1 && locations[0].NativeLocationId == 25 && locations[0].WorldEntranceTags.Length == 2,
-            "A sailing destination used a marked foot-only pin or lost the real harbor event.");
+        Require(locations.Single(item => item.NativeLocationId == 25).WorldEntranceTags.Length == 2 &&
+            locations.Single(item => item.NativeLocationId == 33).WorldEntranceTags.Length == 0,
+            "The chart lost an inland marker or treated it as a ship entrance.");
         WMUIData.Marked = false;
         var catalog = new WorldTargetCatalog().Build(context, NativeWorldTargets.Read(context, geometry), null);
-        Require(catalog.Targets.Single().NativeLocationId == 25, "The real native harbor was hidden by its unmarked pin.");
+        Require(catalog.Targets.Any(item => item.NativeLocationId == 25) &&
+            catalog.Targets.All(item => item.NativeLocationId != 33), "An unmarked harbor disappeared or an unavailable pin leaked.");
 
         ff9.w_naviMode = 1;
+        context.WorldMapOpen = false;
         NativeWorldLandmarks.InCamera = false;
-        Require(Shore() == null, "A previously unseen shore appeared outside the camera.");
-        NativeWorldLandmarks.InCamera = true;
-        Require(Shore()?.Observed == true, "The visible stock shore was not recorded.");
+        Require(Shore()?.Observed == true, "The learned destination still depended on the camera.");
+        var villageProgress = context.StoryProgress;
+        context.StoryProgress = 9399;
+        Require(Shore() == null, "The shore appeared before the story briefing.");
+        context.StoryProgress = villageProgress;
         ff9.w_naviMode = 2;
-        NativeWorldLandmarks.InCamera = false;
-        beachBlock.IsReady = false;
-        Require(Shore()?.Observed == true, "The logged same-pose shore disappeared after it had been seen.");
         Require(NativeWorldTargets.Read(context, BoatBeach(context.Generation, berth, 54))
-            .All(target => target.Id.NativeId != WorldBoatLanding.VillageShore), "An observed shore bypassed the active terrain proof.");
+            .All(target => target.Id.NativeId != WorldBoatLanding.VillageShore), "The story landing bypassed the active terrain proof.");
 
         context.Position = berth;
         var target = new NavigationTarget { Id = Shore().Id, Generation = context.Generation, Position = berth };
@@ -76,9 +77,8 @@ internal static partial class Program
             "The full map treated the ship's ordinary disembark control as ready.");
         ff9.w_naviMode = 1;
         context.CanControl = true;
-        beachBlock.IsReady = true;
         Require(NativeWorldLandings.ArrivalReady(context, target, geometry) == true,
-            "The ready shore did not pass the native Confirm readback.");
+            "The ready shore did not pass the native disembark readback.");
         engine.Map[37] = 1;
         Require(NativeWorldLandings.ArrivalReady(context, target, geometry) == false,
             "A busy scene was announced as ready to disembark.");
@@ -91,12 +91,16 @@ internal static partial class Program
         context.Transport = new TransportIdentity(TransportKind.Foot, 12, 0);
         Require(Shore() == null, "The sailing target persisted after the native foot handoff.");
         context.Transport = new TransportIdentity(TransportKind.Boat, 6, 8);
-        Require(Shore() == null, "The shore remained observed after changing transport.");
-        NativeWorldLandmarks.InCamera = true;
-        Require(Shore() != null, "Returning to the boat did not allow a new sighting.");
-        NativeWorldLandmarks.InCamera = false;
-        context.SaveIdentity = "different save";
-        Require(Shore() == null, "A saved game's previous shore sighting leaked into this save.");
+        context.StoryProgress = 9450;
+        context.Position = new NavigationPoint(950.1289f, -0.703125f, -305.0586f);
+        var palaceBerth = WorldBoatLanding.LandingPoint(WorldBoatLanding.PalaceShore);
+        var palaceGeometry = BoatBeach(context.Generation, palaceBerth, WorldBoatLanding.BoatTerrain);
+        var secondVoyage = NativeWorldTargets.Read(context, palaceGeometry);
+        Require(secondVoyage.Any(item => item.Id.NativeId == WorldBoatLanding.PalaceShore) && Shore() == null,
+            "Story did not switch to the distant Desert Palace shore at the reported checkpoint.");
+        context.StoryProgress = 9510;
+        Require(NativeWorldTargets.Read(context, palaceGeometry).All(item => item.Id.NativeId != WorldBoatLanding.PalaceShore),
+            "The Palace landing was still offered after the first entrance.");
 
         var actor = new Actor
         {
@@ -111,11 +115,12 @@ internal static partial class Program
         engine.Scripts[3] = new Obj { sid = 3, ebData = new byte[] { 1 } };
         Require(NativeWorldLandings.ReadNavigationPosition(engine, actor).X == actor.wmActor.RealPosition.x,
             "A changed world ship script inherited the stock actor pose override.");
-        Console.WriteLine("PASS Blue Narciss native harbor targets, stable shore observation, committed pose and disembark gates");
+        Console.WriteLine("PASS Blue Narciss native harbor targets, learned shore routes, committed pose and disembark gates");
     }
 
     private static WorldGeometrySnapshot BoatBeach(long generation, NavigationPoint berth, int terrain)
     {
+        int block = (int)(berth.X / 64) + 24 * (int)(-berth.Z / 64);
         var a = new NavigationPoint(berth.X - 5, 0, berth.Z - 6);
         var b = new NavigationPoint(berth.X + .3f, 0, berth.Z - 6);
         var c = new NavigationPoint(berth.X - 5, 0, berth.Z + 6);
@@ -128,7 +133,7 @@ internal static partial class Program
             Face(2, 30, b, e, d), Face(3, 30, e, f, d)
         }, new TransportRules { ControlMode = 7, ControlType = 2, LimitHigh = 0x02600000, CurrentTerrainId = terrain << 2 }, true);
 
-        static WorldSurface Face(int id, int terrain, params NavigationPoint[] points) =>
-            new WorldSurface { Id = id, BlockId = 110, TerrainId = terrain << 2, NormalY = 1, Vertices = points };
+        WorldSurface Face(int id, int terrain, params NavigationPoint[] points) =>
+            new WorldSurface { Id = id, BlockId = block, TerrainId = terrain << 2, NormalY = 1, Vertices = points };
     }
 }

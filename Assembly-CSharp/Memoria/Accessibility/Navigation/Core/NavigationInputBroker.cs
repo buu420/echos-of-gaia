@@ -39,7 +39,8 @@ namespace Memoria.Accessibility.Navigation
                 _previousKeyboardConfirm=physical.KeyboardConfirm;_previousGameConfirm=physical.GameConfirmHeld;
                 _previousKeys=new HashSet<string>(physical.KeysHeld,StringComparer.OrdinalIgnoreCase);
             }
-            bool permitted = context != null && context.CanControl && context.Foreground && !context.MinigameInspection;
+            bool inspectingMap = context != null && context.WorldMapOpen && context.CanInspect;
+            bool permitted = context != null && (context.CanControl || inspectingMap) && context.Foreground && !context.MinigameInspection;
             if (_generation != 0 && context != null && context.Generation != _generation) permitted = false;
             bool minigameInspection=context!=null && context.MinigameInspection;
             if(minigameInspection && !_previousMinigameInspection) {
@@ -60,10 +61,13 @@ namespace Memoria.Accessibility.Navigation
                 foreach (NavigationBinding binding in _bindings.All) {
                     if (binding.IsEnabled && physical.KeysHeld.Contains(binding.Key) && !_previousKeys.Contains(binding.Key) && physical.Gesture(binding.Key) == binding.Gesture) commands.Add(binding.Command);
                 }
-                bool keyboardMovement=physical.KeyboardMovement && (physical.MovementKeysHeld.Count>0?HasUnlatched(physical.MovementKeysHeld):physical.KeysHeld.Count==0 || HasUnlatched(physical.KeysHeld));
-                bool movement = keyboardMovement || !_triggerNavigation.Capturing && ((physical.ActiveAxes & ~_latchedAxes)!=0 || ((uint)physical.Buttons & ~_latchedButtons & (uint)(NavigationButton.DpadUp | NavigationButton.DpadDown | NavigationButton.DpadLeft | NavigationButton.DpadRight | NavigationButton.L1 | NavigationButton.R1 | NavigationButton.Automatic)) != 0);
-                if (movement) commands.Add(NavigationCommand.ManualMovement);
-                if ((!_triggerNavigation.Capturing && physical.GameConfirmHeld && !_previousGameConfirm) || (physical.KeyboardConfirm && !_previousKeyboardConfirm)) commands.Add(NavigationCommand.Confirm);
+                if (!inspectingMap)
+                {
+                    bool keyboardMovement=physical.KeyboardMovement && (physical.MovementKeysHeld.Count>0?HasUnlatched(physical.MovementKeysHeld):physical.KeysHeld.Count==0 || HasUnlatched(physical.KeysHeld));
+                    bool movement = keyboardMovement || !_triggerNavigation.Capturing && ((physical.ActiveAxes & ~_latchedAxes)!=0 || ((uint)physical.Buttons & ~_latchedButtons & (uint)(NavigationButton.DpadUp | NavigationButton.DpadDown | NavigationButton.DpadLeft | NavigationButton.DpadRight | NavigationButton.L1 | NavigationButton.R1 | NavigationButton.Automatic)) != 0);
+                    if (movement) commands.Add(NavigationCommand.ManualMovement);
+                    if ((!_triggerNavigation.Capturing && physical.GameConfirmHeld && !_previousGameConfirm) || (physical.KeyboardConfirm && !_previousKeyboardConfirm)) commands.Add(NavigationCommand.Confirm);
+                }
             }
             _capturedKeys = new HashSet<string>(_latchedKeys, StringComparer.OrdinalIgnoreCase);
             CapturedButtons = _latchedButtons; CapturedAxes = _latchedAxes;

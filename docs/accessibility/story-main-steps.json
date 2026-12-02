@@ -526,12 +526,13 @@
       "sid": 2,
       "playerSid": 4,
       "minimum": 9400,
-      "maximum": 9401,
+      "maximum": 9510,
       "milestones": [
-        9410
+        9410,
+        9510
       ],
       "action": "Talk to Blank to resume sailing",
-      "evidence": "On the Blue Narciss bridge, native Blank SID 2 tag 3 presents dialogue 80 and checks the player's choice before the original world transition. The first voyage targets Black Mage Village."
+      "evidence": "Native Blue Narciss bridge Blank SID 2 tag 3 offers departure dialogue 80 and checks the player's reply before the original world transition. Story uses this listener on the outbound visits for Black Mage Village and Desert Palace."
     },
     {
       "field": 2850,
