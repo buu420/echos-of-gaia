@@ -49,7 +49,8 @@ namespace Memoria.Accessibility.Navigation
         {
             if (_interruption != null) { var result = _interruption; _interruption = null; return result; }
             if (_owned == null) return new FieldMovementOutcome { Outcome = FieldOutcome.Unavailable };
-            var readiness = NativeInteractionProbe.Read(context, target);
+            var readiness = NativeFieldTargets.RoyalChamberGuardApproachPending(context, target) ? null :
+                NativeInteractionProbe.Read(context, target);
             var outcome = _owned.Read(context, target, readiness);
             if (outcome.Outcome == FieldOutcome.ApproachReached && readiness?.AwaitingPrompt == true && _owned.Owner != 0)
             {

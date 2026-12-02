@@ -16,6 +16,7 @@ internal static class Program
         context=new NavigationContext{Generation=1,PlayerIdentity=7,CanControl=true,Foreground=true,LogicalMapKey="field:100",Transport=new TransportIdentity(TransportKind.Foot,7,0)};
         NativeNavigationContext.Context=context;
         NativeInteractionProbe.Readiness = null;
+        NativeFieldTargets.GuardApproachPending = false;
         Time.realtimeSinceStartup = 0;
         target=new NavigationTarget{Id=new TargetIdentity(TargetKind.FieldExit,"field:100",15),Generation=1};
         NativeFieldGeometry.Interruptions=0;NativeFieldGeometry.State=null;NativeFieldGeometry.FailCapture=false;
@@ -130,6 +131,21 @@ internal static class Program
         Require(controller.AccessibilityPathOwner == 0, "the deadline should release ownership");
     }
 
+    private static void GuardPromptSettlesAtTheApprovedApproach()
+    {
+        Start();
+        NativeInteractionProbe.Readiness = new InteractionReadiness
+        {
+            SelectedCollision = true, InRange = true, Talkable = true, FacingWithinArc = true
+        };
+        NativeFieldTargets.GuardApproachPending = true;
+        Require(NativeFieldMovement.ReadOutcome(context, target).Outcome == FieldOutcome.Moving, "early Talk radius stopped the approach");
+        Require(controller.AccessibilityPathOwner == nextOwner, "the route lost ownership before reaching the approach");
+        NativeFieldTargets.GuardApproachPending = false;
+        Require(NativeFieldMovement.ReadOutcome(context, target).Outcome == FieldOutcome.ReadyToInteract, "the guard's native Talk was not offered");
+        Require(controller.AccessibilityPathOwner == 0, "ready Talk did not release movement");
+    }
+
     private static void GarnetsAscentReplansOnlyForTheOriginalFloorClosures()
     {
         const string room = "field:2008:FBG_N02_ALXC_MAP879_AC_STR_0";
@@ -165,7 +181,7 @@ internal static class Program
 
     private static int Main()
     {
-        var tests=new Action[]{ClearCapturesOwnedPathBeforeItIsDestroyed,UnownedNativePathDoesNotCaptureOrChange,CaptureFailureCannotPreventCancellation,RepeatedClearDoesNotCaptureEveryFrame,NativeCausesRemainDistinctAndStillFramesReportStalled,ProbeAndLogFailuresCannotPreventTheNativeStop,PreviousCollisionIsNeverAssumedToBeCurrent,ReviewedTurnRadiusFollowsOnlyTheOwningPath,QueuedReviewedPromptCanBecomeReady,QueuedReviewedPromptHasABoundedWait,GarnetsAscentReplansOnlyForTheOriginalFloorClosures};
+        var tests=new Action[]{ClearCapturesOwnedPathBeforeItIsDestroyed,UnownedNativePathDoesNotCaptureOrChange,CaptureFailureCannotPreventCancellation,RepeatedClearDoesNotCaptureEveryFrame,NativeCausesRemainDistinctAndStillFramesReportStalled,ProbeAndLogFailuresCannotPreventTheNativeStop,PreviousCollisionIsNeverAssumedToBeCurrent,ReviewedTurnRadiusFollowsOnlyTheOwningPath,QueuedReviewedPromptCanBecomeReady,QueuedReviewedPromptHasABoundedWait,GuardPromptSettlesAtTheApprovedApproach,GarnetsAscentReplansOnlyForTheOriginalFloorClosures};
         int failures=0;
         foreach(var test in tests)try{Reset();test();Console.WriteLine("PASS "+test.Method.Name);}catch(Exception e){failures++;Console.WriteLine("FAIL "+test.Method.Name+": "+e.Message);}
         Console.WriteLine("FieldMovementIntegration: "+(tests.Length-failures)+" passed, "+failures+" failed");return failures==0?0:1;

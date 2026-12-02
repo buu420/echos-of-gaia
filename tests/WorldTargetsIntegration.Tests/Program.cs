@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using Memoria.Accessibility.Navigation;
 
-internal static class Program
+internal static partial class Program
 {
     private static int Main()
     {
@@ -42,6 +42,8 @@ internal static class Program
             WMUIData.Marked = true;
             Require(NativeWorldTargets.Read(context, null).Count == 2, "Marked native airship pins disappeared.");
             Console.WriteLine("PASS airships continue to use native available map pins");
+
+            CheckBlueNarcissTargets();
             return 0;
         }
         catch (Exception error)

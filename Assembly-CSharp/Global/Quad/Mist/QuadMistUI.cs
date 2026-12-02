@@ -260,6 +260,7 @@ public class QuadMistUI : UIScene
                     base.Loading = false;
                     base.ShowPointerWhenLoading = false;
                     DisplayCardDetail();
+                    AnnounceButtonForScreenReader(ButtonGroupState.ActiveButton);
                 });
             }
         }
@@ -284,6 +285,7 @@ public class QuadMistUI : UIScene
                     base.Loading = false;
                     base.ShowPointerWhenLoading = false;
                     DisplayCardDetail();
+                    AnnounceButtonForScreenReader(ButtonGroupState.ActiveButton);
                 });
             }
         }
@@ -503,6 +505,7 @@ public class QuadMistUI : UIScene
         count[id]--;
         QuadMistGame.UpdateSelectedCardList(selectedCardList);
         DisplayCardList();
+        ScreenReaderManager.Instance.Speak($"Selected {QuadMistAccessibility.GetCardName(cardInfo.id)}, {selectedCardList.Count} of 5 cards");
     }
 
     private void DeselectCard(Int32 index)
@@ -513,6 +516,7 @@ public class QuadMistUI : UIScene
         count[(Int32)quadMistCard.id]++;
         QuadMistGame.UpdateSelectedCardList(selectedCardList);
         DisplayCardList();
+        ScreenReaderManager.Instance.Speak($"Removed {QuadMistAccessibility.GetCardName(quadMistCard.id)}, {selectedCardList.Count} of 5 cards");
     }
 
     private void UpdateAmountLabel()
@@ -644,38 +648,10 @@ public class QuadMistUI : UIScene
             if (cardHud != null)
             {
                 Int32 cardId = cardHud.Id;
-                Byte cardCount = count[cardId];
-
-                // Get card name
-                String cardName = FF9TextTool.CardName((TetraMasterCardId)cardId);
-
-                // Build announcement
-                String announcement;
-                if (cardCount > 0)
-                {
-                    // Get card details from the first card of this type
-                    QuadMistCard card = GetCardInfo(cardId, 0);
-                    if (card != null)
-                    {
-                        announcement = QuadMistAccessibility.GetCardDescription(card);
-
-                        // Add count if we have more than one
-                        if (cardCount > 1)
-                        {
-                            announcement += $", {cardCount} owned";
-                        }
-                    }
-                    else
-                    {
-                        announcement = $"{cardName}, {cardCount} {(cardCount == 1 ? "card" : "cards")} owned";
-                    }
-                }
-                else
-                {
-                    announcement = $"{cardName}, none owned";
-                }
-
-                ScreenReaderManager.Instance.Speak(announcement, false);
+                Int32 offset = cardId == currentCardId ? currentCardOffset : 0;
+                var card = GetCardInfo(cardId, offset);
+                ScreenReaderManager.Instance.Speak(
+                    QuadMistAccessibility.GetDeckCardDescription(cardId, card, offset, count[cardId]), false);
             }
             else
             {

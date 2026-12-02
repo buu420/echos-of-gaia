@@ -605,7 +605,7 @@
   "sourceArtifacts": [
     {
       "path": "docs/accessibility/story-navigation.json",
-      "sha256": "2319e0e62c2af1ac56547b848dabd06e74a42a080bbbb138c71bbb6bcb081158"
+      "sha256": "e29b095117f393d6e75285e379fe1d531eae2df18c20736cceccc7fb72a432e1"
     },
     {
       "path": "docs/accessibility/story-steps.json",
@@ -673,11 +673,27 @@
     },
     {
       "path": "Assembly-CSharp/Global/Quad/Mist/QuadMistAccessibility.cs",
-      "sha256": "3105cf6da2490973e079aa17f4277225dfd853f9881d02b835d9d09cfc388844"
+      "sha256": "0d78a3f75a2ec4efb5609852e62b4ea16e02d1cc9c65c37ea62c1a3181482a11"
+    },
+    {
+      "path": "Assembly-CSharp/Global/Quad/Mist/Game/QuadMistGame.cs",
+      "sha256": "ca0fe5796c78c6eb24e9c1e1d402e3d6343cf06e135a6abb53ff54f3133efe93"
+    },
+    {
+      "path": "Assembly-CSharp/Global/Quad/Mist/QuadMistStockDialog.cs",
+      "sha256": "ba01ce8f3f80bb50abee6325ded14bcb8dc2064d6923bf87e971a5b949c8b0e2"
+    },
+    {
+      "path": "Assembly-CSharp/Global/Quad/Mist/QuadMistUI.cs",
+      "sha256": "ae4730786255c221fd8e679086c1b5979408d3907537b9594e343d7b713ce209"
+    },
+    {
+      "path": "Assembly-CSharp/Global/ResultText.cs",
+      "sha256": "8bbbe502da64d021b30af4d4c2fea2a0ac3075d66618f9e62d3fff46c50763f8"
     },
     {
       "path": "Assembly-CSharp/Global/Button/ButtonInputHandler.cs",
-      "sha256": "82037ddcb6df4c38261fa91a7ca12399d9535276765d7a7f5e0e329fc2e9416c"
+      "sha256": "929cb77268068f6a477aaf7b734deb97f78d269c0e3c88ee25c5aa86aa6b6d4c"
     },
     {
       "path": "Assembly-CSharp/Global/Bubble/BubbleUI.cs",
@@ -945,7 +961,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldBoatLanding.cs",
-      "sha256": "a3f393044accbe99341f7f3616b442b92336c2ede8d941838c26b025dcc3ae8c"
+      "sha256": "6b5c155d5ec943a34232175bd22938dba91f4942f942d59d027a922e0f84e2ee"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldEntranceScripts.cs",
@@ -953,27 +969,43 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldGeometry.cs",
-      "sha256": "e26971c6c7c2737c8386d4b1094075d0a9d7a8547c98ff45d5baa19ada2e86a9"
+      "sha256": "7799c3273c16d5a936ec681928cf0e6a30dc73cabdfafb9a922f2e9f6f72db67"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldTargetCatalog.cs",
-      "sha256": "5ca1a6d9aad4656a8f3f93ff752e9749ad934b712f1d2e71af48948a0dafe7fd"
+      "sha256": "1ef9c8cf5f660d1ca5ad8b90cf9b3d880ace6cd607446898cee7fad0f32a76d4"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldReachability.cs",
+      "sha256": "6dc1cd4f185efef31f38fee0c46ded9e104320441d141e289ba9e47674004948"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldTerrainRules.cs",
+      "sha256": "d13b066a07fc11e947c7b9d25cd312e63fecd0c2b9ecb6d4ab3270fd4d4243b0"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldEntrances.cs",
       "sha256": "a21be2c2e213a908562110cad340a68f1fb86c572c7bd15d5de8302bd6293e46"
     },
     {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldGeometry.cs",
+      "sha256": "49d4bc29974179027e4531dca01adc742f8a73b353e84e976d251e7536702acd"
+    },
+    {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldLandings.cs",
-      "sha256": "ec61aff760da860228aa1eb38f6932e1206bdbaf60bee53c1af51a2b48647e0b"
+      "sha256": "a448f045e3c5892a94bcdfb3c2d8734ce76a5d81a00637f5ec965e5f06e71f58"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldLandmarks.cs",
       "sha256": "55add619ae6eb70493c0a11ed5ae472b028f1c1fbba57b9efb460bb1bc2d9e3c"
     },
     {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldTargets.cs",
+      "sha256": "3305ccfe804a4f2889755d279674821d2e40714d20e8af3daf1968fb507b25c6"
+    },
+    {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationContext.cs",
-      "sha256": "a63fc25fefd92dff44bfe1e89ee25c031995c9a5a9745d96a0ce72b9fee16194"
+      "sha256": "feac9f52a074e71b7ed6a372d64d0eca3d4d8a9f9f6358867174dd74dbf6bb36"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeSceneReferences.cs",
@@ -1013,7 +1045,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/NavigationCoordinator.cs",
-      "sha256": "de6026816ea5d048facfe8fc7187b2b8b777e08be68b9857a88ca2bd6ec8511d"
+      "sha256": "b94fa5edc203d20269a1445345dc5d522c99815f346e7ff666367c0dccb4b6ec"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldVisibleLabels.cs",
@@ -1180,16 +1212,20 @@
       "sha256": "f5e44c682cba64c344007b604181fa9bd357a722173cdf84652897f9d97b6f9b"
     },
     {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeLindblumRoyalChamber.cs",
+      "sha256": "6baf11ce5181b335bb46c5561daa5f48a2524b9d3561cb72f15ead71d023681a"
+    },
+    {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeInteractionProbe.cs",
       "sha256": "d61b27997e675f44bf39cbc6bb66eec08e3c1faf9a01f5e18dc53b31eb94c03f"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "3ff36b6eeef806c4588ec302075b3f1e43b215fbf0e6ef2c71d3743d5265b8e8"
+      "sha256": "7c04e5373200d7fb871def3b8d09df086e26f74b437a251231e6f877b7af73b5"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",
-      "sha256": "1e01407bd877f813379d970f6057e3fe495c97d1e613f459718252078df167f1"
+      "sha256": "afc610ae31c7df580d21a253310c64d0e725861e70fadf17d5c73e0413df24c7"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/OwnedFieldFollower.cs",

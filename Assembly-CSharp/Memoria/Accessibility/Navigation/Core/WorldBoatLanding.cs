@@ -59,6 +59,9 @@ namespace Memoria.Accessibility.Navigation
             // World03/09 Confirm reads WPRM 28. Its native search sweeps both
             // directions from starboard, checking eight foot positions per angle.
             var cache = new PrivateWorldCache(geometry.NativeCache);
+            var belowBoat = geometry.Probe(position, terrain, cache);
+            if (belowBoat == null || WorldTerrainRules.Topography(belowBoat.TerrainId) != BoatTerrain)
+                return false;
             for (int sweep = 0; sweep < 8; sweep++)
             {
                 int choices = sweep == 0 ? 1 : 2;

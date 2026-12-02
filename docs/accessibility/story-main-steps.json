@@ -522,6 +522,18 @@
       "evidence": "Native field104: ticket seller sid4 MODEL122; tag3 allows the ordinary talk listener; Vivi sid7 tag1 owns the1150 transition. GameFAQs Alexandria chapter identifies the required booth visit."
     },
     {
+      "field": 2855,
+      "sid": 2,
+      "playerSid": 4,
+      "minimum": 9400,
+      "maximum": 9401,
+      "milestones": [
+        9410
+      ],
+      "action": "Talk to Blank to resume sailing",
+      "evidence": "On the Blue Narciss bridge, native Blank SID 2 tag 3 presents dialogue 80 and checks the player's choice before the original world transition. The first voyage targets Black Mage Village."
+    },
+    {
       "field": 2850,
       "sid": 1,
       "playerSid": 5,

@@ -12,6 +12,11 @@ public class QuadMistStockDialog : MonoBehaviour
 
     public static void Show(Vector3 position, String message)
     {
+        Show(position, message, null);
+    }
+
+    public static void Show(Vector3 position, String message, String cardDescription)
+    {
         if (QuadMistStockDialog.main.dialog != null)
         {
             Singleton<DialogManager>.Instance.ReleaseDialogToPool(QuadMistStockDialog.main.dialog);
@@ -20,8 +25,9 @@ public class QuadMistStockDialog : MonoBehaviour
         QuadMistStockDialog.main.dialog = Singleton<DialogManager>.Instance.AttachDialog($"[STRT=0,1][CENT][NANI][IMME]{message}[TIME=-1]", 0, 1, Dialog.TailPosition.AutoPosition, Dialog.WindowStyle.WindowStylePlain, new Vector2(10000f, 10000f), Dialog.CaptionType.None);
         QuadMistStockDialog.main.dialog.transform.localPosition = new Vector3(-235f, 290f + (position.y - 0.6003987f) * 3.125f * 155f);
 
-        // Announce duplicate card count for screen readers
-        ScreenReaderManager.Instance.Speak(message, interrupt: false);
+        ScreenReaderManager.Instance.Speak(String.IsNullOrEmpty(cardDescription)
+            ? message
+            : $"Prize choice. {cardDescription}. {message}");
     }
 
     public static void Hide()

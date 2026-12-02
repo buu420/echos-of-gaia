@@ -7,6 +7,7 @@ namespace Memoria.Accessibility.Navigation
         public uint LimitHigh,LimitLow;
         public int ControlMode,ControlType,CurrentTerrainId;
         public bool PreventGroundWaterCrossing,Flying;
+        internal bool LinkedBlueNarcissHarborCells;
         public float Step=0.5f;
     }
     public sealed class WorldSurface
@@ -162,7 +163,7 @@ namespace Memoria.Accessibility.Navigation
         }
         private static TransportRules CopyRules(TransportRules rules)
         {
-            return rules==null?null:new TransportRules{LimitHigh=rules.LimitHigh,LimitLow=rules.LimitLow,ControlMode=rules.ControlMode,ControlType=rules.ControlType,CurrentTerrainId=rules.CurrentTerrainId,PreventGroundWaterCrossing=rules.PreventGroundWaterCrossing,Flying=rules.Flying,Step=rules.Step};
+            return rules==null?null:new TransportRules{LimitHigh=rules.LimitHigh,LimitLow=rules.LimitLow,ControlMode=rules.ControlMode,ControlType=rules.ControlType,CurrentTerrainId=rules.CurrentTerrainId,PreventGroundWaterCrossing=rules.PreventGroundWaterCrossing,Flying=rules.Flying,LinkedBlueNarcissHarborCells=rules.LinkedBlueNarcissHarborCells,Step=rules.Step};
         }
         private WorldGeometrySnapshot(WorldGeometrySnapshot source,long generation,string fingerprint,TransportRules rules,int[] nativeCache)
         {
@@ -247,7 +248,8 @@ namespace Memoria.Accessibility.Navigation
                 var point=WorldCoordinates.Canonical(new NavigationPoint(from.X+delta.X*step/count,y,from.Z+delta.Z*step/count));
                 var next=Probe(point,WorldTerrainRules.Remap(Rules,end.TerrainId),cache);
                 if(next==null || !WorldTerrainRules.CanTraverse(Rules,end,next))return false;
-                int cell=Cell(point);if((next.TerrainId&0xc000)!=0 && cell!=startCell && cell!=goalCell)return false;
+                int cell=Cell(point);if((next.TerrainId&0xc000)!=0 &&
+                    !WorldTerrainRules.SameEventArea(Rules,next,cell,startCell) && !WorldTerrainRules.SameEventArea(Rules,next,cell,goalCell))return false;
                 float height;if(!next.TryHeight(point,out height))return false;
                 if(!Rules.Flying)y=height;end=next;
             }

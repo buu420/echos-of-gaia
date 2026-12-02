@@ -187,7 +187,7 @@ public class ButtonInputHandler : InputHandler
             if (playerHand.Count > 0 && NeedsFocusSpeech(board,playerHand,playerHand[this.playSelect],this.playSelect,-1,-1))
             {
                 QuadMistCard selectedCard = playerHand[this.playSelect];
-                if (ScreenReaderManager.Instance.TrySpeak(QuadMistAccessibility.GetCardDescription(selectedCard),true))
+                if (ScreenReaderManager.Instance.TrySpeak(QuadMistAccessibility.GetCardDescription(selectedCard), changeSelection))
                     RememberFocus(board,playerHand,selectedCard,this.playSelect,-1,-1);
             }
             if (UIManager.Input.GetKeyTrigger(Control.Confirm))
@@ -199,6 +199,7 @@ public class ButtonInputHandler : InputHandler
                 this.launched = false;
                 board.ShowBoardCursor();
                 playerHand.HideShadowCard();
+                ScreenReaderManager.Instance.Speak("Choose a square. Cancel returns to your hand.", interrupt: false);
             }
         }
         else if (playerHand.State == Hand.STATE.PLAYER_SELECT_BOARD)
@@ -237,7 +238,7 @@ public class ButtonInputHandler : InputHandler
             }
             QuadMistCard focusedCard=board[this.boardSelectX,this.boardSelectY];
             if (NeedsFocusSpeech(board,playerHand,focusedCard,-1,this.boardSelectX,this.boardSelectY) &&
-                ScreenReaderManager.Instance.TrySpeak(QuadMistAccessibility.GetBoardPositionDescription(board,this.boardSelectX,this.boardSelectY),true))
+                ScreenReaderManager.Instance.TrySpeak(QuadMistAccessibility.GetBoardPositionDescription(board,this.boardSelectX,this.boardSelectY), changeSelection))
                 RememberFocus(board,playerHand,focusedCard,-1,this.boardSelectX,this.boardSelectY);
             if (this.prevBoardSelectX != this.boardSelectX || this.prevBoardSelectY != this.boardSelectY || !this.launched)
             {
@@ -270,6 +271,7 @@ public class ButtonInputHandler : InputHandler
                 else
                 {
                     SoundEffect.Play(QuadMistSoundID.MINI_SE_WARNING);
+                    ScreenReaderManager.Instance.Speak("Choose an empty square.", interrupt: false);
                 }
             }
             else if (UIManager.Input.GetKeyTrigger(Control.Cancel))
@@ -296,6 +298,7 @@ public class ButtonInputHandler : InputHandler
                     cardUI.Black = true;
             }
             this.blacken = true;
+            this.hasSpokenFocus = false;
         }
         if (this.counter >= Anim.TickToTime(16) && !this.launched)
         {
@@ -342,10 +345,23 @@ public class ButtonInputHandler : InputHandler
                 boardCursorPosition.y += Board.USE_SMALL_BOARD ? 0.73f : 0.73f;
                 board.SetBoardCursorPosition(boardCursorPosition);
             }
+            QuadMistCard focused = board[this.boardSelectX, this.boardSelectY];
+            Boolean isClashTarget = selectable.Contains(focused);
+            if (NeedsFocusSpeech(board, null, focused, -2, this.boardSelectX, this.boardSelectY))
+            {
+                String square = QuadMistAccessibility.ConvertToChessNotation(this.boardSelectX, this.boardSelectY);
+                String message = isClashTarget
+                    ? QuadMistAccessibility.GetBoardPositionDescription(board, this.boardSelectX, this.boardSelectY) + ", clash target"
+                    : square + ", unavailable for this clash";
+                if (!this.hasSpokenFocus)
+                    message = "Choose a clash target. " + message;
+                if (ScreenReaderManager.Instance.TrySpeak(message, this.hasSpokenFocus))
+                    RememberFocus(board, null, focused, -2, this.boardSelectX, this.boardSelectY);
+            }
             if (UIManager.Input.GetKeyTrigger(Control.Confirm))
             {
                 this.delegateInputHandler.LastActiveInputHandler = InputDelegatorHandler.InputType.Keyboard;
-                if (selectable.Contains(board[this.boardSelectX, this.boardSelectY]))
+                if (isClashTarget)
                 {
                     result.index = selectable.IndexOf(board[this.boardSelectX, this.boardSelectY]);
                     result.Used();
@@ -477,9 +493,9 @@ public class ButtonInputHandler : InputHandler
     private Boolean hasSpokenFocus;
     private Int64 spokenGeneration;
     private Boolean NeedsFocusSpeech(Board board,Hand hand,QuadMistCard card,Int32 index,Int32 x,Int32 y)
-    {return ScreenReaderManager.Instance.Enabled && (!hasSpokenFocus || spokenGeneration!=ScreenReaderManager.Instance.SpeechGeneration || !System.Object.ReferenceEquals(board,spokenBoard) || !System.Object.ReferenceEquals(hand,spokenHand) || hand.State!=spokenState || !System.Object.ReferenceEquals(card,spokenCard) || index!=spokenIndex || x!=spokenX || y!=spokenY);}
+    {return ScreenReaderManager.Instance.Enabled && (!hasSpokenFocus || spokenGeneration!=ScreenReaderManager.Instance.SpeechGeneration || !System.Object.ReferenceEquals(board,spokenBoard) || !System.Object.ReferenceEquals(hand,spokenHand) || (hand?.State ?? default(Hand.STATE))!=spokenState || !System.Object.ReferenceEquals(card,spokenCard) || index!=spokenIndex || x!=spokenX || y!=spokenY);}
     private void RememberFocus(Board board,Hand hand,QuadMistCard card,Int32 index,Int32 x,Int32 y)
-    {hasSpokenFocus=true;spokenGeneration=ScreenReaderManager.Instance.SpeechGeneration;spokenBoard=board;spokenHand=hand;spokenState=hand.State;spokenCard=card;spokenIndex=index;spokenX=x;spokenY=y;}
+    {hasSpokenFocus=true;spokenGeneration=ScreenReaderManager.Instance.SpeechGeneration;spokenBoard=board;spokenHand=hand;spokenState=hand?.State ?? default(Hand.STATE);spokenCard=card;spokenIndex=index;spokenX=x;spokenY=y;}
 
     private Int32 preSelect = -1;
 

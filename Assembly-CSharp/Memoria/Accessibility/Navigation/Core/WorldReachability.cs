@@ -32,7 +32,7 @@ namespace Memoria.Accessibility.Navigation
         {
             if(a==null || b==null || !System.Object.ReferenceEquals(a.Surfaces,b.Surfaces) || a.Rules==null || b.Rules==null)return false;
             var x=a.Rules;var y=b.Rules;
-            return x.LimitHigh==y.LimitHigh && x.LimitLow==y.LimitLow && x.ControlMode==y.ControlMode && x.ControlType==y.ControlType && x.PreventGroundWaterCrossing==y.PreventGroundWaterCrossing && x.Flying==y.Flying;
+            return x.LimitHigh==y.LimitHigh && x.LimitLow==y.LimitLow && x.ControlMode==y.ControlMode && x.ControlType==y.ControlType && x.PreventGroundWaterCrossing==y.PreventGroundWaterCrossing && x.Flying==y.Flying && x.LinkedBlueNarcissHarborCells==y.LinkedBlueNarcissHarborCells;
         }
         public bool Matches(WorldGeometrySnapshot geometry){return geometry!=null && geometry.Complete && SameProfile(_source,geometry);}
         private static bool Terminal(WorldSurface surface){return (surface.TerrainId&0xc000)!=0;}
@@ -190,7 +190,7 @@ namespace Memoria.Accessibility.Navigation
                 for(int n=0;n<neighbors.Count;n++) {int id=neighbors[n];
                     var to=geometry.Find(id);if(!Allowed(geometry,to) || !WorldTerrainRules.CanTraverse(geometry.Rules,from,to))continue;
                     label=Label(id);if(label>0){result.Add(label);continue;}
-                    if(Terminal(to) && WorldGeometrySnapshot.Cell(to.Center)==cell && visited.Add(id))pending.Enqueue(id);
+                    if(Terminal(to) && WorldTerrainRules.SameEventArea(geometry.Rules,to,WorldGeometrySnapshot.Cell(to.Center),cell) && visited.Add(id))pending.Enqueue(id);
                 }
             }return result;
         }

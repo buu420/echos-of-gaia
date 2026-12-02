@@ -16,6 +16,8 @@ public class ResultText : MonoBehaviour
             // Announce result for screen readers
             String resultText = GetResultText(value);
             String announcement = QuadMistAccessibility.GetResultAnnouncement(resultText);
+            if (QuadMistGame.main != null)
+                announcement += $". Final score, you {QuadMistGame.main.PlayerScore}, opponent {QuadMistGame.main.EnemyScore}";
             ScreenReaderManager.Instance.Speak(announcement, interrupt: false);
         }
     }
@@ -24,11 +26,11 @@ public class ResultText : MonoBehaviour
     {
         switch (id)
         {
-            case 0: return "WIN";
-            case 1: return "LOSE";
-            case 2: return "DRAW";
-            case 3: return "PERFECT";
-            default: return "UNKNOWN";
+            case 0: return "You win";
+            case 1: return "You lose";
+            case 2: return "Draw";
+            case 3: return "Perfect win";
+            default: return "Unknown";
         }
     }
 

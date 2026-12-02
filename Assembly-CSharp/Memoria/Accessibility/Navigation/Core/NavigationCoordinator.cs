@@ -52,7 +52,13 @@ namespace Memoria.Accessibility.Navigation
             if(movement!=null && (old==RouteMode.Moving && Session.Mode==RouteMode.Moving || arrivedDuringGuidance) && OnlyInformationalCommands(commands) && !movement.IsPlanning) {
                 NavigationSignal signal=NavigationSignal.None;
                 switch(movement.Outcome) {
-                    case MovementOutcome.ReadyToInteract:signal=NavigationSignal.Arrived;update.Messages.Add("Ready to interact with "+Label(update.Selected)+". Press Confirm.");break;
+                    case MovementOutcome.ReadyToInteract:
+                        signal = NavigationSignal.Arrived;
+                        var physical = update.Selected?.PhysicalIdentity;
+                        var boatLanding = context.Transport.Kind == TransportKind.Boat && physical?.Kind == TargetKind.WorldLocation &&
+                            WorldBoatLanding.IsLanding(physical.Value.NativeId);
+                        update.Messages.Add(boatLanding ? "Ready to disembark. Press Confirm." : "Ready to interact with " + Label(update.Selected) + ". Press Confirm.");
+                        break;
                     case MovementOutcome.TurnNeeded:signal=NavigationSignal.Arrived;update.Messages.Add("Approach reached. Turn to face "+Label(update.Selected)+"; use Confirm when ready.");break;
                     case MovementOutcome.ApproachReached:
                         signal = NavigationSignal.Arrived;

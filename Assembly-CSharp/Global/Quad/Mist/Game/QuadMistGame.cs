@@ -63,6 +63,7 @@ public class QuadMistGame : MonoBehaviour
     private QuadMistCard[] matchCards;
     private Int32 playerScore;
     private Int32 enemyScore;
+    private Int32 opposingCardsBeforeBattle;
     public GameObject cardPrefab;
     private Int32 enemyHandSelectedCardIndex;
     public QuadMistCardNameDialogSlider CardNameDialogSlider;
@@ -424,6 +425,7 @@ public class QuadMistGame : MonoBehaviour
             case PLAY_STATE.CALCULATE_BATTLE:
                 enemyHand.State = Hand.STATE.ENEMY_WAIT;
                 playerHand.State = Hand.STATE.PLAYER_WAIT;
+                opposingCardsBeforeBattle = QuadMistAccessibility.GetOpposingCardMask(board);
                 if (_battleResult.defender != null)
                 {
                     QuadMistCard attacker = _battleResult.attacker;
@@ -431,38 +433,16 @@ public class QuadMistGame : MonoBehaviour
                     _battleResult.calculation = Calculate(attacker, defender);
                     _battleResult.type = _battleResult.calculation.atkFinish <= _battleResult.calculation.defFinish ? BattleResult.Type.LOSE : BattleResult.Type.WIN;
 
-                    // Announce battle result for screen readers
-                    String attackerName = QuadMistAccessibility.GetCardName(attacker.id);
-                    String defenderName = QuadMistAccessibility.GetCardName(defender.id);
-                    String attackerOwner = attacker.side == 0 ? "Your" : "Enemy";
-                    String defenderOwner = defender.side == 0 ? "your" : "enemy";
-
                     if (_battleResult.type == BattleResult.Type.WIN)
                     {
                         _battleResult.combos = GenerateCombo(_battleResult.defender, attacker.side);
                         RemoveComboFromBeatable(_battleResult.combos);
-
-                        // Announce battle won
-                        String battleAnnouncement = $"{attackerOwner} {attackerName} defeats {defenderOwner} {defenderName}";
-                        if (_battleResult.combos.Length > 0)
-                        {
-                            battleAnnouncement += $", {_battleResult.combos.Length} combo {(_battleResult.combos.Length == 1 ? "card" : "cards")} flipped";
-                        }
-                        ScreenReaderManager.Instance.Speak(battleAnnouncement, interrupt: false);
                     }
                     else
                     {
                         _battleResult.combos = GenerateCombo(_battleResult.attacker, defender.side);
                         _beatableTargets.Clear();
-
-                        // Announce battle lost
-                        String battleAnnouncement = $"{attackerOwner} {attackerName} loses to {defenderOwner} {defenderName}";
-                        ScreenReaderManager.Instance.Speak(battleAnnouncement, interrupt: false);
                     }
-
-                    // Announce score once after battle
-                    String scoreAnnouncement = QuadMistAccessibility.GetScoreAnnouncement(playerScore, enemyScore);
-                    ScreenReaderManager.Instance.Speak(scoreAnnouncement, interrupt: false);
                 }
                 else
                 {
@@ -473,6 +453,7 @@ public class QuadMistGame : MonoBehaviour
                 PlayState = PLAY_STATE.ANIMATE_BATTLE;
                 break;
             case PLAY_STATE.ANIMATE_BATTLE:
+                AnnounceResolvedMove();
                 if (_battleResult.type == BattleResult.Type.WIN && _selectableTargets.Count > 1)
                 {
                     foreach (QuadMistCard card in _battleResult.combos)
@@ -486,8 +467,6 @@ public class QuadMistGame : MonoBehaviour
                 PlayState = !yourTurn ? PLAY_STATE.INPUT_ENEMY : PLAY_STATE.INPUT_PLAYER;
                 _battleResult.defender = null;
 
-                // Announce whose turn it is after battle
-                ScreenReaderManager.Instance.Speak(yourTurn ? "Your turn" : "Enemy turn", interrupt: false);
                 if (Configuration.TetraMaster.TripleTriad >= 2 && enemyHand.Count == 0) // Fix a minor issue when player starts (his last card placed on board automatically)
                 {
                     ++GameState;
@@ -506,9 +485,28 @@ public class QuadMistGame : MonoBehaviour
                     enemyHand.State = Hand.STATE.ENEMY_PLAY;
                 if (Configuration.TetraMaster.TripleTriad <= 1 ? EnemyScore + PlayerScore == 10 : enemyHand.Count + playerHand.Count == 1)
                     ++GameState;
+                else
+                    ScreenReaderManager.Instance.Speak(yourTurn ? "Your turn" : "Enemy turn", interrupt: false);
                 playerHand.HideShadowCard();
                 break;
         }
+    }
+
+    private void AnnounceResolvedMove()
+    {
+        var messages = new List<String>();
+        if (_battleResult.defender != null)
+        {
+            String attacker = (yourTurn ? "Your " : "The opponent's ") + QuadMistAccessibility.GetCardName(_battleResult.attacker.id);
+            String defender = (yourTurn ? "the opponent's " : "your ") + QuadMistAccessibility.GetCardName(_battleResult.defender.id);
+            String outcome = _battleResult.type == BattleResult.Type.WIN ? " wins the clash against " : " loses the clash to ";
+            messages.Add(attacker + outcome + defender);
+        }
+        String captures = QuadMistAccessibility.GetCaptureAnnouncement(board, opposingCardsBeforeBattle);
+        if (!String.IsNullOrEmpty(captures))
+            messages.Add(captures);
+        messages.Add(QuadMistAccessibility.GetScoreAnnouncement(PlayerScore, EnemyScore));
+        ScreenReaderManager.Instance.Speak(String.Join(". ", messages.ToArray()));
     }
 
     private void EndGame()
@@ -639,7 +637,9 @@ public class QuadMistGame : MonoBehaviour
                     _t_selectedCard = inputResult.selectedCard;
                     Int32 cardCount = QuadMistDatabase.GetCardCount(matchResult.selectedCard);
                     Vector3 position = cardUi.transform.position;
-                    QuadMistStockDialog.Show(new Vector3(position.x + 0.9482538f, position.y - 0.2696013f, 0.0f), Localization.Get("QuadMistStock").Replace("[NUMBER]", cardCount.ToString()));
+                    QuadMistStockDialog.Show(new Vector3(position.x + 0.9482538f, position.y - 0.2696013f, 0.0f),
+                        Localization.Get("QuadMistStock").Replace("[NUMBER]", cardCount.ToString()),
+                        QuadMistAccessibility.GetCardDescription(matchResult.selectedCard));
                 }
                 else
                 {
@@ -921,11 +921,6 @@ public class QuadMistGame : MonoBehaviour
                 GenerateTargetable(inputResult.x, inputResult.y);
                 _battleResult.attacker = inputResult.selectedCard;
 
-                // Announce enemy card placement for screen readers
-                String position = QuadMistAccessibility.ConvertToChessNotation(inputResult.x, inputResult.y);
-                String cardName = QuadMistAccessibility.GetCardName(inputResult.selectedCard.id);
-                ScreenReaderManager.Instance.Speak($"Enemy plays {cardName} at {position}", interrupt: false);
-
                 ++InputState;
                 break;
             case INPUT_STATE.SELECT_BATTLE_TARGET:
@@ -1006,6 +1001,9 @@ public class QuadMistGame : MonoBehaviour
     {
         board[x, y] = card;
         UpdateScore();
+        String player = card.side == 0 ? "You play" : "Enemy plays";
+        ScreenReaderManager.Instance.Speak(
+            $"{player} {QuadMistAccessibility.GetCardName(card.id)} at {QuadMistAccessibility.ConvertToChessNotation(x, y)}");
     }
 
     public void UpdateScore()

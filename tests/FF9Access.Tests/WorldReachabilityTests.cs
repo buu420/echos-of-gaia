@@ -127,6 +127,48 @@ namespace FF9Access.Tests
             var result=Filter(Context(20),geometry,Target(1,4),Target(2,36),Target(3,20,TargetKind.Vehicle));
             TestAssert.Equal(1,result.Targets.Count);TestAssert.Equal(3,result.Targets[0].Id.NativeId);
         }
+        public static void BlueNarcissCanLeaveTheFarSideOfTheStockHarborEntrance()
+        {
+            const int block = 421;
+            var surfaces = new List<WorldSurface>();
+            AddWater(855, 862, 0x00e4);
+            AddWater(862, 864, 0x40e4);
+            AddWater(864, 867, 0x40e4);
+            AddWater(867, 871, 0x00e0);
+            var rules = new TransportRules
+            {
+                ControlMode = 7, ControlType = 2, LimitHigh = 0x02600000, CurrentTerrainId = 0x40e4, Step = 240f / 256
+            };
+            var context = Context();
+            context.Position = new NavigationPoint(864.0247f, -0.703125f, -1104.505f);
+            context.Transport = new TransportIdentity(TransportKind.Boat, 6, 8);
+            var shore = Target(68, 0);
+            shore.Position = new NavigationPoint(858, 0, -1104.5f);
+            var unavailable = Target(70, 0);
+            unavailable.Position = new NavigationPoint(869, 0, -1104.5f);
+            var unreviewed = new WorldGeometrySnapshot(1, "changed event", surfaces.ToArray(), rules, true);
+            var index = WorldReachabilityIndex.Build(unreviewed);
+            TestAssert.Equal(0, WorldTargetCatalog.Filter(context, Catalog(shore), unreviewed, index).Targets.Count);
+
+            rules.LinkedBlueNarcissHarborCells = true;
+            var stock = unreviewed.ForContext(1, "stock event", rules, null);
+            TestAssert.False(index.Matches(stock));
+            var destinations = Filter(context, stock, shore, unavailable);
+            TestAssert.Equal(1, destinations.Targets.Count);
+            TestAssert.Equal(shore.Id, destinations.Targets[0].Id);
+            TestAssert.True(new WorldRoutePlanner().Plan(context, destinations.Targets[0], stock).Success);
+            TestAssert.False(new WorldRoutePlanner().Plan(context, unavailable, stock).Success);
+
+            void AddWater(float left, float right, int terrain)
+            {
+                var a = new NavigationPoint(left, 0, -1108);
+                var b = new NavigationPoint(right, 0, -1108);
+                var c = new NavigationPoint(left, 0, -1101);
+                var d = new NavigationPoint(right, 0, -1101);
+                surfaces.Add(new WorldSurface { Id = surfaces.Count, BlockId = block, NormalY = 1, TerrainId = terrain, Vertices = new[] { a, b, c } });
+                surfaces.Add(new WorldSurface { Id = surfaces.Count, BlockId = block, NormalY = 1, TerrainId = terrain, Vertices = new[] { b, d, c } });
+            }
+        }
         public static void MenuReopenedInAnotherAreaSelectsAnEligibleDestination()
         {
             var coordinator=new NavigationCoordinator();var geometry=Strip();

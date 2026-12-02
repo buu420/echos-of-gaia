@@ -39,8 +39,7 @@ namespace Memoria.Accessibility.Navigation
             if (world) {
                 WMActor controlled = actor.wmActor;
                 if (controlled == null || controlled != ff9.w_moveActorPtr || controlled.originalActor != actor) return context;
-                Vector3 position = controlled.RealPosition;
-                context.Position = new NavigationPoint(position.x, position.y, position.z);
+                context.Position = NativeWorldLandings.ReadNavigationPosition(engine, actor);
                 int status = actor.index;
                 TransportKind kind = status == 8 ? TransportKind.Boat : status == 9 ? TransportKind.HildaGarde : status == 10 ? TransportKind.Invincible : status >= 3 && status <= 7 ? TransportKind.Chocobo : TransportKind.Foot;
                 context.Transport = new TransportIdentity(kind, actor.uid, status);

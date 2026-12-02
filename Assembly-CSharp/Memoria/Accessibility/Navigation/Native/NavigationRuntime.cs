@@ -66,6 +66,7 @@ namespace Memoria.Accessibility.Navigation
                 NativeFieldTargets.ReviewMountainPathStatues(context, catalog);
                 NativeFieldTargets.ReviewMadainSariObjects(context, catalog);
                 NativeFieldTargets.ReviewMadainSariExitLabels(context, catalog);
+                NativeFieldTargets.ReviewLindblumRoyalChamberAccess(context, catalog);
                 bool cleyraTrunk = NativeFieldTargets.ReviewCleyraTrunkPassages(context, catalog);
                 bool blackMageVillage = NativeFieldTargets.ReviewBlackMageVillage(context, catalog);
                 NativeFieldExitCues.Tick(context,catalog);
@@ -189,6 +190,8 @@ namespace Memoria.Accessibility.Navigation
                     result.Outcome=GuidanceRouteValidation.Check(_route,_routeTarget,fresh,geometry==null?null:geometry.Fingerprint,geometry==null?1:geometry.Radius,false,segmentClear);
                 }else {
                     var geometry=NativeWorldGeometry.Read(context,fresh);
+                    if (NativeWorldLandings.ArrivalReady(context, fresh, geometry) == true)
+                        return new MovementObservation { Outcome = MovementOutcome.ReadyToInteract, Evidence = "The Blue Narciss can disembark here" };
                     if(_route.Success && _guideProgress!=null && geometry!=null) {
                         result.ManualStep=_guideProgress.Read(context,_route,p=>CanGuideWorldStep(context,geometry,p,fresh,_route.ApproachPoint));result.RoutePoint=result.ManualStep.Aim;
                     }
@@ -247,7 +250,8 @@ namespace Memoria.Accessibility.Navigation
         }
         private static MovementObservation ReadReadyFieldInteraction(NavigationContext context, NavigationTarget target)
         {
-            if (target.Evidence != VisibilityEvidence.NativeInteractionIcon) return null;
+            if (target.Evidence != VisibilityEvidence.NativeInteractionIcon ||
+                NativeFieldTargets.RoyalChamberGuardApproachPending(context, target)) return null;
             var readiness = NativeInteractionProbe.Read(context, target);
             if (!readiness.SelectedCollision || !readiness.InRange || !readiness.Talkable || !readiness.FacingWithinArc)
                 return null;

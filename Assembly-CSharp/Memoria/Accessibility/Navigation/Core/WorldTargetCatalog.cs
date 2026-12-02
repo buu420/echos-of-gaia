@@ -113,7 +113,8 @@ namespace Memoria.Accessibility.Navigation
                 // The connected terrain filter still decides which side the player can reach.
                 bool openEntrance = item.Id.Kind == TargetKind.WorldLocation &&
                     item.WorldEntranceTags != null && item.WorldEntranceTags.Length != 0 &&
-                    (context.Transport.Kind == TransportKind.Foot || context.Transport.Kind == TransportKind.Chocobo);
+                    (context.Transport.Kind == TransportKind.Foot || context.Transport.Kind == TransportKind.Chocobo ||
+                        context.Transport.Kind == TransportKind.Boat);
                 if (item.Id.MapKey != context.LogicalMapKey || !item.Position.IsFinite || string.IsNullOrEmpty(item.Label) ||
                     !item.Available || (!item.Visible && !item.Marked && !item.Observed && !openEntrance) || (vehicle && item.Id.NativeId == context.PlayerIdentity) ||
                     result.Contains(item.Id))

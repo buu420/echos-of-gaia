@@ -74,6 +74,11 @@ namespace Memoria.Accessibility.Navigation
         public static InteractionReadiness Readiness;
         public static InteractionReadiness Read(NavigationContext context, NavigationTarget target) { return Readiness; }
     }
+    public static class NativeFieldTargets
+    {
+        public static bool GuardApproachPending;
+        public static bool RoyalChamberGuardApproachPending(NavigationContext context, NavigationTarget target) => GuardApproachPending;
+    }
     public static class NativeFieldGeometry
     {
         public static int Interruptions;

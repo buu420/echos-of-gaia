@@ -131,6 +131,14 @@ public static class QuadMistAccessibility
         return GetCardDescription(card);
     }
 
+    public static String GetDeckCardDescription(Int32 slot, QuadMistCard card, Int32 copy, Int32 count)
+    {
+        if (card == null)
+            return $"Card slot {slot + 1}, empty";
+        String description = GetCardDescription(card);
+        return count > 1 ? $"{description}, copy {copy + 1} of {count}" : description;
+    }
+
     /// <summary>
     /// Gets a description of a board position including occupancy status.
     /// </summary>
@@ -152,6 +160,39 @@ public static class QuadMistAccessibility
 
         String owner = card.side == 0 ? "your" : "enemy";
         return $"{position}, {owner} {GetCardDescription(card)}";
+    }
+
+    internal static Int32 GetOpposingCardMask(Board board)
+    {
+        Int32 mask = 0;
+        for (Int32 y = 0; y < Board.SIZE_Y; y++)
+            for (Int32 x = 0; x < Board.SIZE_X; x++)
+            {
+                QuadMistCard card = board[x, y];
+                if (card != null && !card.IsBlock && card.side != 0)
+                    mask |= 1 << (y * Board.SIZE_X + x);
+            }
+        return mask;
+    }
+
+    internal static String GetCaptureAnnouncement(Board board, Int32 previousOpposingCards)
+    {
+        Int32 changed = previousOpposingCards ^ GetOpposingCardMask(board);
+        StringBuilder message = new StringBuilder();
+        for (Int32 y = 0; y < Board.SIZE_Y; y++)
+            for (Int32 x = 0; x < Board.SIZE_X; x++)
+            {
+                if ((changed & (1 << (y * Board.SIZE_X + x))) == 0)
+                    continue;
+                QuadMistCard card = board[x, y];
+                if (card == null || card.IsBlock)
+                    continue;
+                if (message.Length > 0)
+                    message.Append(". ");
+                String owner = card.side == 0 ? "now yours" : "now the opponent's";
+                message.Append($"{ConvertToChessNotation(x, y)}, {GetCardName(card.id)}, {owner}");
+            }
+        return message.ToString();
     }
 
     /// <summary>
@@ -233,10 +274,10 @@ public static class QuadMistAccessibility
     /// <summary>
     /// Announces a game result to the screen reader.
     /// </summary>
-    /// <param name="result">Result type (WIN, LOSE, DRAW, PERFECT)</param>
+    /// <param name="result">Visible result description</param>
     /// <returns>Result announcement string</returns>
     public static String GetResultAnnouncement(String result)
     {
-        return $"Game result: {result}";
+        return $"Game result. {result}";
     }
 }

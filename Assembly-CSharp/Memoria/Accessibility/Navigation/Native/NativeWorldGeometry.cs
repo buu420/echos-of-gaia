@@ -219,7 +219,7 @@ namespace Memoria.Accessibility.Navigation
         {
             // Context generation, the live cache and the changing terrain ID
             // belong to request state. Traversal constraints invalidate routes.
-            return _revision+":"+ff9.w_frameDisc+":"+rules.ControlMode+":"+rules.ControlType+":"+rules.LimitHigh+":"+rules.LimitLow+":"+rules.Flying+":"+rules.PreventGroundWaterCrossing+":"+rules.Step.ToString("R",CultureInfo.InvariantCulture);
+            return _revision+":"+ff9.w_frameDisc+":"+rules.ControlMode+":"+rules.ControlType+":"+rules.LimitHigh+":"+rules.LimitLow+":"+rules.Flying+":"+rules.PreventGroundWaterCrossing+":"+rules.LinkedBlueNarcissHarborCells+":"+rules.Step.ToString("R",CultureInfo.InvariantCulture);
         }
         public static string CurrentFingerprint()
         {
@@ -292,7 +292,8 @@ namespace Memoria.Accessibility.Navigation
             if(actor==null || actor.originalActor==null || ff9.w_moveCHRControl==null || mode<0 || mode>=ff9.w_moveCHRControl.Length || ff9.w_moveCHRStatus==null || actor.originalActor.index<0 || actor.originalActor.index>=ff9.w_moveCHRStatus.Length)return null;
             var native=ff9.w_moveCHRControl[mode];var status=ff9.w_moveCHRStatus[actor.originalActor.index];
             if(native==null || native.limit==null || native.limit.Length!=2 || status==null)return null;
-            return new TransportRules{ControlMode=mode,ControlType=native.type,Flying=native.flg_fly,PreventGroundWaterCrossing=native.flg_gake!=0,LimitHigh=native.limit[0],LimitLow=native.limit[1],Step=Math.Max(1f/256,Math.Abs(ff9.S(native.speed_move))),CurrentTerrainId=status.id};
+            return new TransportRules{ControlMode=mode,ControlType=native.type,Flying=native.flg_fly,PreventGroundWaterCrossing=native.flg_gake!=0,LimitHigh=native.limit[0],LimitLow=native.limit[1],Step=Math.Max(1f/256,Math.Abs(ff9.S(native.speed_move))),CurrentTerrainId=status.id,
+                LinkedBlueNarcissHarborCells=mode==7 && native.type==2 && actor.originalActor.index==8 && NativeWorldLandings.HasLinkedHarborCells(NativeSceneReferences.Read<EventEngine>())};
         }
         private static int[] ReadCache()
         {

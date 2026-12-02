@@ -18,7 +18,8 @@ namespace Memoria.Accessibility.Navigation
             var positions = ff9.w_naviLocationPos;
             var text = FF9TextTool.GetTableText(0u);
             bool ground = context.Transport.Kind == TransportKind.Foot || context.Transport.Kind == TransportKind.Chocobo;
-            if (ground)
+            bool sailing = context.Transport.Kind == TransportKind.Boat;
+            if (ground || sailing)
                 NativeWorldEntrances.Read(engine, context);
             if (positions != null && map >= 0 && map < positions.GetLength(0))
             {
@@ -28,7 +29,9 @@ namespace Memoria.Accessibility.Navigation
                     if ((position.vx | position.vy) == 0 || (position.tx | position.ty) == 0)
                         continue;
 
-                    int[] entrances = ground ? NativeWorldEntrances.OpenTags(id + 1) : null;
+                    int[] entrances = ground || sailing ? NativeWorldEntrances.OpenTags(id + 1) : null;
+                    if (sailing && (entrances == null || entrances.Length == 0))
+                        continue;
                     bool marked = WMUIData.LocationAvailable(id);
                     if (!marked && (entrances == null || entrances.Length == 0))
                         continue;
