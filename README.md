@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.38 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.38)**
+**[Download 0.1.39 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.39)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,12 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.39 improves Blue Narciss navigation and card-game speech. Once you've seen
+the Black Mage Village shore, it stays selectable when you open the full map.
+Use Cancel when Story says you can disembark. Card speech reads the selected
+copy's visible values, clash targets, captures, and scores in Tetra Master,
+Tetra Triad, and Triple Triad.
 
 0.1.38 fixes navigation in Alexandria Castle during Disc 3. Story leads
 Garnet and Zidane up the Hallway and through the west door to the altar
