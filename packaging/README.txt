@@ -1,4 +1,4 @@
-Echos of Gaia 0.1.40 beta
+Echos of Gaia 0.1.41 beta
 Final Fantasy IX accessibility mod by buu420
 
 Supported: 64-bit Windows 10/11, Windows Steam FFIX app 377840 build 5378074.
@@ -22,6 +22,13 @@ The title screen reads the current language and the choices in the language
 picker. To go from Japanese to English, open Language, Japanese, select
 English (United States), then choose Back. With Japanese game text selected,
 Story offers the named Light the candle target in the opening room.
+
+In Oeilvert, follow Story to reach the upper orb, lower projection, four
+lights in order and the bridge. Press Confirm at the interaction prompt.
+For hidden field pickups, select Search spot in Items and start auto-walk.
+Use the game's Confirm when the search prompt is ready. Objects includes
+inspectable spots and chests. At the South Gate chest, use the native
+ladder prompt to climb to the chest.
 
 While steering the Blue Narciss, open Towns for reachable harbors and beach
 landings. After the story briefing, select Desert Palace Shore and start
@@ -233,7 +240,7 @@ includes the return to the Evil Forest trail.
 
 Source, current releases, prerequisite links and reports:
 https://github.com/buu420/echos-of-gaia
-https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.40
+https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.41
 
 Based on BlindGuyNW/Memoria and Albeoris/Memoria. The code retains the MIT
 license; dependency and supplied sound notices remain separate. Final Fantasy
