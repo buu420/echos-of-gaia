@@ -32,6 +32,8 @@ namespace Memoria.Accessibility.Navigation
                 if (touch != null) return touch;
                 touch = NativeFieldTargets.ReadReviewedStoryPromptReadiness(context, engine, player, presentedQuad);
                 if (touch != null) return touch;
+                touch = NativeFieldTargets.ReadOeilvertPromptReadiness(context, engine, player, presentedQuad);
+                if (touch != null) return touch;
                 touch = NativeFieldTargets.ReadBurmeciaVaultChestReadiness(context, target, engine, player, presentedQuad);
                 if (touch != null) return touch;
                 touch = NativeFieldTargets.ReadMountainPathStatueReadiness(context, engine, player, presentedQuad);

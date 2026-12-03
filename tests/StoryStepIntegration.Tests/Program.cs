@@ -77,6 +77,7 @@ internal static partial class Program
         DaliCases();
         IifaCases();
         LaterChainCases();
+        OeilvertCases();
         CrystalWorldCases();
         PostPinnacleCases();
         AlexandriaPrisonLadder();

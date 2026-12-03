@@ -112,6 +112,7 @@ SOURCE_FILES = [
     'Native/NativeFieldTouchReadiness.cs', 'Native/NativeNumericDialogs.cs',
     'Native/NativeFieldTargets.cs', 'Native/NativeTrenoLadders.cs', 'Native/NativeReviewedStoryPrompts.cs', 'Native/NativeCleyraTrunkPassages.cs', 'Native/NativeStoryTargets.cs', 'Native/NativeFieldActorInteractions.cs',
     'Native/NativeGroundPickupReadiness.cs', 'Native/NativeFieldChestJumps.cs', 'Native/NativeDaliCrateChest.cs', 'Native/NativeSouthGateChest.cs',
+    'Native/NativeOeilvert.cs', 'Native/NativeOeilvertPrompts.cs',
     'Core/PinnacleRocksWalkways.cs', 'Native/NativePinnacleRocks.cs', 'Native/NativeFieldGeometry.cs',
     'Core/CleyraReturnRoutes.cs', 'Native/NativeRedRoseStory.cs',
     'Core/FossilRooStory.cs', 'Core/FossilRooBoardingRoutes.cs', 'Core/FossilRooWalkways.cs', 'Native/NativeFossilRooVines.cs',
@@ -131,6 +132,7 @@ SOURCE_FILES = [
     'Native/NativeStorySteps.cs', 'Native/NativeFieldSpeakers.cs', 'Native/NativeFieldLoopTargets.cs', 'Native/NativeFieldExitRoutes.cs',
 ]]
 PREREQUISITE_CHAPTERS = {
+    32: ('oeilvert-orb-balcony-and-bridge', 'Story uses the upper hall door for the color-changing orb and returns through the lower door for the first projection. The four lights follow their native order, and the walkway uses the bridge entrance on the current side. The display-room chests use the door for their floor.'),
     1: ('opening-cross-zone', 'Opening travel uses actual native street exits toward the square. The rendered ticket sign binds its native front hotspot; room104 is the dialogue/completion scene. Unknown routes identify the next area without creating a walking target.'),
     3: ('ice-cavern-ledge-chest', 'The visible ledge chest uses the reachable native jump prompt until the landing enables chest contact.'),
     4: ('dali-crate-chest', 'The storage-room chest follows the two native crate jumps, with the correct facing cue for each ascent. Items offers a reachable search spot for the windmill pickup while the native interaction is available.'),

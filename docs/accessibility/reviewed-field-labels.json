@@ -236,7 +236,7 @@
     },
     {
       "model": 129,
-      "label": "Small winged creature",
+      "label": "Moogle",
       "kind": "person",
       "visibleFeatures": "Inspected variant has wings, ears and pompom on stalk",
       "sourceAsset": "assets/resources/models/4/129/129.fbx",
@@ -1920,7 +1920,7 @@
     },
     {
       "model": 212,
-      "label": "Small winged creature carrying a bundle",
+      "label": "Moogle carrying a bundle",
       "kind": "creature",
       "visibleFeatures": "Small furry winged creature with a pompom and a bundle of sticks on its back",
       "sourceAsset": "assets/resources/models/4/212/212.fbx",

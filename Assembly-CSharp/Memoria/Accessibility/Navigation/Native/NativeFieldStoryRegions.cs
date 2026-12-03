@@ -36,8 +36,12 @@ namespace Memoria.Accessibility.Navigation
             bool confirmStep=NativeStoryTargets.HasCurrentStep(context,engine,quad.sid,Fingerprint(quad.ebData),StoryStepKind.RegionConfirm,quad.uid);
             bool walkStep=NativeStoryTargets.HasCurrentStep(context,engine,quad.sid,Fingerprint(quad.ebData),StoryStepKind.RegionWalk,quad.uid);
             var reviewedPrompt = confirmStep ? FindReviewedStoryPrompt(context, engine, field, player, quad) : null;
+            var oeilvertPrompt = confirmStep ? FindOeilvertPrompt(context, engine, field, player, quad) : null;
+            bool oeilvertProjection = walkStep && quad.uid == 7 && context.LogicalMapKey == OeilvertDisplay &&
+                IsOeilvertDisplayScene(context, engine, field, player);
             bool talkGate = NativeFieldTalkability.IsTalkable(quad) &&
-                (EventCollision.NavigationCanApproachTalkQuad(player, quad) || reviewedPrompt != null && IsQueuedStockQuadPush(engine, quad));
+                (EventCollision.NavigationCanApproachTalkQuad(player, quad) ||
+                    (reviewedPrompt != null || oeilvertPrompt != null) && IsQueuedStockQuadPush(engine, quad));
             var paths=FieldStoryRegionApproaches.Triggers(confirmStep,talkGate,EventCollision.NavigationCanTriggerQuad(player,quad));
             foreach(var path in paths) {
                 int tag=FieldStoryRegionApproaches.Tag(path);
@@ -58,7 +62,8 @@ namespace Memoria.Accessibility.Navigation
                 bool cabinDescent = path == StoryRegionTrigger.Confirm && context.LogicalMapKey == FieldActorApproaches.WreckedCrewCabin &&
                     quad.uid == 10 && quad.sid == 10;
                 bool requirePrompt = path == StoryRegionTrigger.Confirm && reviewedPrompt != null;
-                bool needsInterior = path == StoryRegionTrigger.Walk || cabinDescent || requirePrompt;
+                bool oeilvertConfirm = path == StoryRegionTrigger.Confirm && oeilvertPrompt != null;
+                bool needsInterior = path == StoryRegionTrigger.Walk || cabinDescent || requirePrompt || oeilvertConfirm;
                 // The owned follower can stop before the exact point. A walk-in
                 // is only reached when the stopping circle is inside its region.
                 float arrivalMargin = FieldAnalogMovement.ArrivalRadius(geometry.Radius, 1) + 0.5f;
@@ -66,11 +71,11 @@ namespace Memoria.Accessibility.Navigation
                     p => {
                         var talk = engine.NavigationTalkQuadAt(p.X, p.Z);
                         var push = engine.NavigationTouchQuadAt(p.X, p.Z);
-                        return FieldStoryRegionApproaches.Selects(path, talk, push, quad) && (!requirePrompt || push == quad);
+                        return FieldStoryRegionApproaches.Selects(path, talk, push, quad) && (!requirePrompt && !oeilvertConfirm || push == quad);
                     },
                     p => (!needsInterior || FieldRegionApproaches.CanStopInside(surface.Region,p,arrivalMargin)) &&
                         (!requirePrompt || Array.IndexOf(reviewedPrompt.Support, mesh.At(p)?.Id ?? -1) >= 0) && StorySurfacePresented(field,p),
-                    requirePrompt || IsMountainPathUpperTrail(context, quad)
+                    requirePrompt || oeilvertConfirm || oeilvertProjection || IsMountainPathUpperTrail(context, quad)
                         ? surface.Region[0]
                         : IifaTreeSpiral.StoryApproachOrigin(context, mesh, quad.uid));
                 // Only points whose own detached trigger path proves the offered current step remain.
@@ -88,6 +93,7 @@ namespace Memoria.Accessibility.Navigation
                 observation.Position=approaches[0];observation.ApproachCandidates=approaches;observation.UseApprovedApproaches=true;
                 observation.VisibleLabel=annotated[kept[0]].VisibleLabel??"Story path";
                 if(path==StoryRegionTrigger.Confirm || talkGate){observation.InteractionUid=quad.uid;observation.InteractionRegion=surface.Region;observation.VisibleLabel=annotated[kept[0]].VisibleLabel??"Interaction point";}
+                if (oeilvertConfirm) observation.VisibleLabel = oeilvertPrompt.Label;
                 // The ladder is drawn in this reviewed steeple background. Its
                 // current native region/phase still decides whether it is a goal.
                 if(context.LogicalMapKey=="field:115:FBG_N01_ALXT_MAP026_AT_SIN_0" && quad.sid==15 &&

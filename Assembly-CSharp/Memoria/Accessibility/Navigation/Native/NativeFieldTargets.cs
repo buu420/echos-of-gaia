@@ -179,6 +179,8 @@ namespace Memoria.Accessibility.Navigation
                     var background=ReadBurmeciaVaultChest(context,engine,field,player,quad,ref currentGeometry,ref geometryRead) ??
                         ReadBackgroundObject(context,engine,field,player,quad,ref currentGeometry,ref geometryRead);
                     if(background!=null){result.Add(background);continue;}
+                    var oeilvert = ReadOeilvertObject(context, engine, field, player, quad, ref currentGeometry, ref geometryRead);
+                    if (oeilvert != null) { result.Add(oeilvert); continue; }
                     var pickup = ReadGroundPickup(context, engine, field, player, quad, ref currentGeometry,
                         ref geometryRead, ref pickupSurfaces);
                     if (pickup != null) { result.Add(pickup); continue; }

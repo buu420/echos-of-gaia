@@ -3346,8 +3346,8 @@
       "floor": 9715,
       "ceiling": 9720,
       "milestone": 9720,
-      "action": "Activate the first light",
-      "label": "First light",
+      "action": "Activate the upper-left light",
+      "label": "Upper-left light",
       "guards": [],
       "completion": [],
       "effects": [
@@ -3374,8 +3374,8 @@
       "floor": 9720,
       "ceiling": 9725,
       "milestone": 9725,
-      "action": "Activate the second light",
-      "label": "Second light",
+      "action": "Activate the upper-right light",
+      "label": "Upper-right light",
       "guards": [],
       "completion": [],
       "effects": [
@@ -3402,8 +3402,8 @@
       "floor": 9725,
       "ceiling": 9730,
       "milestone": 9730,
-      "action": "Activate the third light",
-      "label": "Third light",
+      "action": "Activate the lower-right light",
+      "label": "Lower-right light",
       "guards": [],
       "completion": [],
       "effects": [
@@ -3430,8 +3430,8 @@
       "floor": 9730,
       "ceiling": 9735,
       "milestone": 9735,
-      "action": "Activate the fourth light",
-      "label": "Fourth light",
+      "action": "Activate the lower-left light",
+      "label": "Lower-left light",
       "guards": [],
       "completion": [],
       "effects": [
@@ -4839,7 +4839,7 @@
       "ceiling": 10570,
       "milestone": 10570,
       "action": "Approach the party outside the castle to check on Amarant",
-      "label": "Party meeting outside Ipsen’s Castle",
+      "label": "Party meeting outside Ipsen\u2019s Castle",
       "guards": [],
       "completion": [],
       "effects": [
@@ -4869,7 +4869,7 @@
       "floor": 10570,
       "ceiling": 10580,
       "milestone": 10580,
-      "action": "Press Confirm at the pole and hold Down to reach Amarant’s room",
+      "action": "Press Confirm at the pole and hold Down to reach Amarant\u2019s room",
       "label": "Pole to the lower room",
       "guards": [],
       "completion": [],
@@ -4903,7 +4903,7 @@
       "floor": 10570,
       "ceiling": 10580,
       "milestone": 10580,
-      "action": "Press Confirm at the pole and hold Down to reach Amarant’s room",
+      "action": "Press Confirm at the pole and hold Down to reach Amarant\u2019s room",
       "label": "Pole to the lower room",
       "guards": [],
       "completion": [],
@@ -5299,7 +5299,7 @@
       "ceiling": 11710,
       "milestone": 11710,
       "action": "Walk ahead across the platform to continue the scene",
-      "label": "Gaia’s Birth platform",
+      "label": "Gaia\u2019s Birth platform",
       "guards": [],
       "completion": [],
       "effects": [
@@ -5814,8 +5814,8 @@
       "floor": 4450,
       "ceiling": 4455,
       "milestone": 4455,
-      "action": "Go to the entrance of Doctor Tot’s tower",
-      "label": "Doctor Tot’s tower entrance",
+      "action": "Go to the entrance of Doctor Tot\u2019s tower",
+      "label": "Doctor Tot\u2019s tower entrance",
       "guards": [],
       "completion": [],
       "effects": [
@@ -5845,7 +5845,7 @@
       "floor": 4470,
       "ceiling": 4500,
       "milestone": 4500,
-      "action": "Examine the hatch in Doctor Tot’s tower",
+      "action": "Examine the hatch in Doctor Tot\u2019s tower",
       "label": "Hatch to Gargan Roo",
       "guards": [],
       "completion": [],
@@ -6561,7 +6561,7 @@
       "floor": 4435,
       "ceiling": 4442,
       "milestone": 4442,
-      "action": "Talk to Marcus in the pub. Choose to go when you’re ready.",
+      "action": "Talk to Marcus in the pub. Choose to go when you\u2019re ready.",
       "label": null,
       "guards": [],
       "completion": [],
@@ -6595,7 +6595,7 @@
       "floor": 4442,
       "ceiling": 4445,
       "milestone": 4445,
-      "action": "Tell Marcus you’re ready to go to the dock",
+      "action": "Tell Marcus you\u2019re ready to go to the dock",
       "label": null,
       "guards": [],
       "completion": [],
@@ -21239,16 +21239,6 @@
         {
           "from": 2252,
           "to": 2253,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 235,
-          "hash": "480fcdbf994abe9787d2efb01af4fafc9728c336c9f05b32cf8bb73d838fbb17",
-          "guards": []
-        },
-        {
-          "from": 2252,
-          "to": 2253,
           "sid": 4,
           "uid": 4,
           "tag": 2,
@@ -21539,16 +21529,6 @@
         },
         {
           "from": 2252,
-          "to": 2253,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 235,
-          "hash": "286d1b743a352e154d3fc61cc432b0cafe0aa2eb6d0983d2dbbff4df00d3e19d",
-          "guards": []
-        },
-        {
-          "from": 2252,
           "to": 2259,
           "sid": 5,
           "uid": 5,
@@ -21728,7 +21708,7 @@
       "uids": [
         6
       ],
-      "action": "Activate the first light",
+      "action": "Activate the upper-left light",
       "goal": "Oeilvert",
       "rooms": [
         {
@@ -21826,16 +21806,6 @@
           "tag": 2,
           "offset": 235,
           "hash": "480fcdbf994abe9787d2efb01af4fafc9728c336c9f05b32cf8bb73d838fbb17",
-          "guards": []
-        },
-        {
-          "from": 2252,
-          "to": 2253,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 235,
-          "hash": "286d1b743a352e154d3fc61cc432b0cafe0aa2eb6d0983d2dbbff4df00d3e19d",
           "guards": []
         },
         {
@@ -22019,7 +21989,7 @@
       "uids": [
         3
       ],
-      "action": "Activate the second light",
+      "action": "Activate the upper-right light",
       "goal": "Oeilvert",
       "rooms": [
         {
@@ -22117,16 +22087,6 @@
           "tag": 2,
           "offset": 235,
           "hash": "480fcdbf994abe9787d2efb01af4fafc9728c336c9f05b32cf8bb73d838fbb17",
-          "guards": []
-        },
-        {
-          "from": 2252,
-          "to": 2253,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 235,
-          "hash": "286d1b743a352e154d3fc61cc432b0cafe0aa2eb6d0983d2dbbff4df00d3e19d",
           "guards": []
         },
         {
@@ -22310,7 +22270,7 @@
       "uids": [
         9
       ],
-      "action": "Activate the third light",
+      "action": "Activate the lower-right light",
       "goal": "Oeilvert",
       "rooms": [
         {
@@ -22408,16 +22368,6 @@
           "tag": 2,
           "offset": 235,
           "hash": "480fcdbf994abe9787d2efb01af4fafc9728c336c9f05b32cf8bb73d838fbb17",
-          "guards": []
-        },
-        {
-          "from": 2252,
-          "to": 2253,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 235,
-          "hash": "286d1b743a352e154d3fc61cc432b0cafe0aa2eb6d0983d2dbbff4df00d3e19d",
           "guards": []
         },
         {
@@ -22601,7 +22551,7 @@
       "uids": [
         12
       ],
-      "action": "Activate the fourth light",
+      "action": "Activate the lower-left light",
       "goal": "Oeilvert",
       "rooms": [
         {
@@ -22699,16 +22649,6 @@
           "tag": 2,
           "offset": 235,
           "hash": "480fcdbf994abe9787d2efb01af4fafc9728c336c9f05b32cf8bb73d838fbb17",
-          "guards": []
-        },
-        {
-          "from": 2252,
-          "to": 2253,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 235,
-          "hash": "286d1b743a352e154d3fc61cc432b0cafe0aa2eb6d0983d2dbbff4df00d3e19d",
           "guards": []
         },
         {
@@ -22994,16 +22934,6 @@
         },
         {
           "from": 2252,
-          "to": 2253,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 235,
-          "hash": "286d1b743a352e154d3fc61cc432b0cafe0aa2eb6d0983d2dbbff4df00d3e19d",
-          "guards": []
-        },
-        {
-          "from": 2252,
           "to": 2259,
           "sid": 5,
           "uid": 5,
@@ -23281,16 +23211,6 @@
           "tag": 2,
           "offset": 235,
           "hash": "480fcdbf994abe9787d2efb01af4fafc9728c336c9f05b32cf8bb73d838fbb17",
-          "guards": []
-        },
-        {
-          "from": 2252,
-          "to": 2253,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 235,
-          "hash": "286d1b743a352e154d3fc61cc432b0cafe0aa2eb6d0983d2dbbff4df00d3e19d",
           "guards": []
         },
         {
@@ -23587,16 +23507,6 @@
         },
         {
           "from": 2252,
-          "to": 2253,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 235,
-          "hash": "286d1b743a352e154d3fc61cc432b0cafe0aa2eb6d0983d2dbbff4df00d3e19d",
-          "guards": []
-        },
-        {
-          "from": 2252,
           "to": 2259,
           "sid": 5,
           "uid": 5,
@@ -23886,16 +23796,6 @@
           "tag": 2,
           "offset": 235,
           "hash": "480fcdbf994abe9787d2efb01af4fafc9728c336c9f05b32cf8bb73d838fbb17",
-          "guards": []
-        },
-        {
-          "from": 2252,
-          "to": 2253,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 235,
-          "hash": "286d1b743a352e154d3fc61cc432b0cafe0aa2eb6d0983d2dbbff4df00d3e19d",
           "guards": []
         },
         {
@@ -31801,7 +31701,7 @@
       "uids": [
         2
       ],
-      "action": "Press Confirm at the pole and hold Down to reach Amarant’s room",
+      "action": "Press Confirm at the pole and hold Down to reach Amarant\u2019s room",
       "goal": "Ipsen's Castle",
       "rooms": [
         {
@@ -32381,7 +32281,7 @@
       "uids": [
         3
       ],
-      "action": "Press Confirm at the pole and hold Down to reach Amarant’s room",
+      "action": "Press Confirm at the pole and hold Down to reach Amarant\u2019s room",
       "goal": "Ipsen's Castle",
       "rooms": [
         {
@@ -34545,7 +34445,7 @@
       "milestone": 9845,
       "field": 2209,
       "uids": [],
-      "action": "Follow the passage into Kuja’s room",
+      "action": "Follow the passage into Kuja\u2019s room",
       "goal": "Kuja's Desert Palace",
       "rooms": [
         {
@@ -40931,8 +40831,8 @@
       "uids": [
         10
       ],
-      "action": "Go to the entrance of Doctor Tot’s tower",
-      "goal": "Doctor Tot’s tower",
+      "action": "Go to the entrance of Doctor Tot\u2019s tower",
+      "goal": "Doctor Tot\u2019s tower",
       "rooms": [
         {
           "field": 900,
@@ -41308,8 +41208,8 @@
       "uids": [
         8
       ],
-      "action": "Examine the hatch in Doctor Tot’s tower",
-      "goal": "Doctor Tot’s tower",
+      "action": "Examine the hatch in Doctor Tot\u2019s tower",
+      "goal": "Doctor Tot\u2019s tower",
       "rooms": [
         {
           "field": 900,
@@ -43198,7 +43098,7 @@
         566,
         563
       ],
-      "information": "Open the game’s Active Time Event menu and select Baku and His Crew if the event is offered."
+      "information": "Open the game\u2019s Active Time Event menu and select Baku and His Crew if the event is offered."
     },
     {
       "id": "lindblum-first-reviewed-first-lift",
@@ -47810,7 +47710,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-551",
@@ -47829,7 +47729,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-552",
@@ -47848,7 +47748,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-553",
@@ -47867,7 +47767,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-554",
@@ -47886,7 +47786,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-555",
@@ -47905,7 +47805,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-556",
@@ -47924,7 +47824,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-557",
@@ -47943,7 +47843,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-558",
@@ -47962,7 +47862,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-559",
@@ -47981,7 +47881,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-560",
@@ -48000,7 +47900,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-561",
@@ -48019,7 +47919,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-562",
@@ -48038,7 +47938,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-563",
@@ -48057,7 +47957,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-564",
@@ -48076,7 +47976,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-565",
@@ -48095,7 +47995,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-566",
@@ -48114,7 +48014,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-567",
@@ -48133,7 +48033,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-568",
@@ -48152,7 +48052,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-569",
@@ -48171,7 +48071,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-570",
@@ -48190,7 +48090,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-571",
@@ -48209,7 +48109,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "lindblum-first-reviewed-hunt-572",
@@ -48228,7 +48128,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Take part in the hunt until the timer ends. Use the game’s battle controls during encounters."
+      "information": "Take part in the hunt until the timer ends. Use the game\u2019s battle controls during encounters."
     },
     {
       "id": "bran-bal-reviewed-enter-town",
@@ -51721,7 +51621,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Continue the current scene and use the game’s battle controls if combat begins."
+      "information": "Continue the current scene and use the game\u2019s battle controls if combat begins."
     },
     {
       "id": "south-gate-treno-reviewed-cable-scene-816",
@@ -51740,7 +51640,7 @@
       ],
       "guards": [],
       "links": [],
-      "information": "Continue the current scene and use the game’s battle controls if combat begins."
+      "information": "Continue the current scene and use the game\u2019s battle controls if combat begins."
     },
     {
       "id": "south-gate-treno-reviewed-bridge-jump",
@@ -54231,7 +54131,7 @@
       "uids": [
         17
       ],
-      "action": "Talk to Marcus in the pub. Choose to go when you’re ready.",
+      "action": "Talk to Marcus in the pub. Choose to go when you\u2019re ready.",
       "goal": "Treno",
       "rooms": [
         {
@@ -59670,7 +59570,7 @@
       "milestone": 9100,
       "field": 2150,
       "uids": [],
-      "action": "Leave the guest room and go to the Regent’s conference room",
+      "action": "Leave the guest room and go to the Regent\u2019s conference room",
       "goal": "Lindblum Castle",
       "rooms": [
         {
@@ -71171,7 +71071,7 @@
       "field": 655,
       "uids": [],
       "action": "",
-      "goal": "Qu’s Marsh",
+      "goal": "Qu\u2019s Marsh",
       "rooms": [
         {
           "field": 650,

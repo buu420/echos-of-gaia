@@ -617,7 +617,7 @@
     },
     {
       "path": "docs/accessibility/story-action-chains.json",
-      "sha256": "26bd47f989c9b77b42ae126d60aa1c34bd1b0e62bafed4fd467402684f42eedd"
+      "sha256": "9d2edf97673a044ae7fed297b250f4de441434f12c5eec72e1876a2e92a7e52e"
     },
     {
       "path": "docs/accessibility/story-palace-actions.json",
@@ -665,7 +665,7 @@
     },
     {
       "path": "docs/accessibility/reviewed-field-labels.json",
-      "sha256": "a84a813415389f25df211f83ff8d996376c263be62940c02dda9fbf0b8950abf"
+      "sha256": "6f165410a083c4796184781ee42bfb8990e6ad90d359cdf8e363839a12833117"
     },
     {
       "path": "docs/accessibility/field-interaction-evidence.json",
@@ -1065,7 +1065,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldStoryRegions.cs",
-      "sha256": "f94a3d4b7c4e0b66549e52d54ac447aba60d32e8547fe240d7ecb77562610a70"
+      "sha256": "638a66c3b9932edefb1c1e075bf69e329bf3278023049992bd797ec622c45673"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldExitDestinations.cs",
@@ -1085,7 +1085,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldVisibleLabels.cs",
-      "sha256": "ddf16994cbe918ac61297f5f36fc4e401df2f6f82f8324efcf05aacba3ec27a4"
+      "sha256": "c429e3a63a4110bc8d6e7a1006e68688ce3eb4f209105a814c16e59f747a9333"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldTouchConfirmation.cs",
@@ -1109,7 +1109,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldTargets.cs",
-      "sha256": "9c9a394379cef1efbdac3164bd9ad5e1a20595be9fcb14f1b61718f8d435fe12"
+      "sha256": "05138c47d909ed0d63a6cc4e1ffdb5630f590a1d0b85ae8b78a4b03089b2ed5c"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeTrenoLadders.cs",
@@ -1146,6 +1146,14 @@
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeSouthGateChest.cs",
       "sha256": "086e9fee11f1b85243271008ba2e57b19fb09f42671f7bf0f8e7f51326942d10"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeOeilvert.cs",
+      "sha256": "ca8c258fdef9f9199afaa2a2a757469d2f72d45d829d8b9d60be3cecdccc0c7f"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeOeilvertPrompts.cs",
+      "sha256": "8a46e31853c8699760d4e42814c89b03563a8536b882fa11dbbb6e7abd265ce0"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/PinnacleRocksWalkways.cs",
@@ -1257,11 +1265,11 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeInteractionProbe.cs",
-      "sha256": "d61b27997e675f44bf39cbc6bb66eec08e3c1faf9a01f5e18dc53b31eb94c03f"
+      "sha256": "2188cb0f9dd78aba07b883d0917f90ee010f66a1eeee7cbbcd6e5877f20e06e1"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "57bbd4c9b2b52f6a714e73eed1cb377d857259ebb51a374267378dc9a8044763"
+      "sha256": "416dd56c28b5a7b2ad2bd59a7ab631f2a4c1cc5445cd5e8651196a5f18809871"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",
@@ -3387,9 +3395,9 @@
         9790
       ],
       "staticStatus": "guide-order-and-native-scenes-compared",
-      "runtimeCorrection": null,
+      "runtimeCorrection": "oeilvert-orb-balcony-and-bridge",
       "remainingGaps": [
-        "Oeilvert has several direct/indirect native milestones across projections. Their runtime request graph/current switch state must be verified; optional continental treasures and Chocographs are not required."
+        "Story uses the upper hall door for the color-changing orb and returns through the lower door for the first projection. The four lights follow their native order, and the walkway uses the bridge entrance on the current side. The display-room chests use the door for their floor. Full scene transitions, puzzle inputs, controller and speech still need live validation."
       ],
       "fullyAccessibleProven": false,
       "liveValidated": false

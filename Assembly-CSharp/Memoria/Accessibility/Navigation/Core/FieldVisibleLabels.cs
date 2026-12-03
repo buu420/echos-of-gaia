@@ -87,7 +87,7 @@ namespace Memoria.Accessibility.Navigation
                 case 126:return "Stocky figure with long snout";
                 case 127:return "Figure in a horned helmet with a mace";
                 case 128:return "Beetle";
-                case 129:return "Small winged creature";
+                case 129:return "Moogle";
                 case 130:return "Wolf-headed figure with claws";
                 case 131:return "Hulking beast-faced figure with a hammer";
                 case 132:return "Thin figure in a brown hat with a club";
@@ -135,7 +135,7 @@ namespace Memoria.Accessibility.Navigation
                 case 209:return "Rat-eared figure in a purple cloak";
                 case 210:return "Person in a wide blue hat";
                 case 211:return "Young man in a green jacket";
-                case 212:return "Small winged creature carrying a bundle";
+                case 212:return "Moogle carrying a bundle";
                 case 213:return "Blond man in a purple tailcoat";
                 case 214:return "Large round figure in a tasseled hat";
                 case 215:return "Large round figure in a chef's hat";
