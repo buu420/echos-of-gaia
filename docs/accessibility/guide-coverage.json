@@ -629,7 +629,11 @@
     },
     {
       "path": "docs/accessibility/field-loop-prompts.json",
-      "sha256": "c0bd42cccd2d1d4c56eb5b940e7018b71c8b4d4ff4629baddedf912bcedb3a29"
+      "sha256": "31f410093dd03b91e7c2f23f0bc0ab36e0fcfa5130fbb07a1537d2a026713e04"
+    },
+    {
+      "path": "tools/Export-FF9FieldLoopPrompts.py",
+      "sha256": "a698f6666d4032082dacf0bc82b2a19594220903c4c38566a21cc97139723609"
     },
     {
       "path": "docs/accessibility/field-exit-functions.json",
@@ -829,7 +833,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/ExitScriptAnalyzer.cs",
-      "sha256": "06d42c69c869ad8f99ad4d6f0c050125d06a9c951985ebcc33ff625b616a5a8c"
+      "sha256": "aae61f5d4c8d3e50a9b3da06a3ecc911cf154a917a4ad3cf651ba3970856451a"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldPanoramaPresentation.cs",
@@ -861,11 +865,11 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/NavigationTargets.cs",
-      "sha256": "30d77706c47a7e90ce01f9ab243c6c04bdd8fa6754c8ca49f97a8df14ba01536"
+      "sha256": "292eabe6ec434c9901b990dd85571faa4979406612332dd83a87f524b9d03f53"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldTargetCatalog.cs",
-      "sha256": "a24664d849d341b9a0ac288b978c7426a3dabce1c1d2ba5a83a144c71ff449cb"
+      "sha256": "1c5772702989d2dcf5436c68b91fdef2867b24b12df1dd2026049d98b8027502"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldTargetApproaches.cs",
@@ -909,11 +913,31 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldActorApproaches.cs",
-      "sha256": "c189f7589cdd670d79a19edba2c1e34d8088f8b658f13d1bdc7d7e01cbf15422"
+      "sha256": "4a47739eeb569d37663b741f79fb2cf8ad9034bec4c20d9bc46e34065d9d8964"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldChestPassages.cs",
       "sha256": "0d60fa03de5bb6ab2f2d979405a828ab06610ed73c8c1e36a5a1ade8e6146001"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/ExitScriptAnalyzer.cs",
+      "sha256": "aae61f5d4c8d3e50a9b3da06a3ecc911cf154a917a4ad3cf651ba3970856451a"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldLoopPrompt.cs",
+      "sha256": "9047e46a6a873c0b524336322a92a50150644e92673737e34c13665d67050990"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldRegionApproaches.cs",
+      "sha256": "47057df5cb829844825577c9ad845039d8e1eb2552e540f49287896278128521"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldChestContact.cs",
+      "sha256": "3f973db6c47ab27e1477519123c07464d2dcf51ffb3f03e0b9efaac4c1d8d6c0"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/OwnedFieldPlanner.cs",
+      "sha256": "6715e902bff0d89fa5689a3118f7a3aba19c4c46693af876e839835d9653059d"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FrameReference.cs",
@@ -937,7 +961,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldRoutePlanner.cs",
-      "sha256": "f22e3d56fe3a1a41c13ded90f6ec531421b03a074d64ea6db8e46fe36565b448"
+      "sha256": "2584030bed66e21a74790a08d10387bee327c29937279deda6c6e95506264c09"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldRoutePlanner.cs",
@@ -1085,7 +1109,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldTargets.cs",
-      "sha256": "2a7bf832f4308cfbd0ce2123f43d367c430c3da61aafec3c32ca78ef34ee1e5d"
+      "sha256": "9c9a394379cef1efbdac3164bd9ad5e1a20595be9fcb14f1b61718f8d435fe12"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeTrenoLadders.cs",
@@ -1093,7 +1117,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeReviewedStoryPrompts.cs",
-      "sha256": "ac126d675eb6fc84f13a87028a468fc6fca8153abc97857de6b793d507fa32dd"
+      "sha256": "90e5f185064ef42cab016bc702ec206603f5663e2178ce20ea26c6eac517e43b"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeCleyraTrunkPassages.cs",
@@ -1105,11 +1129,11 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldActorInteractions.cs",
-      "sha256": "f40c52a9a047c1e2bb3e2954009945cb236cb9d4558752eff90ac7f4eeb7a3f0"
+      "sha256": "87058169cfcd7833aaf0a42baff3de28c3068baa86a9a7b44d882bd20bae7386"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeGroundPickupReadiness.cs",
-      "sha256": "8b4b2d3d0995ed1fe626633c6bf91e7948bac30567cf1f220ca8e113e8474a23"
+      "sha256": "029f2aee9d0fb838aaa8054236ca9b62f96555489df60d92cf48e71036bb1272"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldChestJumps.cs",
@@ -1118,6 +1142,10 @@
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeDaliCrateChest.cs",
       "sha256": "8c90c0a086fedefff32e74a2a0a312a2ccce12ff2f06d3ac5ef308e47403ddc2"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeSouthGateChest.cs",
+      "sha256": "086e9fee11f1b85243271008ba2e57b19fb09f42671f7bf0f8e7f51326942d10"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/PinnacleRocksWalkways.cs",
@@ -1233,7 +1261,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "7eb46c65a642b4024f33bf9ff56f6eadc0c6e31b8ba553aa215445a6ec56b4c4"
+      "sha256": "57bbd4c9b2b52f6a714e73eed1cb377d857259ebb51a374267378dc9a8044763"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",
@@ -1293,7 +1321,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldLoopTargets.cs",
-      "sha256": "ea6e59bbf24a963cf54a0580a0910fb057e09e1ae4727e30e5f88995c1987a8d"
+      "sha256": "41725a77a0bc6a3b24517f81cfe56501047a2ca6291f6d0f92e5333059293f9b"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldExitRoutes.cs",
@@ -1609,7 +1637,7 @@
       "staticStatus": "guide-order-and-native-scenes-compared",
       "runtimeCorrection": "dali-crate-chest",
       "remainingGaps": [
-        "The storage-room chest follows the two native crate jumps, with the correct facing cue for each ascent. A ground item in the windmill uses its displayed exclamation prompt. Full scene transitions, puzzle inputs, controller and speech still need live validation."
+        "The storage-room chest follows the two native crate jumps, with the correct facing cue for each ascent. Items offers a reachable search spot for the windmill pickup while the native interaction is available. Full scene transitions, puzzle inputs, controller and speech still need live validation."
       ],
       "fullyAccessibleProven": false,
       "liveValidated": false

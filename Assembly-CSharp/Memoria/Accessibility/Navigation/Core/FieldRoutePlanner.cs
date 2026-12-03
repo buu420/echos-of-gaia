@@ -9,8 +9,9 @@ namespace Memoria.Accessibility.Navigation
         {
             return Plan(context, target, geometry, null);
         }
-        internal RoutePlan Plan(NavigationContext context,NavigationTarget target,FieldGeometrySnapshot geometry,Func<bool> cancelled)
+        internal RoutePlan Plan(NavigationContext context,NavigationTarget target,FieldGeometrySnapshot geometry,Func<bool> cancelled, FieldChestContact contact = null)
         {
+            if (contact?.HasCompetition != true) contact = null;
             var failure=new RoutePlan {TargetId=target.Id,PhysicalId=target.PhysicalId,Generation=context.Generation,Transport=context.Transport,Failure=RouteFailure.GeometryUnavailable,GeometryFingerprint=geometry==null?null:geometry.Fingerprint};
             if(geometry==null || geometry.Triangles.Length==0)return failure;
             if(geometry.Generation!=context.Generation || target.Generation!=context.Generation){failure.Failure=RouteFailure.StaleContext;return failure;}
@@ -19,7 +20,7 @@ namespace Memoria.Accessibility.Navigation
             geometry=reviewed;
             var start=geometry.Find(geometry.ActiveTriangle);if(!geometry.Permitted(start) || !start.Contains(context.Position))start=geometry.At(context.Position);
             if(start==null){failure.Failure=RouteFailure.StartOutsideMesh;return failure;}
-            var candidates=FieldTargetApproaches.Prepare(context,target,geometry,preferClearance:true);
+            var candidates=ContactApproaches(context, target, geometry, contact);
             var condePassage = CondePetiePassages.ReviewRoute(context, target, geometry, candidates, (origin, ends) =>
             {
                 var support = origin.Equals(context.Position) ? start : geometry.At(origin);
@@ -32,21 +33,22 @@ namespace Memoria.Accessibility.Navigation
                 stagedEntries=FieldExitInwardApproaches.Create(target.InteractionRegion,candidates,geometry,cancelled,target);
                 candidates=stagedEntries.Keys.ToArray();
             }
-            else if (MadainSariWalkways.TryDiningChestApproach(context, target, geometry, out var facingStage, out var chestApproach))
+            else if (MadainSariWalkways.TryDiningChestApproach(context, target, geometry, out var facingStage, out var chestApproach) &&
+                (contact == null || contact.Accepts(chestApproach, geometry)))
             {
                 stagedEntries = new Dictionary<NavigationPoint, NavigationPoint> { { facingStage, chestApproach } };
                 candidates = new[] { facingStage };
             }
             RoutePlan route = failure;
             if (candidates.Length == 0) failure.Failure = RouteFailure.TargetOutsideMesh;
-            else route = PlanApproaches(context, target, geometry, start, candidates, failure, cancelled);
+            else route = PlanApproaches(context, target, geometry, start, candidates, failure, cancelled, contact);
             if (!route.Success && stagedEntries == null && target.IsInteractive && !target.UseApprovedApproaches && target.InteractionUid < 0 &&
                 target.PhysicalIdentity.Kind == TargetKind.FieldActor && (cancelled == null || !cancelled()))
             {
-                var recovered = FieldActorApproaches.Recover(context.Position, target, geometry);
+                var recovered = FieldActorApproaches.Recover(context.Position, target, geometry, contact);
                 if (recovered.Length != 0)
                 {
-                    var alternate = PlanApproaches(context, target, geometry, start, recovered, new RoutePlan(), cancelled);
+                    var alternate = PlanApproaches(context, target, geometry, start, recovered, new RoutePlan(), cancelled, contact);
                     if (alternate.Success) route = alternate;
                 }
             }
@@ -57,7 +59,7 @@ namespace Memoria.Accessibility.Navigation
 
                 if (IifaTreeWalkways.TryReview(context, target, geometry, out reviewed, out float iifaArrival))
                 {
-                    var roots = PlanApproaches(context, target, reviewed, reviewed.Find(start.Id), candidates, new RoutePlan(), cancelled);
+                    var roots = PlanApproaches(context, target, reviewed, reviewed.Find(start.Id), candidates, new RoutePlan(), cancelled, contact);
                     if (roots.Success)
                     {
                         roots.FieldIntermediateArrivalRadius = iifaArrival;
@@ -71,12 +73,13 @@ namespace Memoria.Accessibility.Navigation
                 {
                     var chestStart = chestGeometry.Find(start.Id);
                     var fixedApproaches = FieldChestPassages.FixedApproaches(target, chestGeometry);
-                    var chestCandidates = fixedApproaches ?? FieldTargetApproaches.Prepare(context, target, chestGeometry, preferClearance: true);
-                    var chestRoute = PlanApproaches(context, target, chestGeometry, chestStart, chestCandidates, new RoutePlan(), cancelled);
+                    var chestCandidates = fixedApproaches == null ? ContactApproaches(context, target, chestGeometry, contact) :
+                        ContactApproaches(fixedApproaches, chestGeometry, contact);
+                    var chestRoute = PlanApproaches(context, target, chestGeometry, chestStart, chestCandidates, new RoutePlan(), cancelled, contact);
                     if (!chestRoute.Success && fixedApproaches == null && (cancelled == null || !cancelled()))
                     {
-                        chestCandidates = FieldActorApproaches.Recover(context.Position, target, chestGeometry);
-                        chestRoute = PlanApproaches(context, target, chestGeometry, chestStart, chestCandidates, new RoutePlan(), cancelled);
+                        chestCandidates = FieldActorApproaches.Recover(context.Position, target, chestGeometry, contact);
+                        chestRoute = PlanApproaches(context, target, chestGeometry, chestStart, chestCandidates, new RoutePlan(), cancelled, contact);
                     }
                     if (chestRoute.Success)
                     {
@@ -150,10 +153,26 @@ namespace Memoria.Accessibility.Navigation
             return last;
         }
 
-        private static RoutePlan PlanApproaches(NavigationContext context, NavigationTarget target, FieldGeometrySnapshot geometry,
-            FieldTriangle start, NavigationPoint[] candidates, RoutePlan failure, Func<bool> cancelled)
+        private static NavigationPoint[] ContactApproaches(NavigationContext context, NavigationTarget target,
+            FieldGeometrySnapshot geometry, FieldChestContact contact)
         {
-            var route = PlanFrom(context, target, geometry, start, context.Position, candidates, failure, cancelled);
+            if (contact == null)
+                return FieldTargetApproaches.Prepare(context, target, geometry, preferClearance: true);
+            var surface = FieldActorApproaches.OnSurfaces(target.ApproachCandidates, target.Position, geometry,
+                preferClearance: true, allClearRings: true);
+            return ContactApproaches(surface, geometry, contact);
+        }
+
+        private static NavigationPoint[] ContactApproaches(NavigationPoint[] points, FieldGeometrySnapshot geometry,
+            FieldChestContact contact)
+        {
+            return contact == null ? points : Array.FindAll(points, point => contact.Accepts(point, geometry));
+        }
+
+        private static RoutePlan PlanApproaches(NavigationContext context, NavigationTarget target, FieldGeometrySnapshot geometry,
+            FieldTriangle start, NavigationPoint[] candidates, RoutePlan failure, Func<bool> cancelled, FieldChestContact contact = null)
+        {
+            var route = PlanFrom(context, target, geometry, start, context.Position, candidates, failure, cancelled, contact);
             return route.Failure == RouteFailure.UnsafeSegment
                 ? PlanAcrossPortals(context, target, geometry, start, candidates, cancelled) ?? route
                 : route;
@@ -255,9 +274,10 @@ namespace Memoria.Accessibility.Navigation
         }
 
         private static RoutePlan PlanFrom(NavigationContext context,NavigationTarget target,FieldGeometrySnapshot geometry,
-            FieldTriangle start,NavigationPoint origin,NavigationPoint[] candidates,RoutePlan failure,Func<bool> cancelled)
+            FieldTriangle start,NavigationPoint origin,NavigationPoint[] candidates,RoutePlan failure,Func<bool> cancelled, FieldChestContact contact = null)
         {
             RoutePlan best=null;
+            bool bestAvoidsBodies = false;
             bool viewing=target.UseViewingPoint && !target.IsInteractive && target.PhysicalIdentity.Kind==TargetKind.FieldActor;
             // Entrance and Confirm-region samples often share support triangles and turns.
             // Reuse checks only within this plan, where the geometry and origin are fixed.
@@ -308,8 +328,9 @@ namespace Memoria.Accessibility.Navigation
                 var route=new RoutePlan{Success=true,Failure=RouteFailure.None,TargetId=target.Id,PhysicalId=target.PhysicalId,Generation=context.Generation,Transport=context.Transport,Origin=origin,ApproachPoint=approach,Waypoints=smooth.ToArray(),FieldSteeringWaypoints=steering==null?null:steering.ToArray(),Corridor=corridor,GeometryFingerprint=geometry.Fingerprint,ViewingPoint=viewing};
                 var from=origin;foreach(var point in route.Waypoints){route.Length+=FieldGeometrySnapshot.Horizontal(from,point);from=point;}
                 if(viewing)return route; // Viewing candidates are ordered by proximity to the observed object.
-                if(best==null || insideExit && !bestInsideExit || route.Length<best.Length) {
-                    best=route;bestInsideExit=insideExit;
+                bool avoidsBodies = contact == null || contact.AvoidsBodies(route);
+                if(best==null || avoidsBodies && !bestAvoidsBodies || avoidsBodies==bestAvoidsBodies && (insideExit && !bestInsideExit || route.Length<best.Length)) {
+                    best=route;bestInsideExit=insideExit;bestAvoidsBodies=avoidsBodies;
                 }
             }return best??failure;
         }

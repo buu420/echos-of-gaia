@@ -164,6 +164,60 @@ namespace Memoria.Accessibility.Navigation
             return state.CanConfirmQueuedPush(entry, rendered, guard, resumeIp);
         }
 
+        // Route requests detached native Push colliders only for a selected, stock chest.
+        // Visibility admits the chest through the current catalog. Actors in the
+        // collision roster contribute only to candidate selection and body clearance.
+        internal static FieldChestContact ReadChestContact(NavigationContext context, NavigationTarget target, EventEngine engine)
+        {
+            if (!context.CanControl || !target.IsInteractive || target.InteractionUid >= 0 || target.UseViewingPoint ||
+                target.UseApprovedApproaches || target.ActorInteractionRange.ContactLimit <= 0 ||
+                target.PhysicalIdentity.Kind != TargetKind.FieldActor)
+                return null;
+
+            if (engine == null || engine.gMode != 1 || !engine.GetUserControl()) return null;
+            var player = engine.GetControlChar() as Actor;
+            var chest = engine.GetObjUID(target.PhysicalIdentity.NativeId) as Actor;
+            var controller = player?.fieldMapActorController;
+            if (player == null || player.uid != context.PlayerIdentity || controller?.isPlayer != true || controller.fieldMap == null ||
+                !StationaryChest(chest) || !ReferenceEquals(controller.fieldMap, chest.fieldMapActorController.fieldMap) ||
+                engine.GetIP(chest.sid, EventEngine.tagTalk, chest.ebData) != engine.nil ||
+                !EventCollision.NavigationCanPushNpc(chest) || !Rendered(chest)) return null;
+
+            Reset(context);
+            var memory = FrameSnapshot(engine).WithInstance(ScriptSnapshot.InstanceBytes(chest.buffer, chest.vofs));
+            if (FieldInteractionGuard.Evaluate(Decode(engine, chest, EventEngine.tagPush), memory, _opcodes, true) != FieldInteractionState.Available)
+                return null;
+
+            var colliders = new List<FieldPushCollider>();
+            var center = new NavigationPoint(chest.pos[0], chest.pos[1], chest.pos[2]);
+            if (!center.IsFinite) return null;
+            float playerRadius = 4 * player.collRad;
+            float reach = playerRadius + 4 * chest.collRad + chest.speed + 60;
+            bool suppressControlCollision = (player.flags & FieldInteractionFlags.CollisionInhibitOther) != 0;
+            for (var node = engine.GetActiveObjList(); node != null; node = node.next)
+            {
+                if (!(node.obj is Actor actor) || actor == player || actor.cid != 4 || actor.ebData == null ||
+                    suppressControlCollision && (actor.flags & FieldInteractionFlags.CollisionInhibitControl) != 0 ||
+                    engine.GetIP(actor.sid, EventEngine.tagPush, actor.ebData) == engine.nil)
+                    continue;
+                var position = new NavigationPoint(actor.pos[0], actor.pos[1], actor.pos[2]);
+                float body = playerRadius + 4 * actor.collRad;
+                float range = body + actor.speed + 60;
+                if (!position.IsFinite || Math.Abs(position.Y - center.Y) >= 800 ||
+                    FieldGeometrySnapshot.Horizontal(position, center) >= reach + range) continue;
+                colliders.Add(new FieldPushCollider(actor.uid, position, range, StationaryChest(actor) ? body : 0));
+            }
+            return colliders.Exists(actor => actor.Uid == chest.uid) ? new FieldChestContact(chest.uid, colliders.ToArray()) : null;
+        }
+
+        private static bool StationaryChest(Actor actor)
+        {
+            var controller = actor?.fieldMapActorController;
+            return controller != null && !controller.hasTarget && (actor.actf & EventEngine.actMove) == 0 &&
+                actor.state == EventEngine.stateRunning && actor.ebData != null && !actor.isAdditionCommand &&
+                ReferenceEquals(actor.currentByte, actor.ebData) && FieldVisibleLabels.Read(actor.model) == "Chest";
+        }
+
         private static int ChestPushResumeIp(NavigationContext context, Actor actor)
         {
             if (context.LogicalMapKey != MadainSariWalkways.DiningRoom || actor.uid != actor.sid)

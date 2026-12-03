@@ -37,6 +37,51 @@ namespace FF9Access.Tests
             item.Exit.Visible=false;item.OutOfView=true;item.Exit.ApproachEnabled=false;item.Exit.Availability="current entrance trigger unavailable";
             var target=Build(catalog,item).Find(item.Id);TestAssert.True(target!=null);TestAssert.Equal(0,target.ApproachCandidates.Length);TestAssert.True(target.Availability.Contains("unavailable"));
         }
+        public static void NativeSearchOfferKeepsItsIdentityBeforeTheIconAndRetiresAfterCollection()
+        {
+            var catalog = new FieldTargetCatalog();
+            var item = Actor(12, false);
+            item.IsPerson = false;
+            item.IsItem = item.SearchSpot = item.HasInteraction = item.UseApprovedApproaches = true;
+            item.VisibleLabel = "Search spot";
+            item.ApproachCandidates = new[] { TestFixtures.P(12, 3) };
+
+            var distant = Build(catalog, item).Find(item.Id);
+            TestAssert.Equal(NavigationCategory.Items, distant.Category);
+            TestAssert.Equal(VisibilityEvidence.NativeSearchSpot, distant.Evidence);
+            TestAssert.Equal("Search spot", distant.Label);
+            TestAssert.True(distant.IsInteractive && distant.UseApprovedApproaches);
+            item.ShowsIcon = true;
+            var nearby = Build(catalog, item).Find(item.Id);
+            TestAssert.Equal(distant.Id, nearby.Id);
+            TestAssert.Equal(VisibilityEvidence.NativeInteractionIcon, nearby.Evidence);
+
+            item.SearchSpot = item.IsItem = item.ShowsIcon = item.HasInteraction = false;
+            item.OutOfView = true;
+            TestAssert.False(Build(catalog, item).Contains(item.Id));
+        }
+
+        public static void SearchOfferWithoutAnApproachDoesNotPretendToBeAVisiblePickup()
+        {
+            var item = Actor(12, false);
+            item.IsItem = item.SearchSpot = item.HasInteraction = true;
+            item.ApproachCandidates = System.Array.Empty<NavigationPoint>();
+            TestAssert.False(Build(new FieldTargetCatalog(), item).Contains(item.Id));
+        }
+
+        public static void AVerifiedNativeInspectionRemainsAnObject()
+        {
+            var item = Actor(11, false);
+            item.IsPerson = false;
+            item.SearchSpot = item.HasInteraction = item.UseApprovedApproaches = true;
+            item.VisibleLabel = "Inspect";
+            item.ApproachCandidates = new[] { TestFixtures.P(10, 3) };
+            var target = Build(new FieldTargetCatalog(), item).Find(item.Id);
+            TestAssert.Equal(NavigationCategory.Objects, target.Category);
+            TestAssert.Equal(VisibilityEvidence.NativeSearchSpot, target.Evidence);
+            TestAssert.Equal("Inspect", target.Label);
+        }
+
         public static void LearnedPickupUpdatesLabelAndSelectedCategory()
         {
             var item=Actor(8);item.IsPerson=false;item.HasInteraction=true;var catalog=new FieldTargetCatalog();var coordinator=new NavigationCoordinator();var context=TestFixtures.Context();

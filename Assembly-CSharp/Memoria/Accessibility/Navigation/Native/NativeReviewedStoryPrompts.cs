@@ -94,7 +94,8 @@ namespace Memoria.Accessibility.Navigation
                     return prompt;
             }
             return FindFossilRooVinePrompt(context, engine, field, player, quad) ??
-                FindMountainPathClimb(context, engine, field, player, quad);
+                FindMountainPathClimb(context, engine, field, player, quad) ??
+                FindSouthGateLadderPrompt(context, engine, field, player, quad);
         }
 
         private static bool PresentedStoryPrompt(Quad quad, BubbleUI.IconType icon = BubbleUI.IconType.Exclamation)

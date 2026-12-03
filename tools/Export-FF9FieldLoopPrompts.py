@@ -7,6 +7,7 @@ The runtime still evaluates that predicate on the actual current floor and state
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 from story_native_graph import NativeEventGraph
 
@@ -119,10 +120,59 @@ def bind_save_sphere(field, sid, effect, native, assets):
     return dict(row, sprite=[sprite, effect])
 
 
+def validate_search(row, native, assets, graph):
+    entries = native['entries']
+    sid, uid = row['sid'], row['uid']
+    owner = entries[str(sid)]
+    code = owner['functions']['1']
+    by_offset = {step['off']: step for step in code}
+    cue, button, resume = (by_offset[row[key]] for key in ('prompt', 'button', 'resume'))
+    prefix = [step for step in code if step['off'] < cue['off']]
+    uses_play_time = any(op == 0x7a and raw == '14' for expr in expressions(prefix) for op, raw in expr)
+    if (row.get('promptOnly') or owner['type'] != 0 or uid not in graph.instances[sid]
+            or owner['sha256'] != row['hash'] or native['scene'] != row['scene']
+            or code[0]['off'] != row['entry'] or cue['op'] != 'FICON' or cue['args'] != [1]
+            or cue['next'] != button['off'] or not any(op == 79 for expr in expressions([button]) for op, _ in expr)
+            or not any(step['op'] == 'WAIT' and step['next'] == resume['off'] for step in code)
+            or len(row['anchor']) != 3 or not 0 < row['halfWidth'] <= 1024
+            or bool(row.get('usesPlayTime')) != uses_play_time):
+        raise ValueError('Unverified search prompt: %s:%s' % (row['field'], sid))
+    if assets and (row['walkmesh'] != assets['bgi'] or row['background'] != assets['bgs']):
+        raise ValueError('Search prompt geometry has changed: %s:%s' % (row['field'], sid))
+    if 'approachPoints' in row:
+        points, anchor, width = row['approachPoints'], row['anchor'], row['halfWidth']
+        if not 0 < len(points) <= 16 or any(
+                len(point) != 3 or not all(math.isfinite(value) for value in point)
+                or max(abs(point[0] - anchor[0]), abs(point[2] - anchor[2])) > width for point in points):
+            raise ValueError('Invalid search support points: %s:%s' % (row['field'], sid))
+
+    callbacks = row['receivers'] if row.get('inspect') else [row['award']] if 'award' in row else row.get('awards', [])
+    source = (sid, uid, 1)
+    awards = ('ITEMADD', 'GILADD')
+    direct_grant = any(step['off'] > button['off'] and step['op'] in awards for step in code)
+    has_grant = direct_grant
+    for callback in callbacks:
+        target = (callback['sid'], callback['actualUid'], callback['tag'])
+        request = [callback[key] for key in ('level', 'uid', 'tag')]
+        if (entries[str(target[0])]['sha256'] != callback['hash'] or not any(
+                edge.target == target and edge.offset > button['off'] and by_offset[edge.offset]['args'] == request
+                for edge in graph.calls(source))):
+            raise ValueError('Unverified search callback: %s:%s' % (row['field'], sid))
+        has_grant |= any(step['op'] in awards for step in graph.functions[target])
+    if row.get('pickup') and (row['label'] != 'Search spot' or not has_grant
+                              or bool(row.get('directGrant')) != direct_grant):
+        raise ValueError('Unverified search reward: %s:%s' % (row['field'], sid))
+    if row.get('inspect') and (row.get('pickup') or row['label'] != 'Inspect' or not callbacks or direct_grant
+                              or not any(const(token) == 29999 for expr in expressions(code) for token in expr)):
+        raise ValueError('Unverified inspection: %s:%s' % (row['field'], sid))
+
+
 parser = argparse.ArgumentParser()
 parser.add_argument('--inventory', required=True)
 parser.add_argument('--asset-hashes', required=True, help='field-indexed BGS and BGI SHA-256 from installed assets')
 parser.add_argument('--background-review', default=str(ROOT / 'docs/accessibility/reviewed-background-objects.json'))
+parser.add_argument('--search-rows', default=str(ROOT / 'docs/accessibility/field-loop-prompts.json'),
+                    help='reviewed search geometry and native bindings from the checked-in manifest')
 parser.add_argument('--output', default=str(ROOT / 'docs/accessibility/field-loop-prompts.json'))
 args = parser.parse_args()
 inventory = Path(args.inventory).read_bytes()
@@ -133,6 +183,15 @@ rows = [bind(field, sid, label, fields[str(field)], hashes[str(field)])
 rows.append(bind_gondola(fields['1866'],hashes['1866']))
 rows.extend(bind_save_sphere(field, sid, effect, fields[str(field)], hashes[str(field)])
             for field, (sid, effect) in SAVE_SPHERES.items())
+search_review = json.loads(Path(args.search_rows).read_text(encoding='utf-8-sig'))
+graphs = {}
+searches = [row for row in search_review['objects'] if row.get('pickup') or row.get('inspect')]
+for row in sorted(searches, key=lambda row: (row['field'], row['sid'], row['uid'])):
+    field = str(row['field'])
+    if field not in graphs:
+        graphs[field] = NativeEventGraph(fields[field]['entries'])
+    validate_search(row, fields[field], hashes.get(field), graphs[field])
+    rows.append(row)
 review = json.loads(Path(args.background_review).read_text(encoding='utf-8-sig'))
 bound = {(r['field'], r['sid']) for r in rows}
 prompts = []
@@ -156,6 +215,6 @@ for witness in review['loopWitnesses']:
                         prompt=witness['prompt'], tag=witness['tag'], promptOnly=True, label=label))
     bound.add((f,s))
 result = dict(schema=1, inventorySHA256=hashlib.sha256(inventory).hexdigest(),
-              proofBoundary='Native loop prompt and geometry. Prompt-only targets require the actual displayed bubble. Never supplies Confirm or exposes hidden reward contents.', objects=rows+prompts)
+              proofBoundary='Native loop prompt and geometry. Search spots require a current, reachable offer. Prompt-only targets require the actual displayed bubble. Never supplies Confirm or exposes hidden reward contents.', objects=rows+prompts)
 Path(args.output).write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
 print('PASS reviewed field loop prompts:', len(rows), 'objects in', len({r['field'] for r in rows}), 'fields;', len(prompts), 'prompt-only native bindings')

@@ -27,7 +27,10 @@ namespace Memoria.Accessibility.Navigation
                 if (observation.Id.MapKey != context.LogicalMapKey || !observation.Position.IsFinite) {_lastSeen.Remove(observation.Id);continue;}
                 active.Add(observation.Id);
                 bool exit = observation.Id.Kind == TargetKind.FieldExit;
-                bool presented=exit?observation.Exit!=null && observation.Exit.Visible:observation.Visible || observation.ShowsIcon;
+                bool searchSpot = observation.SearchSpot && observation.HasInteraction &&
+                    observation.ApproachCandidates?.Length > 0;
+                bool presented = exit ? observation.Exit != null && observation.Exit.Visible :
+                    observation.Visible || observation.ShowsIcon || searchSpot;
                 if(exit && !String.IsNullOrEmpty(observation.VisibleLabel))_exitSides[observation.Id]=observation.VisibleLabel;
                 if(!presented) {
                     ObservedTarget seen;
@@ -77,11 +80,13 @@ namespace Memoria.Accessibility.Navigation
                 }
                 var category=Category(observation);
                 string label=ObservedLabel(observation,identities) ?? (exit?ExitSide(observation):Description(observation,category));
-                result.Targets.Add(new NavigationTarget { Id = observation.Id, Category = category, Label = label, Position = observation.Position, Generation = context.Generation, Evidence = exit ? observation.Exit.Evidence : observation.ShowsIcon?VisibilityEvidence.NativeInteractionIcon:VisibilityEvidence.RenderedActor, IsInteractive = exit || observation.HasInteraction, Availability = exit ? observation.Exit.Availability : observation.HasInteraction ? null : "interaction unavailable", ApproachCandidates = exit?(observation.Exit.ApproachEnabled?observation.Exit.ApproachCandidates??new[]{observation.Exit.Approach}:new NavigationPoint[0]):observation.ApproachCandidates??new[]{observation.Position},InteractionUid=observation.InteractionUid,InteractionRegion=observation.InteractionRegion==null?null:(NavigationPoint[])observation.InteractionRegion.Clone(),UseViewingPoint=observation.UseViewingPoint });
+                result.Targets.Add(new NavigationTarget { Id = observation.Id, Category = category, Label = label, Position = observation.Position, Generation = context.Generation, Evidence = exit ? observation.Exit.Evidence : observation.ShowsIcon ? VisibilityEvidence.NativeInteractionIcon :
+                    searchSpot ? VisibilityEvidence.NativeSearchSpot : VisibilityEvidence.RenderedActor, IsInteractive = exit || observation.HasInteraction, Availability = exit ? observation.Exit.Availability : observation.HasInteraction ? null : "interaction unavailable", ApproachCandidates = exit?(observation.Exit.ApproachEnabled?observation.Exit.ApproachCandidates??new[]{observation.Exit.Approach}:new NavigationPoint[0]):observation.ApproachCandidates??new[]{observation.Position},InteractionUid=observation.InteractionUid,InteractionRegion=observation.InteractionRegion==null?null:(NavigationPoint[])observation.InteractionRegion.Clone(),UseViewingPoint=observation.UseViewingPoint });
                 var added=result.Targets[result.Targets.Count-1];added.UseApprovedApproaches=observation.UseApprovedApproaches;if(!exit && !observation.HasInteraction)added.UseViewingPoint=true;added.StoryMilestones=observation.StoryMilestones==null?null:(int[])observation.StoryMilestones.Clone();added.NextFields=observation.NextFields==null?null:(int[])observation.NextFields.Clone();added.StoryAction=observation.StoryAction;added.StoryStepMilestone=observation.StoryStepMilestone;added.StoryVerb=observation.StoryVerb;
                 added.ActorInteractionRange = observation.ActorInteractionRange;
                 added.DestinationApproaches=FieldExitDestinations.Copy(observation.DestinationApproaches);if(exit)exits[added]=observation;
-                _lastSeen[observation.Id]=new ObservedTarget{Target=Copy(added),PresentationIdentity=observation.NativePresentationIdentity,Scope=observation.LabelIdentity};
+                if (searchSpot) _lastSeen.Remove(observation.Id);
+                else _lastSeen[observation.Id]=new ObservedTarget{Target=Copy(added),PresentationIdentity=observation.NativePresentationIdentity,Scope=observation.LabelIdentity};
             }
             DisambiguateLabels(result.Targets);
             NameExits(context,result,exits);

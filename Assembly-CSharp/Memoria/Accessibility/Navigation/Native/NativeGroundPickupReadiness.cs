@@ -60,15 +60,17 @@ namespace Memoria.Accessibility.Navigation
 
         private sealed class GroundPickupCallback
         {
-            internal readonly int Uid, Level, Tag;
+            internal readonly int Uid, Level, Tag, Sid, ActualUid;
             internal readonly string Hash;
 
-            internal GroundPickupCallback(int uid, int level, int tag, string hash)
+            internal GroundPickupCallback(int uid, int level, int tag, string hash, int sid = -1, int actualUid = -1)
             {
                 Uid = uid;
                 Level = level;
                 Tag = tag;
                 Hash = hash;
+                Sid = sid < 0 ? uid : sid;
+                ActualUid = actualUid < 0 ? uid : actualUid;
             }
         }
 
@@ -96,7 +98,8 @@ namespace Memoria.Accessibility.Navigation
         internal static InteractionReadiness ReadGroundPickupReadiness(NavigationContext context, EventEngine engine, Actor player, Quad quad)
         {
             if (!IsGroundPickupRegion(context, engine, quad)) return null;
-            if (!GroundPickupCue(context, engine, player, quad) || !NativeFieldTalkability.IsTalkable(quad)) return new InteractionReadiness();
+            if (!NativeFieldTalkability.IsTalkable(quad) || !GroundPickupOfferedHere(context, engine, player, quad))
+                return new InteractionReadiness();
 
             bool ready = EventCollision.NavigationCanTalkQuad(player, quad);
             // Event code presents the bubble and returns before CollisionRequest tests Confirm.
@@ -104,6 +107,9 @@ namespace Memoria.Accessibility.Navigation
             // The saved idle frame proves what will resume when that Push finishes.
             if (quad.level == 1 && EventCollision.NavigationHasTouchFacing(player, quad))
                 ready = IsQueuedStockQuadPush(engine, quad);
+
+            if (!IsSearchExclamation(quad.uid))
+                return new InteractionReadiness { AwaitingPrompt = ready && EventCollision.NavigationHasTouchFacing(player, quad) };
 
             var result = FieldInteractionRules.PushReadiness(true, true, ready, true);
             result.Evidence = "Native pickup prompt is displayed. Confirm remains player controlled.";
@@ -120,45 +126,144 @@ namespace Memoria.Accessibility.Navigation
                 String.Equals(Fingerprint(quad.ebData), hash, StringComparison.Ordinal);
         }
 
-        private static bool GroundPickupCue(NavigationContext context, EventEngine engine, Actor player, Quad quad)
+        private static FieldTargetObservation ReadGroundPickup(NavigationContext context, EventEngine engine, FieldMap field,
+            Actor player, Quad quad, ref FieldGeometrySnapshot geometry, ref bool geometryRead, ref HashSet<int> pickupSurfaces)
         {
             if (!context.CanControl || !engine.GetUserControl() || player == null || player.uid != context.PlayerIdentity ||
-                quad.state != EventEngine.stateRunning || quad.wait != 0 || quad.isAdditionCommand || !ReferenceEquals(quad.currentByte, quad.ebData) ||
-                EIcon.NavigationPresentedUid != quad.uid || EIcon.NavigationScriptIconUid != quad.uid || EIcon.SFIconType != BubbleUI.IconType.Exclamation ||
+                !IsGroundPickupRegion(context, engine, quad) || !GroundPickupScriptActive(quad) ||
+                quad.level <= 1 && !IsQueuedStockQuadPush(engine, quad) || !NativeFieldTalkability.IsTalkable(quad))
+                return null;
+
+            int fieldId = FF9StateSystem.Common.FF9.fldMapNo;
+            if (!GroundPickupCallbackIsRequestable(engine, fieldId * 1000 + quad.sid))
+                return null;
+            if (!geometryRead) { geometry = NativeFieldGeometry.Read(context); geometryRead = true; }
+            if (geometry == null)
+                return null;
+
+            if (pickupSurfaces == null)
+                pickupSurfaces = FieldActorApproaches.Connected(geometry) ?? new HashSet<int>();
+            if (pickupSurfaces.Count == 0)
+                return null;
+
+            var surface = Surface(geometry, quad, field);
+            var pointGeometry = geometry;
+            var reachable = pickupSurfaces;
+            var push = Decode(engine, quad, EventEngine.tagPush);
+            var snapshot = GroundPickupSnapshot(engine, quad);
+            float margin = FieldAnalogMovement.ArrivalRadius(geometry.Radius, 1) + 0.5f;
+            var offeredHeights = new Dictionary<int, bool>();
+            bool OwnsPrompt(NavigationPoint point) => engine.NavigationTouchQuadAt(point.X, point.Z) == quad &&
+                engine.NavigationTalkQuadAt(point.X, point.Z) == quad;
+            bool CanSearch(NavigationPoint point)
+            {
+                var triangle = pointGeometry.At(point);
+                if (triangle == null || !reachable.Contains(triangle.Id) ||
+                    !FieldRegionApproaches.CanStopInside(surface.Region, point, margin))
+                    return false;
+                int height = -Mathf.RoundToInt(point.Y);
+                if (!offeredHeights.TryGetValue(height, out bool offered))
+                {
+                    offered = GroundPickupOffer(fieldId, push, snapshot, player, height, true);
+                    offeredHeights.Add(height, offered);
+                }
+                return offered;
+            }
+
+            var approaches = FieldStoryRegionApproaches.Read(true, true, surface.Approaches, OwnsPrompt, CanSearch, context.Position);
+            if (approaches.Length == 0)
+            {
+                if (surface.InteriorApproaches == null)
+                    surface.InteriorApproaches = FieldRegionApproaches.InteractionInterior(surface.Region, geometry, margin);
+                approaches = FieldStoryRegionApproaches.Read(true, true, surface.InteriorApproaches, OwnsPrompt, CanSearch, context.Position);
+                if (approaches.Length == 0)
+                    return null;
+            }
+
+            return new FieldTargetObservation
+            {
+                Id = new TargetIdentity(TargetKind.FieldActor, context.LogicalMapKey, quad.uid),
+                NativePresentationIdentity = System.Runtime.CompilerServices.RuntimeHelpers.GetHashCode(quad),
+                LabelIdentity = ExitLabelSignature(quad), VisibleLabel = "Search spot", Position = approaches[0],
+                IsItem = true, SearchSpot = true, HasInteraction = true,
+                ShowsIcon = GroundPickupCue(context, engine, player, quad), InteractionUid = quad.uid,
+                InteractionRegion = surface.Region, ApproachCandidates = approaches, UseApprovedApproaches = true
+            };
+        }
+
+        private static ScriptSnapshot GroundPickupSnapshot(EventEngine engine, Quad quad)
+        {
+            return new ScriptSnapshot(FF9StateSystem.EventState.gEventGlobal, engine.GetMapVar(),
+                ScriptSnapshot.InstanceBytes(quad.buffer, quad.vofs));
+        }
+
+        private static bool GroundPickupScriptActive(Obj obj)
+        {
+            return obj.state == EventEngine.stateRunning && obj.wait == 0 && !obj.isAdditionCommand &&
+                ReferenceEquals(obj.currentByte, obj.ebData);
+        }
+
+        private static bool GroundPickupCue(NavigationContext context, EventEngine engine, Actor player, Quad quad)
+        {
+            return IsSearchExclamation(quad.uid) && GroundPickupOfferedHere(context, engine, player, quad);
+        }
+
+        private static bool GroundPickupOfferedHere(NavigationContext context, EventEngine engine, Actor player, Quad quad)
+        {
+            if (!context.CanControl || !engine.GetUserControl() || player == null || player.uid != context.PlayerIdentity ||
+                !GroundPickupScriptActive(quad) ||
                 engine.TreadQuad(player, 2) != quad || engine.TreadQuad(player, 4) != quad ||
                 !engine.NavigationContainsQuad(quad, context.Position.X, context.Position.Z)) return false;
 
             int field = FF9StateSystem.Common.FF9.fldMapNo;
             if (!GroundPickupCallbackIsRequestable(engine, field * 1000 + quad.sid)) return false;
-            var snapshot = new ScriptSnapshot(FF9StateSystem.EventState.gEventGlobal, engine.GetMapVar(), null);
-            // Quan's cave shares one prompt between two direct grants. Its second arm uses the
-            // native read-only HaveItem operation, which the detached expression reader omits.
-            if (field == 1950)
-                return snapshot.Read(0, 1, 7571) == 0 || snapshot.Read(0, 7, 355) == 4095 && snapshot.Read(0, 1, 7570) == 0 && ff9item.FF9Item_GetCount_Generic(304) > 0;
+            return GroundPickupOffer(field, Decode(engine, quad, EventEngine.tagPush), GroundPickupSnapshot(engine, quad),
+                player, -Mathf.RoundToInt(player.pos[1]), false);
+        }
 
-            var push = Decode(engine, quad, EventEngine.tagPush);
-            return FieldInteractionGuard.Evaluate(push, snapshot, GroundPickupOpcodes, true,
-                (uid, property) => GroundPickupPlayerProperty(player, uid, property)) == FieldInteractionState.Available;
+        private static bool GroundPickupOffer(int field, IList<ScriptInstruction> push, ScriptSnapshot snapshot,
+            Actor player, int height, bool mayTurn)
+        {
+            // The second offer at Quan's Dwelling uses the original inventory prerequisite.
+            if (field == 1950)
+                return snapshot.Read(0, 1, 7571) == 0 || snapshot.Read(0, 7, 355) == 4095 &&
+                    snapshot.Read(0, 1, 7570) == 0 && ff9item.FF9Item_GetCount_Generic(304) > 0;
+
+            int heading = (EventEngineUtils.ConvertFloatAngleToFixedPoint(player.rotAngle[1]) >> 4) & 255;
+            bool readsHeading = false;
+            FieldInteractionState Offer(int facing) => FieldInteractionGuard.Evaluate(push, snapshot, GroundPickupOpcodes, true,
+                (uid, property) =>
+                {
+                    if (uid != 250 && uid != player.uid) return null;
+                    if (property == 1) return height;
+                    if (property != 3) return null;
+                    readsHeading = true;
+                    return facing;
+                });
+            var current = Offer(heading);
+            if (current == FieldInteractionState.Available) return true;
+            if (!mayTurn || !readsHeading) return false;
+            for (int facing = 0; facing < 256; facing++)
+                if (facing != heading && Offer(facing) == FieldInteractionState.Available) return true;
+            return false;
         }
 
         private static bool GroundPickupCallbackIsRequestable(EventEngine engine, int key)
         {
             GroundPickupCallback callback;
-            if (!GroundPickupCallbacks.TryGetValue(key, out callback)) return true;
-            var actor = engine.GetObjUID(callback.Uid) as Actor;
-            return actor != null && actor.uid == callback.Uid && actor.sid == callback.Uid && actor.level > callback.Level &&
-                actor.state == EventEngine.stateRunning && actor.ebData != null && !actor.isAdditionCommand && ReferenceEquals(actor.currentByte, actor.ebData) &&
-                String.Equals(Fingerprint(actor.ebData), callback.Hash, StringComparison.Ordinal) &&
-                engine.GetIP(actor.sid, callback.Tag, actor.ebData) != engine.nil;
+            return !GroundPickupCallbacks.TryGetValue(key, out callback) || GroundPickupCallbackIsRequestable(engine, null, callback);
         }
 
-        private static int? GroundPickupPlayerProperty(Actor player, int uid, int property)
+        private static bool GroundPickupCallbackIsRequestable(EventEngine engine, Actor player, GroundPickupCallback callback)
         {
-            if (uid != 250 && uid != player.uid) return null;
-            // EBin.getvobj uses the actor's rounded, negated height and 256-step facing.
-            if (property == 1) return -Mathf.RoundToInt(player.pos[1]);
-            if (property == 3) return (EventEngineUtils.ConvertFloatAngleToFixedPoint(player.rotAngle[1]) >> 4) & 255;
-            return null;
+            if (callback == null) return true;
+            var recipient = callback.Uid == 250 ? player : engine.GetObjUID(callback.Uid);
+            return recipient != null && recipient.uid == callback.ActualUid &&
+                recipient.sid == callback.Sid && recipient.level > callback.Level &&
+                recipient.state == EventEngine.stateRunning && recipient.ebData != null && !recipient.isAdditionCommand &&
+                ReferenceEquals(recipient.currentByte, recipient.ebData) &&
+                String.Equals(Fingerprint(recipient.ebData), callback.Hash, StringComparison.Ordinal) &&
+                engine.GetIP(recipient.sid, callback.Tag, recipient.ebData) != engine.nil;
         }
 
         internal static bool IsQueuedStockQuadPush(EventEngine engine, Quad quad)

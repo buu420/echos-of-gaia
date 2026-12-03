@@ -26,7 +26,7 @@ public static class EIcon { public static int NavigationPresentedUid=-1; }
 public static class PSX { public static Vector3 CalculateGTE_RTPT(Vector3 vertex,Matrix4x4 localRTS,Matrix4x4 globalRT,float viewDist,Vector2 offset){return vertex;} }
 public sealed class BGCAM_DEF { public Matrix4x4 GetMatrixRT(){return Matrix4x4.identity;} public float GetViewDistance(){return 1;} }
 public sealed class FieldMap { public Camera Main=new Camera();public BGCAM_DEF Background=new BGCAM_DEF(); public Camera GetMainCamera(){return Main;} public BGCAM_DEF GetCurrentBgCamera(){return Background;} public Vector2 GetProjectionOffset(){return new Vector2();} }
-public sealed class FieldMapActorController { public Vector3 curPos;public float radius=80;public WalkMesh walkMesh=new WalkMesh(); }
+public sealed class FieldMapActorController { public Vector3 curPos;public float radius=80;public bool hasTarget,isPlayer;public FieldMap fieldMap;public WalkMesh walkMesh=new WalkMesh(); }
 // WalkMesh.Collision(controller, mode, out distance): the push (mode 2) contact selection used by CollisionRequest.
 public sealed class WalkMesh { public PosObj Pushed;public float Distance=-1; public PosObj Collision(FieldMapActorController controller,int mode,out float distance){distance=Distance;return mode==2?Pushed:null;} }
 public class Obj
@@ -38,7 +38,7 @@ public class Obj
     public byte[] buffer=new byte[64];
 }
 public class PosObj:Obj { public float[] pos=new float[3];public GameObject go=new GameObject();public bool isEnableRenderer=true; }
-public sealed class Actor:PosObj { public ushort model;public float[] rotAngle=new float[3];public FieldMapActorController fieldMapActorController=new FieldMapActorController();public string Signature="same-actor"; }
+public sealed class Actor:PosObj { public ushort model,actf;public byte collRad,speed=30;public float[] rotAngle=new float[3];public FieldMapActorController fieldMapActorController=new FieldMapActorController();public string Signature="same-actor"; }
 public sealed class QuadPos { public Vector3 Vector3Val; }
 public sealed class Quad:Obj { public int n;public QuadPos[] q; }
 public sealed class ObjList { public Obj obj;public ObjList next; }
@@ -51,7 +51,7 @@ public static class EventCollision
 }
 public sealed class EventEngine
 {
-    public const byte flagShow=1,flagTalkInh=8,stateRunning=1;public const int tagPush=2,tagTalk=3;
+    public const byte flagShow=1,flagTalkInh=8,stateRunning=1;public const int tagPush=2,tagTalk=3,actMove=16;
     public int nil=-1,gMode=1;public byte[] MapVars=new byte[1024];
     public readonly List<Obj> Active=new List<Obj>();public Obj Control;public Quad Selected;
     public int GetIP(int sid,int tag,byte[] data)
@@ -64,6 +64,7 @@ public sealed class EventEngine
     public ObjList GetActiveObjList(){ObjList list=null;for(int i=Active.Count-1;i>=0;i--)list=new ObjList{obj=Active[i],next=list};return list;}
     public Obj GetObjUID(int uid){if(uid==250)return Control;foreach(var obj in Active)if(obj.uid==uid)return obj;return null;}
     public Obj GetControlChar(){return Control;}
+    public bool GetUserControl(){return true;}
     public byte[] GetMapVar(){return MapVars;}
     public Obj TreadQuad(PosObj po,int mode){return Selected;}
     public bool NavigationContainsQuad(Quad quad,float x,float z){return quad!=null && quad==Selected;}

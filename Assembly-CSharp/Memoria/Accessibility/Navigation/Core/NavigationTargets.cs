@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace Memoria.Accessibility.Navigation
 {
     public enum NavigationCategory { Exits, People, Objects, Towns, Regions, Vehicles, Story, Items }
-    public enum VisibilityEvidence { None, RenderedActor, NativeMarker, NativeInteractionIcon, ReviewedBackground, VisibleWalkmeshEdge, ObservedRegion, NativeDoorTile, ObservedFieldLandmark, ObservedWorldLandmark }
+    public enum VisibilityEvidence { None, RenderedActor, NativeMarker, NativeInteractionIcon, ReviewedBackground, VisibleWalkmeshEdge, ObservedRegion, NativeDoorTile, ObservedFieldLandmark, ObservedWorldLandmark, NativeSearchSpot }
     public sealed class ExitPresentation
     {
         public bool Visible, ApproachEnabled; public NavigationPoint Approach; public string Cue, SourceFingerprint, Availability;
@@ -25,6 +25,7 @@ namespace Memoria.Accessibility.Navigation
         public NavigationPoint[] InteractionRegion;
         public bool UseViewingPoint;
         public bool IsItem;
+        internal bool SearchSpot;
         public int[] StoryMilestones,NextFields;
         public Dictionary<int,NavigationPoint[]> DestinationApproaches;
         public string StoryAction;

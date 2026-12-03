@@ -114,6 +114,31 @@ internal static class Program
                 EIcon.NavigationPresentedUid=-1;var quiet=NativeFieldActorInteractions.ReadPushReadiness(scene.Context,scene.Engine,scene.Player,chest);Need(quiet!=null && quiet.InRange && !quiet.Talkable,"unpresented chest claimed ready");
                 chest.level=1;EIcon.NavigationPresentedUid=20;Need(!NativeFieldActorInteractions.ReadPushReadiness(scene.Context,scene.Engine,scene.Player,chest).Talkable,"busy chest claimed ready");
                 chest.level=7;scene.Player.fieldMapActorController.walkMesh.Pushed=null;Need(!NativeFieldActorInteractions.ReadPushReadiness(scene.Context,scene.Engine,scene.Player,chest).InRange,"unselected chest reported in range");}),
+            Case("a stationary visible chest captures native contenders without admitting them as targets", ()=>
+            {
+                var scene = Counter(558, sid:31);
+                byte[] script = Fixtures.Script(2, Fixtures.F(0, 4), Fixtures.F(2, (byte)EBin.event_code_binary.FICON, 4));
+                var chest = new Actor { uid=6, sid=6, cid=4, model=75, collRad=40, ebData=script, currentByte=script, pos=new[]{619f,21,232} };
+                var other = new Actor { uid=7, sid=7, cid=4, model=75, flags=0, collRad=40, ebData=script, currentByte=script, pos=new[]{316f,21,238} };
+                scene.Player.collRad = 24;
+                scene.Player.fieldMapActorController.isPlayer = true;
+                scene.Player.fieldMapActorController.fieldMap = chest.fieldMapActorController.fieldMap = other.fieldMapActorController.fieldMap = scene.Field;
+                scene.Engine.Active.AddRange(new Obj[]{chest,other});
+                var target = new NavigationTarget { Id=new TargetIdentity(TargetKind.FieldActor,scene.Context.LogicalMapKey,6), IsInteractive=true,
+                    ActorInteractionRange=new FieldActorInteractionRange(256,346) };
+                var geometry = new FieldGeometrySnapshot { Radius=80, Triangles=new[]{new FieldTriangle { Id=0,
+                    Vertices=new[]{new NavigationPoint(0,21,-600),new NavigationPoint(1500,21,-600),new NavigationPoint(0,21,900)} }} };
+                var contact = NativeFieldActorInteractions.ReadChestContact(scene.Context,target,scene.Engine);
+                Need(contact?.HasCompetition == true, "an active hidden original collider was omitted from the internal Push roster");
+                var oldStop = new NavigationPoint(378.79132f,21,132.50232f);
+                Need(!contact.Accepts(oldStop,geometry), "native contender wins at the old stop");
+                Need(contact.Accepts(new NavigationPoint(501.89886f,21,-50.70712f),geometry), "the native chest wins throughout the alternate stop");
+                other.pos[0] = -2000;
+                Need(!contact.Accepts(oldStop,geometry), "the detached contact snapshot changed with a live actor");
+                Need(NativeFieldActorInteractions.ReadChestContact(scene.Context,target,scene.Engine)?.HasCompetition == false, "the next snapshot kept a stale contender");
+                chest.flags = 0;
+                Need(NativeFieldActorInteractions.ReadChestContact(scene.Context,target,scene.Engine) == null, "hidden chest acquired route evidence");
+            }),
             Case("people with a talkable Talk keep the ordinary talk readiness",()=>{var scene=Counter();var person=new Actor{uid=21,sid=21,model=111,ebData=Fixtures.ClerkWithOwnTalk};scene.Engine.Active.Add(person);
                 Need(NativeFieldActorInteractions.ReadPushReadiness(scene.Context,scene.Engine,scene.Player,person)==null,"talkable person diverted to push readiness");
                 Need(NativeFieldActorInteractions.ReadPushReadiness(scene.Context,scene.Engine,scene.Player,new Actor{uid=22,sid=22,ebData=Fixtures.Clerk})==null,"actor without a push handler got push readiness");}),

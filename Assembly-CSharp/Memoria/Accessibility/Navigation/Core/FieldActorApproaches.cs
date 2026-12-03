@@ -108,7 +108,7 @@ namespace Memoria.Accessibility.Navigation
             for(int i=0;i<result.Count;i++)if(connected[i] && rings[i]<=nearest+0.5f)chosen.Add(result[i]);
             return chosen.ToArray();
         }
-        internal static NavigationPoint[] Recover(NavigationPoint origin, NavigationTarget target, FieldGeometrySnapshot geometry)
+        internal static NavigationPoint[] Recover(NavigationPoint origin, NavigationTarget target, FieldGeometrySnapshot geometry, FieldChestContact contact = null)
         {
             var range = target.ActorInteractionRange;
             const float margin = 4;
@@ -133,7 +133,8 @@ namespace Memoria.Accessibility.Navigation
                     points[direction * rings + ring] = new NavigationPoint(actor.X + x * radius, actor.Y, actor.Z + z * radius);
                 }
             }
-            return OnSurfaces(points, actor, geometry, preferClearance: true, allClearRings: true);
+            var candidates = OnSurfaces(points, actor, geometry, preferClearance: true, allClearRings: true);
+            return contact == null ? candidates : Array.FindAll(candidates, point => contact.Accepts(point, geometry));
         }
 
         // Permitted triangles connected with the player's current support through

@@ -9,6 +9,7 @@ namespace Memoria.Accessibility.Navigation
         internal NavigationContext Origin;
         internal NavigationTarget Target;
         internal FieldGeometrySnapshot Geometry;
+        internal FieldChestContact ChestContact;
         internal RoutePlan Route;
         internal long ElapsedMilliseconds;
         internal string Error;
@@ -62,14 +63,14 @@ namespace Memoria.Accessibility.Navigation
 
         internal OwnedFieldPlanner(Action<WaitCallback> schedule) { _schedule = schedule; }
 
-        internal bool TryStart(NavigationContext context, NavigationTarget target, FieldGeometrySnapshot geometry)
+        internal bool TryStart(NavigationContext context, NavigationTarget target, FieldGeometrySnapshot geometry, Func<FieldChestContact> readChestContact = null)
         {
             Job job;
             lock (_sync)
             {
                 if (_job != null) return false;
                 // NativeFieldGeometry publishes immutable detached triangles and a fresh active-triangle view.
-                job = new Job { Result = new FieldPlanResult { Origin = context.Copy(), Target = FieldTargetCatalog.Copy(target), Geometry = geometry } };
+                job = new Job { Result = new FieldPlanResult { Origin = context.Copy(), Target = FieldTargetCatalog.Copy(target), Geometry = geometry, ChestContact = readChestContact?.Invoke() } };
                 _job = job;
             }
             try { _schedule(delegate { Run(job); }); }
@@ -88,7 +89,7 @@ namespace Memoria.Accessibility.Navigation
             try
             {
                 if (!job.Cancelled)
-                    result.Route = new FieldRoutePlanner().Plan(result.Origin, result.Target, result.Geometry, () => job.Cancelled);
+                    result.Route = new FieldRoutePlanner().Plan(result.Origin, result.Target, result.Geometry, () => job.Cancelled, result.ChestContact);
             }
             catch (Exception exception)
             {

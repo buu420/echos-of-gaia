@@ -61,6 +61,7 @@ namespace Memoria.Accessibility.Navigation
                 NativePinnacleRocks.ReviewTargets(context,catalog);
                 NativeFieldTargets.ReviewChestJumps(context, catalog);
                 NativeFieldTargets.ReviewDaliCrateChest(context, catalog);
+                NativeFieldTargets.ReviewSouthGateChest(context, catalog);
                 NativeFieldTargets.ReviewMountainPathExits(context, catalog);
                 NativeFieldTargets.ReviewMountainPathChests(context, catalog);
                 NativeFieldTargets.ReviewMountainPathStatues(context, catalog);
@@ -337,7 +338,8 @@ namespace Memoria.Accessibility.Navigation
                     FieldPlanResult completed;
                     if (!_fieldPlanner.TryTake(out completed))
                     {
-                        if (_fieldPlanner.TryStart(context, target, field)) ReleaseOwned(StopReason.Explicit);
+                        if (_fieldPlanner.TryStart(context, target, field, () => NativeFieldActorInteractions.ReadChestContact(context, target, NativeSceneReferences.Read<EventEngine>())))
+                            ReleaseOwned(StopReason.Explicit);
                         return;
                     }
                     if (!completed.IsCurrent(context, target, field))
@@ -346,6 +348,13 @@ namespace Memoria.Accessibility.Navigation
                         return;
                     }
                     route = completed.Route;
+                    // The detached worker can finish after a competing native actor moves.
+                    // Recheck the final standing point against the roster now in the field.
+                    if (route?.Success == true)
+                    {
+                        var contact = NativeFieldActorInteractions.ReadChestContact(context, target, NativeSceneReferences.Read<EventEngine>());
+                        if (contact?.HasCompetition == true && !contact.Accepts(route.ApproachPoint, field)) return;
+                    }
                     Trace("Field route search completed; search_ms=" + completed.ElapsedMilliseconds + "; request_ms=" + _planTimer.ElapsedMilliseconds);
                     if (completed.Error != null) Trace("Field route worker unavailable; error=" + completed.Error);
                     NativeFieldGeometry.CaptureFailure(completed.Origin, completed.Target, completed.Geometry, route);

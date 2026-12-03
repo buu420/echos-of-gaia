@@ -10,6 +10,38 @@ namespace Memoria.Accessibility.Navigation
         {return Samples(region,geometry,true);}
         public static NavigationPoint[] Presentation(NavigationPoint[] region,FieldGeometrySnapshot geometry)
         {return Samples(region,geometry,false);}
+
+        // Used when the usual samples miss the narrow overlap between a
+        // search region and the walkmesh's collision-clear standing area.
+        internal static NavigationPoint[] InteractionInterior(NavigationPoint[] region, FieldGeometrySnapshot geometry, float margin)
+        {
+            if (region == null || region.Length < 3 || region.Length > 16 || geometry == null)
+                return new NavigationPoint[0];
+
+            float minX = float.MaxValue, maxX = float.MinValue, minZ = float.MaxValue, maxZ = float.MinValue;
+            foreach (var vertex in region)
+            {
+                if (!vertex.IsFinite) return new NavigationPoint[0];
+                minX = Math.Min(minX, vertex.X);
+                maxX = Math.Max(maxX, vertex.X);
+                minZ = Math.Min(minZ, vertex.Z);
+                maxZ = Math.Max(maxZ, vertex.Z);
+            }
+
+            const int subdivisions = 16;
+            var result = new List<NavigationPoint>();
+            for (int x = 1; x < subdivisions; x++)
+                for (int z = 1; z < subdivisions; z++)
+                {
+                    var point = new NavigationPoint(minX + (maxX - minX) * x / subdivisions, 0,
+                        minZ + (maxZ - minZ) * z / subdivisions);
+                    if (!CanStopInside(region, point, margin)) continue;
+                    foreach (var triangle in geometry.Triangles)
+                        if (geometry.Permitted(triangle) && triangle.Contains(point))
+                            Add(result, new NavigationPoint(point.X, triangle.Height(point), point.Z), region, geometry, true);
+                }
+            return result.ToArray();
+        }
         private static NavigationPoint[] Samples(NavigationPoint[] region,FieldGeometrySnapshot geometry,bool requireClearance)
         {
             if(region==null || region.Length<3 || region.Length>16 || geometry==null)return new NavigationPoint[0];

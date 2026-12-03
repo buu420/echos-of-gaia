@@ -109,7 +109,7 @@ namespace FF9Access.Tests
                 foreach(var item in cases.Where(c=>c.GetProperty("class").GetString()=="hidden-pickup"))TestAssert.Equal("Interaction point",item.GetProperty("label").GetString());
             }
         }
-        public static void LoopWitnessesForRootKeepHiddenPickupsPromptOnly()
+        public static void LoopWitnessesExposeOnlySearchSpotsWithReviewedApproaches()
         {
             using(var json=JsonDocument.Parse(File.ReadAllText(Repo("docs/accessibility/reviewed-background-objects.json")))) {
                 var loops=json.RootElement.GetProperty("loopWitnesses").EnumerateArray().ToList();
@@ -120,17 +120,48 @@ namespace FF9Access.Tests
                     TestAssert.Equal("Interaction point",item.GetProperty("label").GetString());
                     TestAssert.True(item.GetProperty("promptOnly").GetBoolean());
                 }
-                // The generated runtime data imports these native witnesses.
-                // Hidden pickups can never acquire an unobserved position.
+                // Script sightings remain the fallback for entries without
+                // a reviewed native search footprint and grant binding.
                 using(var reviewed=JsonDocument.Parse(File.ReadAllText(Repo("docs/accessibility/field-loop-prompts.json")))) {
                     var known=reviewed.RootElement.GetProperty("objects").EnumerateArray().ToDictionary(o=>o.GetProperty("field").GetInt32()+":"+o.GetProperty("sid").GetInt32());
                     foreach(var item in loops)TestAssert.True(known.ContainsKey(item.GetProperty("field").GetInt32()+":"+item.GetProperty("sid").GetInt32()));
                     foreach(var item in pickups) {
                         var row=known[item.GetProperty("field").GetInt32()+":"+item.GetProperty("sid").GetInt32()];
-                        TestAssert.True(row.GetProperty("promptOnly").GetBoolean());TestAssert.False(row.TryGetProperty("anchor",out _));
-                        TestAssert.Equal(-1,row.GetProperty("uid").GetInt32());TestAssert.Equal("Interaction point",row.GetProperty("label").GetString());
+                        if (row.TryGetProperty("pickup",out var pickup) && pickup.GetBoolean())
+                        {
+                            TestAssert.False(row.TryGetProperty("promptOnly",out var promptOnly) && promptOnly.GetBoolean());
+                            TestAssert.Equal(3,row.GetProperty("anchor").GetArrayLength());
+                            TestAssert.Equal("Search spot",row.GetProperty("label").GetString());
+                            TestAssert.True(row.TryGetProperty("award",out _) || row.TryGetProperty("awards",out _) ||
+                                row.TryGetProperty("directGrant",out var direct) && direct.GetBoolean());
+                        }
+                        else if (row.TryGetProperty("inspect", out var inspect) && inspect.GetBoolean())
+                        {
+                            TestAssert.False(row.TryGetProperty("promptOnly", out var promptOnly) && promptOnly.GetBoolean());
+                            TestAssert.Equal(3, row.GetProperty("anchor").GetArrayLength());
+                            TestAssert.Equal("Inspect", row.GetProperty("label").GetString());
+                            TestAssert.True(row.GetProperty("receivers").GetArrayLength() > 0);
+                        }
+                        else
+                        {
+                            TestAssert.True(row.GetProperty("promptOnly").GetBoolean());
+                            TestAssert.False(row.TryGetProperty("anchor",out _));
+                            TestAssert.Equal(-1,row.GetProperty("uid").GetInt32());
+                            TestAssert.Equal("Interaction point",row.GetProperty("label").GetString());
+                        }
                         TestAssert.Equal(item.GetProperty("hash").GetString(),row.GetProperty("hash").GetString());
                     }
+                    var card = known["101:12"];
+                    TestAssert.True(card.GetProperty("pickup").GetBoolean());
+                    TestAssert.Equal(12,card.GetProperty("uid").GetInt32());
+                    TestAssert.Equal(120,card.GetProperty("prompt").GetInt32());
+                    TestAssert.Equal(19,card.GetProperty("award").GetProperty("actualUid").GetInt32());
+                    var directPickup = known["1952:10"];
+                    TestAssert.True(directPickup.GetProperty("directGrant").GetBoolean());
+                    TestAssert.False(directPickup.TryGetProperty("award", out _));
+                    var stagedPickup = known["2800:25"];
+                    TestAssert.True(stagedPickup.GetProperty("directGrant").GetBoolean());
+                    TestAssert.Equal(27, stagedPickup.GetProperty("award").GetProperty("actualUid").GetInt32());
                 }
             }
         }

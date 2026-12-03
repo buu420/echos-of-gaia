@@ -54,6 +54,29 @@ namespace FF9Access.Tests
             TestAssert.True(Presents(-1165));TestAssert.False(Presents(-1450));TestAssert.False(Presents(-1460));
             map[38]=2;TestAssert.False(Presents(-1165));
         }
+        public static void MemoriaTimedSearchUsesTheStockClockAndCollectionGuard()
+        {
+            var program = new FieldLoopPrompt(new[]
+            {
+                Expr(11, 43, "7a027d010020e4321e7d00002027c5917d000020277a147ec0a800001a277f"),
+                new ScriptInstruction(43, 46, 2, 242),
+                Expr(46, 102, "ca0078fa007d3303157d08001278fa007d3303157d0800121178fa027dfcff157d08001278fa027dfcff157d08001211147d1000122c7f"),
+                Expr(102, 126, "ca007d50001878fa017dd4fe1978fa017d2c011827277f"),
+                new ScriptInstruction(126, 129, 2, 159), new ScriptInstruction(129, 132, Icon, 1)
+            });
+            var globals = new byte[1024];
+            var map = new byte[256];
+            bool Presents(int? seconds, NavigationPoint point) => program.Presented(11, 129, Icon,
+                new ScriptSnapshot(globals, map, new byte[16]) { PlayTimeSeconds = seconds },
+                (uid, property) => FieldExitDestinations.PlayerProperty(9, point, uid, property));
+            var at = new NavigationPoint(810, 0, -10);
+            TestAssert.True(Presents(43200, at));
+            TestAssert.False(Presents(43201, at));
+            TestAssert.False(Presents(null, at));
+            TestAssert.False(Presents(43200, new NavigationPoint(810, 301, -10)));
+            globals[7730 >> 3] = 1 << (7730 & 7);
+            TestAssert.False(Presents(43200, at));
+        }
         public static void MemoriaSaveSpheresAndHiddenSavePointsKeepSeparatePresentationRules()
         {
             const string file="docs/accessibility/field-loop-prompts.json";
@@ -75,10 +98,10 @@ namespace FF9Access.Tests
                     TestAssert.True(row.GetProperty("promptOnly").GetBoolean());
                     TestAssert.False(row.TryGetProperty("anchor",out _));
                 }
-                foreach(var (field,sid) in new[]{(2901,4),(2905,2),(2919,3)}) {
+                foreach (var (field,sid) in new[] { (2901,4), (2905,2) }) {
                     var row=rows.Single(o=>o.GetProperty("field").GetInt32()==field && o.GetProperty("sid").GetInt32()==sid);
-                    TestAssert.Equal("Interaction point",row.GetProperty("label").GetString());
-                    TestAssert.True(row.GetProperty("promptOnly").GetBoolean());
+                    TestAssert.Equal("Search spot",row.GetProperty("label").GetString());
+                    TestAssert.True(row.GetProperty("pickup").GetBoolean());
                 }
             }
         }

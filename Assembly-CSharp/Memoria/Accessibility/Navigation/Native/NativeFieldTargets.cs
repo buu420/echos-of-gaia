@@ -14,7 +14,7 @@ namespace Memoria.Accessibility.Navigation
         private static readonly Dictionary<Actor,ActorLabelIdentity> _labelIdentities=new Dictionary<Actor,ActorLabelIdentity>();
         private static readonly Dictionary<byte[],Dictionary<int,List<ScriptInstruction>>> _decoded=new Dictionary<byte[],Dictionary<int,List<ScriptInstruction>>>();
         private static readonly Dictionary<byte[],DoorBinding> _doors=new Dictionary<byte[],DoorBinding>();
-        private sealed class RegionSurface {public string Geometry,Polygon;public NavigationPoint[] Region,RouteRegion,Approaches,Boundaries,Presentation,ApproachesFromVisibleTrail;public NavigationPoint TrailAnchor;}
+        private sealed class RegionSurface {public string Geometry,Polygon;public NavigationPoint[] Region,RouteRegion,Approaches,Boundaries,Presentation,ApproachesFromVisibleTrail,InteriorApproaches;public NavigationPoint TrailAnchor;}
         private static readonly Dictionary<Quad,RegionSurface> _surfaces=new Dictionary<Quad,RegionSurface>();
         private static BGSCENE_DEF _tileScene;private static int _tileFrame=-1;
         private static readonly Dictionary<int,DoorTileObservation> _tiles=new Dictionary<int,DoorTileObservation>();
@@ -49,11 +49,12 @@ namespace Memoria.Accessibility.Navigation
             int doorPlayer=player==null?-1:player.uid;byte[] doorScript=player==null?null:player.ebData;
             if(_doorPlayer!=doorPlayer || !System.Object.ReferenceEquals(_doorPlayerScript,doorScript)) {_doors.Clear();_doorPlayer=doorPlayer;_doorPlayerScript=doorScript;}
             FieldGeometrySnapshot currentGeometry=null;bool geometryRead=false;
+            HashSet<int> pickupSurfaces = null;
             var openingCandle=ReadOpeningCandle(context,engine,field,player);
             if(openingCandle!=null)result.Add(openingCandle);
             var openingBooth=ReadOpeningTicketBooth(context,engine,field,player,ref currentGeometry,ref geometryRead);
             if(openingBooth!=null)result.Add(openingBooth);
-            ReadLoopTargets(context,engine,field,player,result,ref currentGeometry,ref geometryRead);
+            ReadLoopTargets(context,engine,field,player,result,ref currentGeometry,ref geometryRead,ref pickupSurfaces);
             // The bubble is drawn over the player even when a camera edge clips the actor origins.
             int presentedUid = context.CanControl ? EIcon.NavigationPresentedUid : -1;
             foreach (Obj obj in ActiveObjects(engine)) {
@@ -178,6 +179,9 @@ namespace Memoria.Accessibility.Navigation
                     var background=ReadBurmeciaVaultChest(context,engine,field,player,quad,ref currentGeometry,ref geometryRead) ??
                         ReadBackgroundObject(context,engine,field,player,quad,ref currentGeometry,ref geometryRead);
                     if(background!=null){result.Add(background);continue;}
+                    var pickup = ReadGroundPickup(context, engine, field, player, quad, ref currentGeometry,
+                        ref geometryRead, ref pickupSurfaces);
+                    if (pickup != null) { result.Add(pickup); continue; }
                     if(quadIcon)result.Add(PresentedPrompt(ObservedQuad(context,engine,quad,center)));
                     continue;
                 }
