@@ -721,7 +721,7 @@
     },
     {
       "path": "Assembly-CSharp/Global/Dialog/Dialog.cs",
-      "sha256": "68536496d93109c88a1e0db535949f02942cea90b1eb5045047e212ebcb9d83e"
+      "sha256": "6f2be030d9fbecd3c859fe57e3c14e17762f8e1ac0462b8bc24e0d700d09e65d"
     },
     {
       "path": "Assembly-CSharp/Global/Event/Engine/EventEngine.TreadQuad.cs",
@@ -1269,7 +1269,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "416dd56c28b5a7b2ad2bd59a7ab631f2a4c1cc5445cd5e8651196a5f18809871"
+      "sha256": "bc777dec368c1b2f481b231836db8e65d50f130a12fbe6a268ec6e5b62cee9a5"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",
