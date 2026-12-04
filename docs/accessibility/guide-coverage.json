@@ -1053,7 +1053,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationInput.cs",
-      "sha256": "7328a1d71bf28b390e60d4bdcb14da5e445012cdaa408d946119a4c6eac26376"
+      "sha256": "bae95ced5910d1336acb08ed555512fb65a3b3cb5462cb8ce31484ea660d270c"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/NavigationInputBroker.cs",

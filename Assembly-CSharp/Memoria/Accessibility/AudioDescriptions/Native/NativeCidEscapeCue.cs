@@ -157,10 +157,12 @@ namespace Memoria.Accessibility.AudioDescriptions
             return "On the scale: " + String.Join(", ", labels) + ".";
         }
 
+        internal static bool CanReadTimer(EventEngine engine) =>
+            IsScene(engine) && TimerVisible() && CanPresent();
+
         internal static bool ReadTimer()
         {
-            var engine = PersistenSingleton<EventEngine>.Instance;
-            if (!IsScene(engine) || !TimerVisible() || !CanPresent())
+            if (!CanReadTimer(PersistenSingleton<EventEngine>.Instance))
                 return false;
 
             int seconds = (int)TimerUI.Time;

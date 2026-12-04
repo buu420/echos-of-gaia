@@ -61,6 +61,11 @@ namespace Memoria.Accessibility.Navigation
                 foreach(string key in input.JoystickKeysPrimary)if(_broker.InspectionButton!=NavigationButton.None && ControllerKeyBindings.Button(key)==_broker.InspectionButton){_broker.InspectionButton=NavigationButton.None;Diagnostic="Hot and Cold status button conflicts with a game control. Keyboard status remains available.";}
                 Physical = ReadPhysical();
                 NavigationContext context = NativeNavigationContext.Read();
+                // The Cid script owns movement while its visible timer is running.
+                // Permit keyboard inspection commands without opening navigation.
+                if (!context.CanInspect && context.Foreground &&
+                    Memoria.Accessibility.AudioDescriptions.NativeCidEscapeCue.CanReadTimer(NativeSceneReferences.Read<EventEngine>()))
+                    context.CanInspect = true;
                 if (context.Generation != _pendingGeneration) { _pending.Clear(); _pendingGeneration = context.Generation; }
                 NavigationCommand[] commands = _broker.Update(context, Physical);
                 if (_pending.Count + commands.Length <= 64) _pending.AddRange(commands);
