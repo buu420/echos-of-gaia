@@ -1681,7 +1681,11 @@ public class Dialog : MonoBehaviour
 
         try
         {
+            if (Memoria.Accessibility.AudioDescriptions.NativeCidEscapeCue.IsWeightLabel(this))
+                return;
             String textToAnnounce = GetCleanDialogText();
+            if (Memoria.Accessibility.AudioDescriptions.NativeCidEscapeCue.IsInstruction(this))
+                textToAnnounce = textToAnnounce + " " + Memoria.Accessibility.AudioDescriptions.NativeCidEscapeCue.InstructionHint();
             if (!String.IsNullOrEmpty(textToAnnounce))
             {
                 if(Memoria.Accessibility.Navigation.NativeChocoboHotCold.TryHandleOpenedDialog(this,textToAnnounce))return;
@@ -1751,7 +1755,8 @@ public class Dialog : MonoBehaviour
             if (buttonNames.Count > 0)
             {
                 text = Memoria.Accessibility.AudioDescriptions.PromptButtonNames.FormatDialogButtons(text,buttonNames,
-                    Memoria.Accessibility.AudioDescriptions.NativeTimedInputContext.Active);
+                    Memoria.Accessibility.AudioDescriptions.NativeTimedInputContext.Active ||
+                    Memoria.Accessibility.AudioDescriptions.NativeCidEscapeCue.IsInstruction(this));
             }
         }
 
@@ -1791,10 +1796,10 @@ public class Dialog : MonoBehaviour
         try
         {
             Int32 selectedChoice = this.SelectChoice;
-            Boolean inCardGame = UIManager.Instance?.UnityScene == UIManager.Scene.QuadMist;
-            // The card prompts can receive a focus event and a key event
-            // for the same movement in one frame.
-            if (inCardGame && !initial && this.lastCardChoiceFrame == Time.frameCount && this.lastCardChoice == selectedChoice)
+            Boolean dedupeChoice = UIManager.Instance?.UnityScene == UIManager.Scene.QuadMist ||
+                Memoria.Accessibility.AudioDescriptions.NativeCidEscapeCue.IsScaleChoice(this);
+            // These prompts can receive both a focus and a key event for the same move.
+            if (dedupeChoice && !initial && this.lastCardChoiceFrame == Time.frameCount && this.lastCardChoice == selectedChoice)
                 return;
 
             String[] phrases = this.ChoicePhrases;
@@ -1808,11 +1813,17 @@ public class Dialog : MonoBehaviour
                 if (!String.IsNullOrEmpty(question))
                     text = String.IsNullOrEmpty(text) ? question : question + " " + text;
             }
+            if (initial)
+            {
+                String scale = Memoria.Accessibility.AudioDescriptions.NativeCidEscapeCue.ScaleSummary(this);
+                if (!String.IsNullOrEmpty(scale))
+                    text = scale + " " + text;
+            }
             if (!String.IsNullOrEmpty(text))
             {
                 Memoria.Accessibility.AudioDescriptions.NativeAudioDescriptions.SpeakDialogue(
                     this, text, true, !initial || !PreserveForestDialogueSpeech());
-                if (inCardGame)
+                if (dedupeChoice)
                 {
                     this.lastCardChoiceFrame = Time.frameCount;
                     this.lastCardChoice = selectedChoice;
@@ -1831,7 +1842,8 @@ public class Dialog : MonoBehaviour
         try
         {
             return Memoria.Accessibility.AudioDescriptions.NativePromptInputNames.Read((Control)image.Id,image.checkFromConfig,image.tag,
-                Memoria.Accessibility.AudioDescriptions.NativeTimedInputContext.Active);
+                Memoria.Accessibility.AudioDescriptions.NativeTimedInputContext.Active ||
+                Memoria.Accessibility.AudioDescriptions.NativeCidEscapeCue.IsInstruction(this));
         }
         catch
         {

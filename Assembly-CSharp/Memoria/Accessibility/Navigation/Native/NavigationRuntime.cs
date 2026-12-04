@@ -77,7 +77,11 @@ namespace Memoria.Accessibility.Navigation
                     NativeStoryTargets.Append(context, catalog);
                 var movement=ReadMovement(context,catalog);
                 if(movement!=null && movement.Outcome==MovementOutcome.Interrupted)Trace("Movement interrupted; reason="+movement.Reason+"; evidence="+movement.Evidence);
-                var commands=NativeNavigationInput.TakeCommands();var update=_coordinator.Tick(context,commands,catalog,movement,Configuration.Accessibility.ControllerNaming);
+                var commands=NativeNavigationInput.TakeCommands();
+                if (Array.IndexOf(commands,NavigationCommand.Status) >= 0 &&
+                    Memoria.Accessibility.AudioDescriptions.NativeCidEscapeCue.ReadTimer())
+                    commands = Array.FindAll(commands, command => command != NavigationCommand.Status);
+                var update=_coordinator.Tick(context,commands,catalog,movement,Configuration.Accessibility.ControllerNaming);
                 if(_pending==movement && update.Session.Mode!=RouteMode.Moving)_pending=null;
                 foreach(var command in commands) {
                     // Held movement is a signal on every frame. Route releases
