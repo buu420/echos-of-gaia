@@ -1049,7 +1049,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "87a35c5c3b12c2c19017db31f39fe15e2f5f8d6cf1d8f2124df78e94e5d90b22"
+      "sha256": "182b84934cf8dc94d475ec72cc3e1a0f49ecbc485ab8d6690beef8386bedde3b"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationInput.cs",
@@ -1117,7 +1117,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeReviewedStoryPrompts.cs",
-      "sha256": "90e5f185064ef42cab016bc702ec206603f5663e2178ce20ea26c6eac517e43b"
+      "sha256": "75aa61afa4e41b5f6f88f5acf91d5c00ff9cdacc5a62d594a27010fa55aaafed"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeCleyraTrunkPassages.cs",
@@ -1157,11 +1157,11 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/PalaceDoorways.cs",
-      "sha256": "2f682e2e34edb1908d85bac6582034a13346f627b615644c8774eb1bb4cf2cf3"
+      "sha256": "6122d3637dc6134fd67d06c6605b14768f1c74cb29571feebabafc2a29dfc09e"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeDesertPalace.cs",
-      "sha256": "dd65cd3e3fdd221cfacfaa5b201436a557c4cbd60f0b5a0bd01c3ca40246e125"
+      "sha256": "d92ca68b28c0e9f73d8bb33f62897f4c86a9aab67490d48119b7da01bd8f6135"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/PinnacleRocksWalkways.cs",
@@ -1173,7 +1173,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "87a35c5c3b12c2c19017db31f39fe15e2f5f8d6cf1d8f2124df78e94e5d90b22"
+      "sha256": "182b84934cf8dc94d475ec72cc3e1a0f49ecbc485ab8d6690beef8386bedde3b"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/CleyraReturnRoutes.cs",
@@ -3469,7 +3469,7 @@
       "staticStatus": "guide-order-and-native-scenes-compared",
       "runtimeCorrection": "palace-lamps",
       "remainingGaps": [
-        "Story follows the lower balcony to the Library, then uses each raised shelf passage and the corresponding Stairwell landing. Walk-out choices use the native trigger height and current walkmesh. The Shadow Chamber retains its lamp and floor checks, and the Cid cue reads the native timing state. Full scene transitions, puzzle inputs, controller and speech still need live validation."
+        "Story follows the lower balcony to the Library and uses the current candle states to reopen the middle shelf passage when needed. It routes through the Stairwell between the two Shadow Chamber banks, then distinguishes the final candelabrum landing from the altar. Walk-out choices use their native trigger heights and the current walkmesh. The Cid cue reads the native timing state. Full scene transitions, puzzle inputs, controller and speech still need live validation."
       ],
       "fullyAccessibleProven": false,
       "liveValidated": false

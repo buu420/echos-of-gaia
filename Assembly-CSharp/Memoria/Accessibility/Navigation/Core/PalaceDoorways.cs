@@ -43,6 +43,8 @@ namespace Memoria.Accessibility.Navigation
 
         internal const string StairwellMesh = "b2633f1f96037a918b0d901e41e3f5162cc3f1094aea1e362a811a3b43e97e8d";
         internal const string LibraryMesh = "fd033a4a1041934dedcbd717850ce2d2510d4b2f792027f7a77092f42b732d89";
+        internal const string ShadowChamberMesh = "be8e79099954eec5659f4577745665e2da8d15661647dd0fd261746b412a76af";
+        internal const string TopLevelMesh = "32b9c9a38e3ce97aa627724813fec1aa1b3a1b0bfd125eaee6ba8e33dc0efa6d";
 
         internal static void ReviewGeometry(int field, string walkmesh, FieldGeometrySnapshot geometry)
         {
@@ -101,12 +103,43 @@ namespace Memoria.Accessibility.Navigation
                             ReviewWall(geometry, id, edge, 96);
                 }
             }
+            else if (field == 2221 && walkmesh == ShadowChamberMesh)
+            {
+                // Far-side ramp to the Stairwell doorway.
+                ReviewWall(geometry, 0, 2, 110);
+                ReviewWall(geometry, 41, 1, 110);
+                ReviewWall(geometry, 83, 1, 110);
+                // Library-side ramp to the other Stairwell doorway.
+                ReviewWall(geometry, 91, 0, 110);
+                ReviewWall(geometry, 107, 2, 110);
+                // Both directions on the staircase revealed by the shadows.
+                ReviewWall(geometry, 99, 0, 110);
+                ReviewWall(geometry, 147, 1, 110);
+                ReviewWall(geometry, 148, 2, 110);
+                ReviewWall(geometry, 150, 0, 110);
+                ReviewWall(geometry, 152, 2, 110);
+                ReviewWall(geometry, 154, 0, 110);
+                ReviewWall(geometry, 156, 0, 110);
+                ReviewWall(geometry, 158, 2, 110);
+                ReviewWall(geometry, 160, 0, 110);
+                ReviewWall(geometry, 161, 1, 110);
+                ReviewWall(geometry, 163, 1, 110);
+            }
+            else if (field == 2222 && walkmesh == TopLevelMesh)
+            {
+                // The alcove at the far end of the altar platform is a
+                // walkable dead end. Its two outer walls pinch the only portal.
+                ReviewWall(geometry, 39, 1, 110);
+                ReviewWall(geometry, 39, 2, 110);
+            }
         }
 
         internal static float IntermediateRadius(string map, FieldGeometrySnapshot geometry, RoutePlan route)
         {
             if (map != "field:2217:FBG_N38_SDPL_MAP654_SP_MHL_0" &&
-                map != "field:2220:FBG_N38_SDPL_MAP655_SP_MT2_0" ||
+                map != "field:2220:FBG_N38_SDPL_MAP655_SP_MT2_0" &&
+                map != "field:2221:FBG_N38_SDPL_MAP656_SP_MT3_0" &&
+                map != "field:2222:FBG_N38_SDPL_MAP657_SP_MBS_0" ||
                 route.FieldSteeringWaypoints == null || route.Corridor == null)
                 return 0;
             foreach (int id in route.Corridor)
