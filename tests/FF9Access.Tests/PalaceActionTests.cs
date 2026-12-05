@@ -5,10 +5,9 @@ using System.Text.Json;
 using Memoria.Accessibility.Navigation;
 namespace FF9Access.Tests
 {
-    // Desert Palace SC 9825 -> 9830 (docs/accessibility/story-palace-actions.json). The fixture is the walk a
-    // player makes by following only the selected rows through the native state graph (installed walkmeshes,
-    // native init/loop/Talk scripts), from the Lobby to the boss trigger. Each step's phase is selected by the
-    // real StoryPhasePlan with guards evaluated by the native expression reader on global memory alone.
+    // Desert Palace SC 9825 -> 9830 (docs/accessibility/story-palace-actions.json).
+    // The fixture exercises phase ordering and event guards. Live room reviews
+    // use the current landing and the doors and candelabra that the game presents.
     internal static class PalaceActionTests
     {
         private static string Find(params string[] parts)
@@ -98,6 +97,26 @@ namespace FF9Access.Tests
             // A different script in the room (changed director hash) is never guided as this puzzle.
             var other=plan.Select(9825,2215,sid=>"other",guard=>true);TestAssert.True(other==null || other.InformationOnly);
         }
+        public static void StackedPalaceDoorwaysUseTheirNativeTouchHeight()
+        {
+            var top = PalaceDoorways.Floor(2217, 10, 10,
+                "091c80e5bfa0d610a0137e26f06fbd7b2c359650fc31ba8692805e72418f4f67");
+            var fire = PalaceDoorways.Floor(2217, 7, 7,
+                "369a7ef9edeb86bd02d3804e8588b4e95d76a9bda3eea4cdc740fcea58e22e2e");
+            var middle = PalaceDoorways.Floor(2220, 11, 11,
+                "59d8486a377ab6b78c78b5a0a4d745c4c153f80ce9114ebcd1c2edd67265d73d");
+
+            TestAssert.True(top(new NavigationPoint(-2319, 5056, 2440)));
+            TestAssert.True(!top(new NavigationPoint(-2319, 1485, 2440)));
+            TestAssert.True(!top(new NavigationPoint(-2319, 4800, 2440)));
+            TestAssert.True(fire(new NavigationPoint(3040, 1251, -1322)));
+            TestAssert.True(!fire(new NavigationPoint(3040, 2621, -1322)));
+            TestAssert.True(middle(new NavigationPoint(-384, 757, 4612)));
+            TestAssert.True(!middle(new NavigationPoint(-384, 0, 4612)));
+            TestAssert.True(!middle(new NavigationPoint(-384, 1537, 4612)));
+            TestAssert.Equal(null, PalaceDoorways.Floor(2217, 10, 10, "overridden script"));
+        }
+
         public static void GuardsReadOnlyGlobalMemoryAndRowsStayInThePalaceChapter()
         {
             var palace=new HashSet<int>{2213,2214,2215,2216,2217,2220,2221,2222};

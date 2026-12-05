@@ -961,7 +961,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldRoutePlanner.cs",
-      "sha256": "2584030bed66e21a74790a08d10387bee327c29937279deda6c6e95506264c09"
+      "sha256": "92a6008ebef350b1ce19927602ee138615759cc4fcee695aad6420183b53a865"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldRoutePlanner.cs",
@@ -1049,7 +1049,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "804de74ee27910125786a12be861af7048b22c475596ffbaa151f9269e90f50a"
+      "sha256": "87a35c5c3b12c2c19017db31f39fe15e2f5f8d6cf1d8f2124df78e94e5d90b22"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationInput.cs",
@@ -1109,7 +1109,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldTargets.cs",
-      "sha256": "05138c47d909ed0d63a6cc4e1ffdb5630f590a1d0b85ae8b78a4b03089b2ed5c"
+      "sha256": "152ca36a6a402d1800c091eef087010c5ced62238538b618c952ac266304ab81"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeTrenoLadders.cs",
@@ -1156,6 +1156,14 @@
       "sha256": "8a46e31853c8699760d4e42814c89b03563a8536b882fa11dbbb6e7abd265ce0"
     },
     {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/PalaceDoorways.cs",
+      "sha256": "2f682e2e34edb1908d85bac6582034a13346f627b615644c8774eb1bb4cf2cf3"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeDesertPalace.cs",
+      "sha256": "dd65cd3e3fdd221cfacfaa5b201436a557c4cbd60f0b5a0bd01c3ca40246e125"
+    },
+    {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/PinnacleRocksWalkways.cs",
       "sha256": "ceceadd5744337582338a9873ded16d4a14abf92cfbfa7e3e5900f60c059679c"
     },
@@ -1165,7 +1173,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "804de74ee27910125786a12be861af7048b22c475596ffbaa151f9269e90f50a"
+      "sha256": "87a35c5c3b12c2c19017db31f39fe15e2f5f8d6cf1d8f2124df78e94e5d90b22"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/CleyraReturnRoutes.cs",
@@ -1269,7 +1277,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "bc777dec368c1b2f481b231836db8e65d50f130a12fbe6a268ec6e5b62cee9a5"
+      "sha256": "a0ba7895715383023d6b0394c3b403949575474da3317141cf9331c28e8e85f1"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",
@@ -1329,7 +1337,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldLoopTargets.cs",
-      "sha256": "41725a77a0bc6a3b24517f81cfe56501047a2ca6291f6d0f92e5333059293f9b"
+      "sha256": "e182a1f35cee05d4a662fb73cbb6f6ab76368c25834b5e64d92d1e292c0daee8"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldExitRoutes.cs",
@@ -3461,7 +3469,7 @@
       "staticStatus": "guide-order-and-native-scenes-compared",
       "runtimeCorrection": "palace-lamps",
       "remainingGaps": [
-        "The required candle route has explicit native actions and named room transitions. In the Shadow Chamber, the current floor distinguishes a recoverable lamp change after backtracking from an unsupported position. The Cid cue reads the native timing state; audible delivery and playability have not been tested. Full scene transitions, puzzle inputs, controller and speech still need live validation."
+        "Story follows the lower balcony to the Library, then uses each raised shelf passage and the corresponding Stairwell landing. Walk-out choices use the native trigger height and current walkmesh. The Shadow Chamber retains its lamp and floor checks, and the Cid cue reads the native timing state. Full scene transitions, puzzle inputs, controller and speech still need live validation."
       ],
       "fullyAccessibleProven": false,
       "liveValidated": false

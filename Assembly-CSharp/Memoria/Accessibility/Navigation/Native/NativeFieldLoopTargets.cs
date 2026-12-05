@@ -207,6 +207,20 @@ namespace Memoria.Accessibility.Navigation
                     if(checkedPoints++>=48 || approaches.Count>=16)break;
                     if((row.HasNativeOffer || StorySurfacePresented(field,point)) && prove(point)!=null)approaches.Add(point);
                 }
+                if (approaches.Count == 0)
+                {
+                    // These two candles leave only a small standing area for a
+                    // wide party leader. Recheck the reviewed point against the
+                    // currently drawn surface and the native prompt expression.
+                    NavigationPoint? seed = null;
+                    if (row.Field == 2220 && row.Uid == 4)
+                        seed = new NavigationPoint(-1210, 0, 2720);
+                    else if (row.Field == 2217 && row.Uid == 13)
+                        seed = new NavigationPoint(24, 2625, -3116);
+                    if (seed.HasValue && geometry.IsSegmentClear(seed.Value, seed.Value) &&
+                        StorySurfacePresented(field, seed.Value) && prove(seed.Value) != null)
+                        approaches.Add(seed.Value);
+                }
                 if (approaches.Count == 0 && row.ApproachSeeds != null)
                 {
                     if (surface.Alternates == null)

@@ -14,7 +14,7 @@ namespace Memoria.Accessibility.Navigation
         private static readonly Dictionary<Actor,ActorLabelIdentity> _labelIdentities=new Dictionary<Actor,ActorLabelIdentity>();
         private static readonly Dictionary<byte[],Dictionary<int,List<ScriptInstruction>>> _decoded=new Dictionary<byte[],Dictionary<int,List<ScriptInstruction>>>();
         private static readonly Dictionary<byte[],DoorBinding> _doors=new Dictionary<byte[],DoorBinding>();
-        private sealed class RegionSurface {public string Geometry,Polygon;public NavigationPoint[] Region,RouteRegion,Approaches,Boundaries,Presentation,ApproachesFromVisibleTrail,InteriorApproaches;public NavigationPoint TrailAnchor;}
+        private sealed class RegionSurface {public string Geometry,Polygon;public NavigationPoint[] Region,RouteRegion,Approaches,Boundaries,Presentation,ApproachesFromVisibleTrail,InteriorApproaches;public NavigationPoint TrailAnchor;public Func<NavigationPoint,bool> PhysicalFloor;}
         private static readonly Dictionary<Quad,RegionSurface> _surfaces=new Dictionary<Quad,RegionSurface>();
         private static BGSCENE_DEF _tileScene;private static int _tileFrame=-1;
         private static readonly Dictionary<int,DoorTileObservation> _tiles=new Dictionary<int,DoorTileObservation>();
@@ -351,7 +351,20 @@ namespace Memoria.Accessibility.Navigation
             if(!_surfaces.TryGetValue(quad,out surface) || surface.Geometry!=geometry.Fingerprint || surface.Polygon!=key) {
                 var approaches=FieldRegionApproaches.Interaction(routeRegion,geometry);
                 if(doorstep)approaches=Array.FindAll(approaches,p=>Math.Abs(p.Y-NativeLindblumInnDoorstep.StreetHeight)<1f);
-                surface=new RegionSurface{Geometry=geometry.Fingerprint,Polygon=key,Region=region,RouteRegion=routeRegion,Approaches=approaches,Boundaries=FieldRegionApproaches.BoundarySamples(region,geometry)};
+                var boundaries = FieldRegionApproaches.BoundarySamples(region, geometry);
+                int map = FF9StateSystem.Common.FF9.fldMapNo;
+                bool palace = field != null && (map == 2217 && CurrentBgiHash(field) == PalaceDoorways.StairwellMesh ||
+                    map == 2220 && CurrentBgiHash(field) == PalaceDoorways.LibraryMesh);
+                var floor = palace ? PalaceDoorways.Floor(map, quad.sid, quad.uid, Fingerprint(quad.ebData)) : null;
+                if (floor != null)
+                {
+                    approaches = Array.FindAll(approaches, point => floor(point));
+                    boundaries = Array.FindAll(boundaries, point => floor(point));
+                    if (approaches.Length == 0 && map == 2217 && (quad.uid == 6 || quad.uid == 7))
+                        approaches = Array.FindAll(FieldRegionApproaches.InteractionInterior(routeRegion, geometry, 12),
+                            point => floor(point));
+                }
+                surface=new RegionSurface{Geometry=geometry.Fingerprint,Polygon=key,Region=region,RouteRegion=routeRegion,Approaches=approaches,Boundaries=boundaries,PhysicalFloor=floor};
                 _surfaces[quad]=surface;
             }
             return surface;
@@ -374,7 +387,7 @@ namespace Memoria.Accessibility.Navigation
             }
             var animationFrames=new Dictionary<int,IList<DoorTileObservation>>();
             if(field.scene!=null)foreach(int animation in binding.Animations)if(animation>=0 && animation<field.scene.animList.Count)animationFrames[animation]=ReadFrames(field,animation);
-            var panorama=plain || animationFrames.Count>0?ReadPassagePanorama(context,field,quad,hash,surface.Region):null;
+            var panorama=plain || surface.PhysicalFloor!=null || animationFrames.Count>0?ReadPassagePanorama(context,field,quad,hash,surface.Region):null;
             bool hallwayStairs = AlexandriaHallwayStairsPresented(context, geometry, field, engine, player, quad, hash);
             Func<NavigationPoint,bool> presented=p=> {
                 if (hallwayStairs && p.Y > 100) return true;
@@ -382,7 +395,8 @@ namespace Memoria.Accessibility.Navigation
                 // A plain walk-off belongs to the whole current camera panorama.
                 // Native trigger priority, floor clearance and the active opaque
                 // backdrop are still required before it becomes a target.
-                if(plain && (onScreen?RenderedBackgroundAt(field,Vector(p)):PlainPassageOnPanorama(field,Vector(p),panorama)))return true;
+                if((plain || surface.PhysicalFloor!=null && surface.PhysicalFloor(p)) &&
+                    (onScreen?RenderedBackgroundAt(field,Vector(p)):PlainPassageOnPanorama(field,Vector(p),panorama)))return true;
                 if(onScreen && surfaceReview!=null && !surfaceReview.VisibleApproach.HasValue && RenderedBackgroundAt(field,Vector(p),surfaceReview.OverlayIds))return true;
                 if(animationFrames.Count==0)return false;
                 var camera=field.GetCurrentBgCamera();if(camera==null)return false;
@@ -434,7 +448,12 @@ namespace Memoria.Accessibility.Navigation
             }
             // A visible opening can still be listed when the player cannot fit.
             // These floor/boundary samples never become movement or sound points.
-            if(surface.Presentation==null)surface.Presentation=FieldRegionApproaches.Presentation(surface.Region,geometry);
+            if (surface.Presentation == null)
+            {
+                surface.Presentation = FieldRegionApproaches.Presentation(surface.Region, geometry);
+                if (surface.PhysicalFloor != null)
+                    surface.Presentation = Array.FindAll(surface.Presentation, point => surface.PhysicalFloor(point));
+            }
             if(FieldDoorEvidence.TryTriggerSurface(binding.Walk || surfaceReview!=null,true,surface.Presentation,presented,nativeFirst,context.Position,out approach))
                 return new ExitPresentation{Visible=true,ApproachEnabled=false,Approach=approach,ApproachCandidates=new NavigationPoint[0],Evidence=surfaceReview!=null?VisibilityEvidence.ReviewedBackground:plain?VisibilityEvidence.ObservedRegion:VisibilityEvidence.NativeDoorTile,Cue=surfaceReview==null?"Rendered native entrance; safe approach unavailable":surfaceReview.Cue,SourceFingerprint=hash};
             // Exact clipped edge intersections also cover a trigger which only

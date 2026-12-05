@@ -178,6 +178,8 @@ namespace Memoria.Accessibility.Navigation
             if (map == 1418 || map == 1419)
                 FossilRooWalkways.ReviewGeometry(map, NativeFieldTargets.CurrentBgiHash(field), result);
             BurmeciaStatuePassage.ReviewGeometry(context.LogicalMapKey, result);
+            if (map == 2217 || map == 2220)
+                PalaceDoorways.ReviewGeometry(map, NativeFieldTargets.CurrentBgiHash(field), result);
             // Projection camera is presentation state, not movement geometry.
             result.Fingerprint = FieldNativeGeometryContract.Fingerprint(context.LogicalMapKey, result);
             _geometryMap = context.LogicalMapKey;

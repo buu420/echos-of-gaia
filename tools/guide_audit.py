@@ -113,6 +113,7 @@ SOURCE_FILES = [
     'Native/NativeFieldTargets.cs', 'Native/NativeTrenoLadders.cs', 'Native/NativeReviewedStoryPrompts.cs', 'Native/NativeCleyraTrunkPassages.cs', 'Native/NativeStoryTargets.cs', 'Native/NativeFieldActorInteractions.cs',
     'Native/NativeGroundPickupReadiness.cs', 'Native/NativeFieldChestJumps.cs', 'Native/NativeDaliCrateChest.cs', 'Native/NativeSouthGateChest.cs',
     'Native/NativeOeilvert.cs', 'Native/NativeOeilvertPrompts.cs',
+    'Core/PalaceDoorways.cs', 'Native/NativeDesertPalace.cs',
     'Core/PinnacleRocksWalkways.cs', 'Native/NativePinnacleRocks.cs', 'Native/NativeFieldGeometry.cs',
     'Core/CleyraReturnRoutes.cs', 'Native/NativeRedRoseStory.cs',
     'Core/FossilRooStory.cs', 'Core/FossilRooBoardingRoutes.cs', 'Core/FossilRooWalkways.cs', 'Native/NativeFossilRooVines.cs',
@@ -142,7 +143,7 @@ PREREQUISITE_CHAPTERS = {
     18: ('conde-petie-first-visit', 'Story uses the shrine, the item shop, and the forest handoff during the first visit. The upper and lower corridor doors have distinct labels. The watchmen announcement follows the visible guards and the closed native passage.'),
     19: ('black-mage-village-first-visit', 'Story and exits can lead to the item shop’s walk-through passage from the Alley side before the Inn. The original door uses its required facing. Visiting the Inn follows the current speaker and native Rest choice.'),
     20: ('conde-petie-mountain-path', 'Story leads from the Shrine to the high priest by the inn stairs. On Mountain Path, the current ledge determines the next trail or climb. Visible chests and statues use the reachable trail or the original interaction on their ledge.'),
-    33: ('palace-lamps', 'The required candle route has explicit native actions and named room transitions. In the Shadow Chamber, the current floor distinguishes a recoverable lamp change after backtracking from an unsupported position. The Cid cue reads the native timing state; audible delivery and playability have not been tested.'),
+    33: ('palace-lamps', 'Story follows the lower balcony to the Library, then uses each raised shelf passage and the corresponding Stairwell landing. Walk-out choices use the native trigger height and current walkmesh. The Shadow Chamber retains its lamp and floor checks, and the Cid cue reads the native timing state.'),
     34: ('gulug-lever', 'The presented lever remains the objective until the native completion flag changes. Pull direction and Confirm stay under player control.'),
     42: ('crystal-world-approach', 'At the end of Crystal World, Story follows the visible trail into the original walk-in scene trigger. The gate interaction remains a separate step after that scene.'),
 }

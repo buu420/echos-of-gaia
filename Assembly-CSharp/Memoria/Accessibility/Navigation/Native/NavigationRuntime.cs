@@ -71,8 +71,9 @@ namespace Memoria.Accessibility.Navigation
                 bool cleyraTrunk = NativeFieldTargets.ReviewCleyraTrunkPassages(context, catalog);
                 bool blackMageVillage = NativeFieldTargets.ReviewBlackMageVillage(context, catalog);
                 bool oeilvert = NativeFieldTargets.ReviewOeilvertPassages(context, catalog);
+                bool desertPalace = !world && NativeFieldTargets.ReviewDesertPalacePassages(context, catalog);
                 NativeFieldExitCues.Tick(context,catalog);
-                if (!cleyraTrunk && !blackMageVillage && !oeilvert && !NativeBurmeciaUptown.Review(context, catalog) && !NativeFieldTargets.ReviewTrenoLadders(context, catalog) &&
+                if (!cleyraTrunk && !blackMageVillage && !oeilvert && !desertPalace && !NativeBurmeciaUptown.Review(context, catalog) && !NativeFieldTargets.ReviewTrenoLadders(context, catalog) &&
                     !NativeOpeningPositionTargets.TryAppend(context, catalog))
                     NativeStoryTargets.Append(context, catalog);
                 var movement=ReadMovement(context,catalog);
