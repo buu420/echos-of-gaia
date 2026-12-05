@@ -150,6 +150,8 @@ namespace Memoria.Accessibility.Navigation
                     Exit(3, "Return to the Library through the lower shelf passage") ||
                     Exit(5, "Return to the Library through the upper shelf passage"))
                     return true;
+                if (connected.Contains(88) && Stage(4, 98, "Descend to the Library landing"))
+                    return true;
                 return Exit(8, "Enter the Shadow Chamber from this landing") ||
                     Exit(9, "Enter the Shadow Chamber from this landing") ||
                     Guidance("Continue through the Stairwell", "Use an open doorway on this landing.");
