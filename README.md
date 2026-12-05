@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.42 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.42)**
+**[Download 0.1.43 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.43)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,11 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.43 fixes navigation after Cid's Desert Palace minigames. Story follows
+the lower balcony into the Library and guides you through the candles and
+open passages to the Shadow Chamber. The Fire Chamber return doors use
+the correct landing.
 
 0.1.42 adds timed sound and speech cues to Cid's Hedgehog Pie minigame in
 Desert Palace. Press L to hear the visible countdown. At the scale, speech
