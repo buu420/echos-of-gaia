@@ -8,6 +8,8 @@ namespace Memoria.Accessibility.Navigation
         public int ControlMode,ControlType,CurrentTerrainId;
         public bool PreventGroundWaterCrossing,Flying;
         internal bool LinkedBlueNarcissHarborCells;
+        internal NavigationPoint? ParkedAirship;
+        internal float AirshipClearance;
         public float Step=0.5f;
     }
     public sealed class WorldSurface
@@ -163,7 +165,7 @@ namespace Memoria.Accessibility.Navigation
         }
         private static TransportRules CopyRules(TransportRules rules)
         {
-            return rules==null?null:new TransportRules{LimitHigh=rules.LimitHigh,LimitLow=rules.LimitLow,ControlMode=rules.ControlMode,ControlType=rules.ControlType,CurrentTerrainId=rules.CurrentTerrainId,PreventGroundWaterCrossing=rules.PreventGroundWaterCrossing,Flying=rules.Flying,LinkedBlueNarcissHarborCells=rules.LinkedBlueNarcissHarborCells,Step=rules.Step};
+            return rules==null?null:new TransportRules{LimitHigh=rules.LimitHigh,LimitLow=rules.LimitLow,ControlMode=rules.ControlMode,ControlType=rules.ControlType,CurrentTerrainId=rules.CurrentTerrainId,PreventGroundWaterCrossing=rules.PreventGroundWaterCrossing,Flying=rules.Flying,LinkedBlueNarcissHarborCells=rules.LinkedBlueNarcissHarborCells,ParkedAirship=rules.ParkedAirship,AirshipClearance=rules.AirshipClearance,Step=rules.Step};
         }
         private WorldGeometrySnapshot(WorldGeometrySnapshot source,long generation,string fingerprint,TransportRules rules,int[] nativeCache)
         {
@@ -240,6 +242,8 @@ namespace Memoria.Accessibility.Navigation
         public bool Segment(NavigationPoint from,NavigationPoint to,WorldSurface starting,PrivateWorldCache cache,int startCell,int goalCell,out WorldSurface end,Func<bool> cancelled=null)
         {
             end=starting;if(starting==null || Rules==null)return false;
+            if (Rules.ParkedAirship.HasValue && !ClearsAirship(from, to, Rules.ParkedAirship.Value, Rules.AirshipClearance))
+                return false;
             var delta=WorldCoordinates.Difference(from,to);float distance=WorldCoordinates.Distance(from,to);
             int count=Math.Max(1,(int)Math.Ceiling(distance/Math.Max(1f/256,Math.Min(0.5f,Rules.Step))));
             float y=from.Y;
@@ -248,12 +252,29 @@ namespace Memoria.Accessibility.Navigation
                 var point=WorldCoordinates.Canonical(new NavigationPoint(from.X+delta.X*step/count,y,from.Z+delta.Z*step/count));
                 var next=Probe(point,WorldTerrainRules.Remap(Rules,end.TerrainId),cache);
                 if(next==null || !WorldTerrainRules.CanTraverse(Rules,end,next))return false;
-                int cell=Cell(point);if((next.TerrainId&0xc000)!=0 &&
+                // The airship's native flight controller crosses field-event
+                // terrain. These cells constrain surface approaches only.
+                int cell=Cell(point);if(!(Rules.Flying && (Rules.ControlMode==8 || Rules.ControlMode==9)) && (next.TerrainId&0xc000)!=0 &&
                     !WorldTerrainRules.SameEventArea(Rules,next,cell,startCell) && !WorldTerrainRules.SameEventArea(Rules,next,cell,goalCell))return false;
                 float height;if(!next.TryHeight(point,out height))return false;
                 if(!Rules.Flying)y=height;end=next;
             }
             return true;
+        }
+
+        private static bool ClearsAirship(NavigationPoint from, NavigationPoint to, NavigationPoint airship, float clearance)
+        {
+            var offset = WorldCoordinates.Difference(airship, from);
+            var step = WorldCoordinates.Difference(from, to);
+            float dot = offset.X * step.X + offset.Z * step.Z;
+            // The game lets a party that disembarks inside the hull's radius
+            // walk outward. It rolls back steps toward the parked craft.
+            if (dot >= 0)
+                return true;
+            float closest = Math.Min(1, -dot / (step.X * step.X + step.Z * step.Z));
+            float x = offset.X + step.X * closest;
+            float z = offset.Z + step.Z * closest;
+            return x * x + z * z >= clearance * clearance;
         }
     }
 }

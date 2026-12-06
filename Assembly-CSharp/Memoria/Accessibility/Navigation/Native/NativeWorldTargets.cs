@@ -31,6 +31,12 @@ namespace Memoria.Accessibility.Navigation
 
                     int[] entrances = ground || sailing ? NativeWorldEntrances.OpenTags(id + 1) : null;
                     bool marked = WMUIData.LocationAvailable(id);
+                    var landing = NativeWorldAirship.LandingApproach(id, marked, context, engine, geometry, WorldLabel(text, id));
+                    if (landing != null)
+                    {
+                        result.Add(landing);
+                        continue;
+                    }
                     if (sailing && (entrances == null || entrances.Length == 0))
                     {
                         if (!context.WorldMapOpen || !marked)

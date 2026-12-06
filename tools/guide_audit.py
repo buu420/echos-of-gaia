@@ -100,6 +100,7 @@ SOURCE_FILES = [
     'Core/WorldReachability.cs', 'Core/WorldTerrainRules.cs',
     'Native/NativeWorldEntrances.cs', 'Native/NativeWorldGeometry.cs', 'Native/NativeWorldLandings.cs',
     'Native/NativeWorldLandmarks.cs', 'Native/NativeWorldTargets.cs', 'Native/NativeWorldMovement.cs',
+    'Native/NativeWorldAirship.cs',
     'Native/NativeNavigationContext.cs',
     'Native/NativeSceneReferences.cs', 'Native/NativeDisplayedIdentity.cs',
     'Native/NativeFieldGeometry.cs', 'Native/NativeNavigationInput.cs', 'Core/NavigationInputBroker.cs',

@@ -582,7 +582,7 @@
   "reviewedStoryActions": {
     "steps": 186,
     "loopActions": 16,
-    "phases": 438
+    "phases": 439
   },
   "retainedInputs": [
     {
@@ -617,7 +617,7 @@
     },
     {
       "path": "docs/accessibility/story-action-chains.json",
-      "sha256": "9d2edf97673a044ae7fed297b250f4de441434f12c5eec72e1876a2e92a7e52e"
+      "sha256": "c3e1d2b34af173851cce3b1eb4cc0afdfad0fa349484e4a48f9c7f7bd9f8001b"
     },
     {
       "path": "docs/accessibility/story-palace-actions.json",
@@ -717,7 +717,7 @@
     },
     {
       "path": "Assembly-CSharp/Global/ff9/ff9.cs",
-      "sha256": "ae0f264ee8f89741c01398c00fbd283781831ff99464f9c534911f741e7ff205"
+      "sha256": "c69a7abd812ee70212242171cc1a93e94ed17d19925665f187eb610b68b80475"
     },
     {
       "path": "Assembly-CSharp/Global/Dialog/Dialog.cs",
@@ -841,7 +841,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/NavigationAnnouncements.cs",
-      "sha256": "93705aaef5c4987d651f9e07c637adb0f747716ab4aef4ef3fd7f259f45a5b4e"
+      "sha256": "77b74ac4c7615328cf6b41a15b85f3961ac53ee5f1d15a92a2c3272934975f65"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/FieldPanoramaEvidence.cs",
@@ -997,7 +997,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldGeometry.cs",
-      "sha256": "7799c3273c16d5a936ec681928cf0e6a30dc73cabdfafb9a922f2e9f6f72db67"
+      "sha256": "e076e1cd3bf79936467aee5e5a8ae1df7baefe1427375bd5b5db08e54dc449d7"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/WorldTargetCatalog.cs",
@@ -1017,7 +1017,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldGeometry.cs",
-      "sha256": "49d4bc29974179027e4531dca01adc742f8a73b353e84e976d251e7536702acd"
+      "sha256": "7fbb8bc6285808e09c2c4266e491cc87cef02b57fa487eb368effe475a474ecf"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldLandings.cs",
@@ -1029,11 +1029,15 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldTargets.cs",
-      "sha256": "8aecc5f75f767c7f6db2296f15c4ff04b86bdd4a5c9820a9c5e871a218f1d8b3"
+      "sha256": "96ecebc60211c6360136360b18e6d07c539a7931760e17c8e808356f29ff3412"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldMovement.cs",
-      "sha256": "9414d1fca7a2207dbc91a6fc31cfc427bc6667bdafd3772c0df47bec7aa38f2b"
+      "sha256": "d77ac06740c1b7fe0045f9314ffbfc526f476feec4c7185579891c7062b0e5ea"
+    },
+    {
+      "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldAirship.cs",
+      "sha256": "615920d0a375a71fc121e1cbeeda2686d10fde6e6f4c08e9fc1f0b1210768fe1"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationContext.cs",
@@ -1277,7 +1281,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "a0ba7895715383023d6b0394c3b403949575474da3317141cf9331c28e8e85f1"
+      "sha256": "a68d459d925cf4702970755b0ffe466dbf9342f1fc22190f66ea86c20fdab934"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",

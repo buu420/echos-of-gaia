@@ -78,5 +78,31 @@ namespace FF9Access.Tests
                 TestAssert.True(expected!=null);TestAssert.Equal(expected.Id,actual==null?-1:actual.Id);
             }
         }
+
+        public static void WalkingCanLeaveTheAirshipHullAndMustGoAroundIt()
+        {
+            var face = Triangle(0, 0, 0, 0, 0);
+            var rules = new TransportRules { LimitLow = 1, ParkedAirship = TestFixtures.P(4, -3), AirshipClearance = 2 };
+            var geometry = new WorldGeometrySnapshot(1, "parked airship", new[] { face }, rules, true);
+            var landed = TestFixtures.P(3, -3);
+            var clear = TestFixtures.P(1, -3);
+            var across = TestFixtures.P(6.5f, -3);
+            TestAssert.True(geometry.Segment(landed, clear, face, null, 0, 0, out _));
+            TestAssert.False(geometry.Segment(landed, across, face, null, 0, 0, out _));
+            TestAssert.False(geometry.Segment(clear, across, face, null, 0, 0, out _));
+        }
+
+        public static void AirshipsCrossGroundEventCellsWhileFootRoutesStillRespectThem()
+        {
+            var face = Triangle(0, 0, 0x4000, 0, 0);
+            var from = TestFixtures.P(1, -1);
+            var to = TestFixtures.P(3, -1);
+            var geometry = new WorldGeometrySnapshot(1, "ground event", new[] { face },
+                new TransportRules { LimitLow = 1 }, true);
+            TestAssert.False(geometry.Segment(from, to, face, null, 1, 2, out _));
+            var flying = geometry.ForContext(1, geometry.Fingerprint,
+                new TransportRules { LimitLow = 1, ControlMode = 8, ControlType = 1, Flying = true }, null);
+            TestAssert.True(flying.Segment(from, to, face, null, 1, 2, out _));
+        }
     }
 }

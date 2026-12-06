@@ -41,7 +41,9 @@ namespace Memoria.Accessibility.Navigation
             _outcome=_owned.Tick(context,fresh);
             bool nativeBoat = context.Transport.Kind == TransportKind.Boat && ff9.w_moveCHRControl_No == 7 &&
                 ff9.w_moveCHRControlPtr?.type == 2;
-            if (_outcome.Outcome == WorldOutcome.Moving && !_owned.NativeTown && !nativeBoat)
+            // Airship steering uses the stock flying collision check later in
+            // this tick. A projected ground step can stop a valid coastal turn.
+            if (_outcome.Outcome == WorldOutcome.Moving && !_owned.NativeTown && !nativeBoat && !context.Transport.IsAirship)
                 ValidateNextNativeStep(context, fresh);
         }
 
@@ -122,7 +124,10 @@ namespace Memoria.Accessibility.Navigation
                 bool memoria = NativeWorldLandmarks.IsMemoria(target);
                 if (memoria)
                     readiness = NativeWorldLandmarks.MemoriaPrompt(context);
-                float radius = context.Transport.IsAirship && target.NativeLocationId >= 0 ? ff9.S(50) * 32 : OwnedWorldTravel.GroundArrivalRadius;
+                bool airshipLanding = context.Transport.IsAirship && NativeWorldAirship.IsLandingDestination(target);
+                float radius = airshipLanding ? NativeWorldAirship.ArrivalRadius(target) : OwnedWorldTravel.GroundArrivalRadius;
+                if (airshipLanding && WorldCoordinates.Distance(context.Position, target.Position) <= radius)
+                    readiness = NativeWorldAirship.CanLand(context);
                 if (landing && readiness == false)
                     radius = 0.1f;
                 return new WorldMovementState { CameraDegrees = ff9.w_cameraSysDataCamera.rotation, HeadingDegrees = ff9.w_moveActorPtr.rot[1],

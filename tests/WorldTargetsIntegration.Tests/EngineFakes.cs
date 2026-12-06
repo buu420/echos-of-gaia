@@ -24,10 +24,11 @@ public sealed class WorldActor
 {
     public UnityEngine.Vector3 RealPosition;
     public UnityEngine.Transform transform = new UnityEngine.Transform();
+    public Actor originalActor;
 }
 public sealed class Actor
 {
-    public int index, uid, talkRad, speed;
+    public int index, uid, talkRad, speed, flags, collRad, ovalRatio;
     public float[] pos;
     public bool isEnableRenderer;
     public UnityEngine.GameObject go;
@@ -51,11 +52,13 @@ public static class ff9
 {
     public struct navipos { public int vx, vy, tx, ty; }
     public sealed class Transport { public uint[] limit; public int flg_gake, radius; }
-    public static navipos[,] w_naviLocationPos = new navipos[1, 64];
+    public static navipos[,] w_naviLocationPos = new navipos[2, 64];
     public static WorldActor w_movePlanePtr, w_moveChocoboPtr, w_moveActorPtr;
     public static WMWorld world;
     public static int w_moveCHRControl_No, w_frameDisc, w_naviMode, w_framePhase;
     public static bool w_blockReady, w_frameEventEnable;
+    public static bool AirshipLanding;
+    public static bool w_movementCanLandAirship() => AirshipLanding;
     public static float w_moveCHRControl_RotTrue;
     public static Transport[] w_moveCHRControl = new Transport[8];
     public static uint[] w_movementGroundStatus = { 0x5c126670, 0x18ff3cff };
@@ -79,7 +82,7 @@ public static class FF9StateSystem
 }
 public static class WMUIData
 {
-    public static int ActiveMapNo => 0;
+    public static int ActiveMapNo;
     public static bool PlaneIsAvailable => false;
     public static bool ChocoboIsAvailable => false;
     public static bool Marked;
@@ -95,12 +98,18 @@ public static class FF9TextTool
         text[4] = text[12] = "Ice Cavern";
         text[26] = "Lindblum Harbor";
         text[34] = "Madain Sari";
+        text[40] = "Daguerreo";
+        text[45] = "Ipsen’s Castle";
         return text;
     }
 }
 namespace Assets.Sources.Scripts.UI.Common { }
 namespace Memoria.Accessibility.Navigation
 {
+    internal static class NativeSceneReferences
+    {
+        internal static T Read<T>() where T : class => EventEngine.Instance as T;
+    }
     internal static class NativeWorldEntrances
     {
         internal static bool Open;

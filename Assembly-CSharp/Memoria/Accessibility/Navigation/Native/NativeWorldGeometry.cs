@@ -235,6 +235,7 @@ namespace Memoria.Accessibility.Navigation
         {
             var world=UnityEngine.Object.FindObjectOfType<WMWorld>();var rules=ReadRules();
             if(context==null || rules==null || !EnsureIdentity(world))return null;
+            NativeWorldAirship.ReadParkedHull(context, target, rules);
             AdvanceCapture(world);string fingerprint=Fingerprint(rules);WorldGeometrySnapshot geometry;
             return _preparation.TryRead(_revision,context.Generation,fingerprint,rules,ReadCache(),out geometry)?geometry:new WorldGeometrySnapshot(context.Generation,fingerprint,new WorldSurface[0],rules,false);
         }

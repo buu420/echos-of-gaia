@@ -27,6 +27,17 @@ namespace FF9Access.Tests
             ExpectRouteAt(catalog, 9370, 2173, 8, 2105, (7, 2155));
         }
 
+        public static void StoryAfterMountGulugTakesTheLiftToHildasBriefing()
+        {
+            var catalog = ReadCatalog(10010, 10030, "lindblum-return-reviewed-reach-conference-room");
+            ExpectRouteAt(catalog, 10010, 2161, 7, 2162);
+            ExpectRouteAt(catalog, 10010, 2162, 8, 2163, (9, 2161));
+            ExpectRouteAt(catalog, 10010, 2163, 10, 2151, (9, 2162), (8, 2164));
+            ExpectRouteAt(catalog, 10010, 2151, 4, 2168, (4, 2163));
+            ExpectRouteAt(catalog, 10010, 2168, 4, 2170, (6, 2151), (5, 2167));
+            ExpectRouteAt(catalog, 10030, 2170, 6, 2169, (8, 2168));
+        }
+
         public static void FirstVisitStoryFindsTantalusFromTheInnAndAirCab()
         {
             var catalog = ReadCatalog(3110, 3115, "lindblum-first-reviewed-find-tantalus");

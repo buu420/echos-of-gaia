@@ -44,6 +44,7 @@ internal static partial class Program
             Console.WriteLine("PASS airships continue to use native available map pins");
 
             CheckBlueNarcissTargets();
+            CheckAirshipLandings();
             return 0;
         }
         catch (Exception error)
@@ -56,5 +57,58 @@ internal static partial class Program
     {
         if (!condition)
             throw new InvalidOperationException(message);
+    }
+
+    private static void CheckAirshipLandings()
+    {
+        var engine = EventEngine.Instance;
+        engine.Scripts[0] = new Obj { sid = 0, ebData = System.Text.Encoding.ASCII.GetBytes(
+            "a7d53a94f33464e52ce694eb81ee761d841d35cd9445625ecd8c2002acc99756") };
+        engine.Scripts[3] = new Obj { sid = 3, ebData = System.Text.Encoding.ASCII.GetBytes(
+            "c6457735eb81eb87c5cc866f9d8b1f35561fcf8dee45f4f7d8fefda0b9c677fb") };
+        FF9StateSystem.Common.FF9.wldMapNo = 9007;
+        FF9StateSystem.EventState.gEventGlobal[190] = 8;
+        ff9.w_moveCHRControl_No = 8;
+        ff9.w_naviMode = 0;
+        ff9.AirshipLanding = true;
+        WMUIData.ActiveMapNo = 1;
+        WMUIData.Marked = false;
+        ff9.w_naviLocationPos[1, 39] = new ff9.navipos { vx = 59, vy = 161, tx = 97345, ty = -262526 };
+        ff9.w_naviLocationPos[1, 44] = new ff9.navipos { vx = 2, vy = 2, tx = 49000, ty = -122000 };
+        var context = new NavigationContext
+        {
+            LogicalMapKey = "world:1", Generation = 9, StoryProgress = 10400, CanControl = true, CanInspect = true,
+            Transport = new TransportIdentity(TransportKind.HildaGarde, 9, 9)
+        };
+        var plateau = new WorldSurface { Id = 1, BlockId = 390, TerrainId = 0x3034, NormalY = 1,
+            Vertices = new[] { new NavigationPoint(387, 16.580f, -1025), new NavigationPoint(405, 16.580f, -1025),
+                new NavigationPoint(387, 16.580f, -1043) } };
+        var grass = new WorldSurface { Id = 2, BlockId = 171, TerrainId = 0x2c14, NormalY = 1,
+            Vertices = new[] { new NavigationPoint(209, -3.966f, -457), new NavigationPoint(224, -3.966f, -457),
+                new NavigationPoint(209, -3.966f, -472) } };
+        var geometry = new WorldGeometrySnapshot(9, "reviewed grass", new[] { plateau, grass },
+            new TransportRules { Flying = true, ControlMode = 8, ControlType = 1 }, true);
+
+        var unmarked = NativeWorldTargets.Read(context, geometry);
+        Require(unmarked.Single().Id.NativeId == 39 && unmarked[0].NativeLocationId == -1 &&
+            unmarked[0].Label.StartsWith("Daguerreo landing"), "Undiscovered Daguerreo must offer the physical approach.");
+        WMUIData.Marked = true;
+        var marked = NativeWorldTargets.Read(context, geometry);
+        Require(marked.Count == 2 && marked.All(t => t.NativeLocationId == -1),
+            "The two shelf approaches must replace their unsafe overhead pins without duplicates.");
+        Require(NativeWorldAirship.CanLand(context), "A positive native landing check did not reach navigation.");
+        engine.Map[37] = 13;
+        Require(!NativeWorldAirship.CanLand(context), "Landing feedback leaked during a native disembark transition.");
+        engine.Map[37] = 0;
+        ff9.w_naviMode = 2;
+        context.WorldMapOpen = true;
+        Require(!NativeWorldAirship.CanLand(context) && NativeWorldTargets.Read(context, geometry).Count == 2,
+            "The full map must list the approaches with landing feedback gated.");
+
+        WMUIData.Marked = false;
+        engine.Scripts[0].ebData = new byte[] { 0 };
+        Require(NativeWorldTargets.Read(context, geometry).Count == 0,
+            "An altered world director inherited the reviewed stock plateau.");
+        Console.WriteLine("PASS Daguerreo and Ipsen airship landing approaches and native landing gates");
     }
 }

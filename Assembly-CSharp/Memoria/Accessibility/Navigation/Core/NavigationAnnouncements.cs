@@ -6,6 +6,7 @@ namespace Memoria.Accessibility.Navigation
     public sealed class NavigationAnnouncement {public string Text;public int Priority;public bool Interrupt;}
     public sealed class NavigationAnnouncements
     {
+        internal const string AirshipLandingInstructions = "Press Cancel over open ground to land and get off the airship.";
         private double _lastGuidance=-10000;private string _lastRegion,_lastDiagnostic;
         private string _lastGuidanceIdentity,_lastDirection,_lastFollowingDirection,_lastGuidanceText,_lastInformationText,_lastInstructionText;private int _lastEndWaypoint=-1;private RoutePlan _lastRoute;
         private bool _lastStableLeg,_lastCorrection;private NavigationPoint _lastLegEnd;
@@ -85,7 +86,8 @@ namespace Memoria.Accessibility.Navigation
             string transport=c.Transport.Kind==TransportKind.Foot?"On foot":c.Transport.Kind==TransportKind.Boat?"Blue Narciss":c.Transport.Kind==TransportKind.HildaGarde?"Hilda Garde III":c.Transport.Kind==TransportKind.Invincible?"Invincible":c.Transport.Kind.ToString();
             string mode=update.IsPlanning?"waiting for route data":update.Session.Mode.ToString().ToLowerInvariant();
             string availability=update.Selected==null || update.Selected.PhysicalIdentity.Kind==TargetKind.Story || String.IsNullOrEmpty(update.Selected.Availability)?"":" "+update.Selected.Availability+".";
-            return location+". "+transport+". "+(update.Selected==null?"No target selected.":update.Selected.Label+". ")+"Navigation "+mode+"."+(update.Selected==null?"":" "+Guidance(update))+availability;
+            string landing = c.Transport.IsAirship ? " " + AirshipLandingInstructions : "";
+            return location+". "+transport+". "+(update.Selected==null?"No target selected.":update.Selected.Label+". ")+"Navigation "+mode+"."+(update.Selected==null?"":" "+Guidance(update))+availability+landing;
         }
         private static string Guidance(NavigationUpdate update)
         {

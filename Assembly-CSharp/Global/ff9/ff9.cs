@@ -3944,98 +3944,18 @@ public static class ff9
                 break;
             case 28:
             {
-                Vector3 vector = new Vector3(ff9.w_frameScriptParam[0], ff9.w_frameScriptParam[1], ff9.w_frameScriptParam[2]) * 0.00390625f;
-                if (!ff9.w_movementGetGetoff(ref vector))
+                Vector3 position = new Vector3(ff9.w_frameScriptParam[0], ff9.w_frameScriptParam[1], ff9.w_frameScriptParam[2]) * 0.00390625f;
+                if (!ff9.w_movementGetGetoff(ref position) || !ff9.w_resolveGetoffPosition(position, out Int32 x, out Int32 y, out Int32 z))
                 {
-                    ff9.w_frameScriptParam[0] = 10000;
-                    ff9.w_frameScriptParam[1] = -10000;
-                    ff9.w_frameScriptParam[2] = 10000;
+                    x = 10000;
+                    y = -10000;
+                    z = 10000;
                 }
-                else
-                {
-                    ff9.w_frameScriptParam[0] = ff9.UnityUnit(vector.x);
-                    ff9.w_frameScriptParam[1] = ff9.UnityUnit(vector.y);
-                    ff9.w_frameScriptParam[2] = ff9.UnityUnit(vector.z);
-                    Int32 num2 = ff9.w_frameScriptParam[0];
-                    Int32 num3 = ff9.w_frameScriptParam[1];
-                    Int32 num4 = ff9.w_frameScriptParam[2];
-                    ff9.world.GetUnityPositionOf_FixedPoint(ref num2, ref num3, ref num4);
-                    Int32 num5 = num2;
-                    Int32 num6 = num3;
-                    Int32 num7 = num4;
-                    Vector3 vector2 = new Vector3(num5, num6, num7) * 0.00390625f;
-                    WMPhysics.CastRayFromSky = true;
-                    WMPhysics.IgnoreExceptions = true;
-                    WMPhysics.UseInfiniteRaycast = true;
-                    Int32 num8;
-                    Int32 num9;
-                    Single num10;
-                    Boolean flag2 = ff9.w_nwpHitBool(ref vector2, out num8, out num9, null, out num10);
-                    if (!flag2)
-                    {
-                        Boolean flag3 = false;
-                        for (Int32 i = 20; i < 200; i += 20)
-                        {
-                            for (Int32 j = 20; j < 200; j += 20)
-                            {
-                                num5 = num2 + i;
-                                num7 = num4 + j;
-                                vector2 = new Vector3(num5, num6, num7) * 0.00390625f;
-                                flag2 = ff9.w_nwpHitBool(ref vector2, out num8, out num9, null, out num10);
-                                if (flag2)
-                                {
-                                    flag3 = true;
-                                    break;
-                                }
-                                num5 = num2 - i;
-                                num7 = num4 + j;
-                                vector2 = new Vector3(num5, num6, num7) * 0.00390625f;
-                                flag2 = ff9.w_nwpHitBool(ref vector2, out num8, out num9, null, out num10);
-                                if (flag2)
-                                {
-                                    flag3 = true;
-                                    break;
-                                }
-                                num5 = num2 + i;
-                                num7 = num4 - j;
-                                vector2 = new Vector3(num5, num6, num7) * 0.00390625f;
-                                flag2 = ff9.w_nwpHitBool(ref vector2, out num8, out num9, null, out num10);
-                                if (flag2)
-                                {
-                                    flag3 = true;
-                                    break;
-                                }
-                                num5 = num2 - i;
-                                num7 = num4 - j;
-                                vector2 = new Vector3(num5, num6, num7) * 0.00390625f;
-                                flag2 = ff9.w_nwpHitBool(ref vector2, out num8, out num9, null, out num10);
-                            }
-                            if (flag3)
-                            {
-                                break;
-                            }
-                        }
-                    }
-                    if (flag2)
-                    {
-                        ff9.world.GetAbsolutePositionOf_FixedPoint(ref num5, ref num6, ref num7);
-                        ff9.w_frameScriptParam[0] = num5;
-                        ff9.w_frameScriptParam[1] = num6;
-                        ff9.w_frameScriptParam[2] = num7;
-                    }
-                    else
-                    {
-                        ff9.w_frameScriptParam[0] = 10000;
-                        ff9.w_frameScriptParam[1] = -10000;
-                        ff9.w_frameScriptParam[2] = 10000;
-                    }
-                    WMPhysics.CastRayFromSky = false;
-                    WMPhysics.IgnoreExceptions = false;
-                    WMPhysics.UseInfiniteRaycast = false;
-                }
-                global::Debug.Log("getoffPos = " + vector);
-                Vector3 vector3 = vector * 256f;
-                global::Debug.Log("getoffPosFP = " + vector3);
+                ff9.w_frameScriptParam[0] = x;
+                ff9.w_frameScriptParam[1] = y;
+                ff9.w_frameScriptParam[2] = z;
+                global::Debug.Log("getoffPos = " + position);
+                global::Debug.Log("getoffPosFP = " + position * 256f);
                 break;
             }
             case 29:
@@ -5542,9 +5462,13 @@ public static class ff9
 
     public static Boolean w_movementRoundCheck(ref Vector3 pos, Single rotation, Int32 type, Single speed, ref Int32 id, ref Int32 polyno)
     {
+        return ff9.w_movementRoundCheck(ref pos, rotation, type, speed, ref id, ref polyno, ff9.w_moveCHRCache[ff9.w_moveCHRStatus[ff9.w_moveActorPtr.originalActor.index].cache]);
+    }
+
+    private static Boolean w_movementRoundCheck(ref Vector3 pos, Single rotation, Int32 type, Single speed, ref Int32 id, ref Int32 polyno, ff9.s_moveCHRCache cache)
+    {
         int num = 0;
         ff9.s_moveCHRControl s_moveCHRControl = ff9.w_moveCHRControl[type];
-        ff9.s_moveCHRCache cache = ff9.w_moveCHRCache[(int)ff9.w_moveCHRStatus[(int)ff9.w_moveActorPtr.originalActor.index].cache];
         Vector3 vector = pos;
         vector.x += ff9.rsin(ff9.w_moveCHRControl_RotTrue + ff9.PsxRot(2048) + rotation) * speed;
         vector.z += ff9.rcos(ff9.w_moveCHRControl_RotTrue + ff9.PsxRot(2048) + rotation) * speed;
@@ -5606,6 +5530,11 @@ public static class ff9
 
     public static Boolean w_movementGetGetoff(ref Vector3 pos)
     {
+        return ff9.w_movementGetGetoff(ref pos, ff9.w_moveCHRCache[ff9.w_moveCHRStatus[ff9.w_moveActorPtr.originalActor.index].cache]);
+    }
+
+    private static Boolean w_movementGetGetoff(ref Vector3 pos, ff9.s_moveCHRCache cache)
+    {
         Single num = 1.953125f;
         Single[] array = new Single[2];
         Boolean flag = false;
@@ -5623,7 +5552,7 @@ public static class ff9
         switch (ff9.w_moveCHRControl_No)
         {
             case 7:
-                if (!ff9.w_movementRoundCheck(ref vector, 0f, 10, 0f, ref num2, ref num3))
+                if (!ff9.w_movementRoundCheck(ref vector, 0f, 10, 0f, ref num2, ref num3, cache))
                 {
                     return false;
                 }
@@ -5648,7 +5577,7 @@ public static class ff9
                 {
                     return false;
                 }
-                if (!ff9.w_movementRoundCheck(ref vector, 0f, 0, 0f, ref num2, ref num3))
+                if (!ff9.w_movementRoundCheck(ref vector, 0f, 0, 0f, ref num2, ref num3, cache))
                 {
                     return false;
                 }
@@ -5669,7 +5598,7 @@ public static class ff9
             }
             default:
             {
-                Boolean flag3 = ff9.w_movementRoundCheck(ref vector, 0f, 0, 0f, ref num2, ref num3);
+                Boolean flag3 = ff9.w_movementRoundCheck(ref vector, 0f, 0, 0f, ref num2, ref num3, cache);
                 Int32 num4 = ff9.UnityUnit(ff9.w_moveActorPtr.RealPosition.x);
                 Int32 num5 = ff9.UnityUnit(ff9.w_moveActorPtr.RealPosition.z);
                 Vector3 realPosition2 = ff9.w_moveActorPtr.RealPosition;
@@ -5726,7 +5655,7 @@ public static class ff9
                         }
                         Int32 fixedPoint = ff9.w_moveCHRControlPtr.radius * j / num13;
                         vector = ff9.w_moveActorPtr.pos;
-                        flag = ff9.w_movementRoundCheck(ref vector, array[i], 0, ff9.S(fixedPoint), ref num2, ref num3);
+                        flag = ff9.w_movementRoundCheck(ref vector, array[i], 0, ff9.S(fixedPoint), ref num2, ref num3, cache);
                         flag4 = (flag4 && flag);
                     }
                     flag = flag4;
@@ -5775,6 +5704,95 @@ public static class ff9
             }
         }
         return false;
+    }
+
+    private static Boolean w_resolveGetoffPosition(Vector3 position, out Int32 x, out Int32 y, out Int32 z)
+    {
+        x = ff9.UnityUnit(position.x);
+        y = ff9.UnityUnit(position.y);
+        z = ff9.UnityUnit(position.z);
+        ff9.world.GetUnityPositionOf_FixedPoint(ref x, ref y, ref z);
+        Int32 originX = x;
+        Int32 originZ = z;
+        WMPhysics.CastRayFromSky = true;
+        WMPhysics.IgnoreExceptions = true;
+        WMPhysics.UseInfiniteRaycast = true;
+        try
+        {
+            if (!ff9.w_hasGetoffSurface(x, y, z))
+            {
+                Boolean found = false;
+                for (Int32 offsetX = 20; offsetX < 200 && !found; offsetX += 20)
+                {
+                    for (Int32 offsetZ = 20; offsetZ < 200 && !found; offsetZ += 20)
+                    {
+                        found = ff9.w_tryGetoffOffset(originX + offsetX, originZ + offsetZ, y, ref x, ref z) ||
+                                ff9.w_tryGetoffOffset(originX - offsetX, originZ + offsetZ, y, ref x, ref z) ||
+                                ff9.w_tryGetoffOffset(originX + offsetX, originZ - offsetZ, y, ref x, ref z) ||
+                                ff9.w_tryGetoffOffset(originX - offsetX, originZ - offsetZ, y, ref x, ref z);
+                    }
+                }
+                if (!found)
+                    return false;
+            }
+            ff9.world.GetAbsolutePositionOf_FixedPoint(ref x, ref y, ref z);
+            return true;
+        }
+        finally
+        {
+            WMPhysics.CastRayFromSky = false;
+            WMPhysics.IgnoreExceptions = false;
+            WMPhysics.UseInfiniteRaycast = false;
+        }
+    }
+
+    private static Boolean w_tryGetoffOffset(Int32 candidateX, Int32 candidateZ, Int32 y, ref Int32 x, ref Int32 z)
+    {
+        if (!ff9.w_hasGetoffSurface(candidateX, y, candidateZ))
+            return false;
+        x = candidateX;
+        z = candidateZ;
+        return true;
+    }
+
+    private static Boolean w_hasGetoffSurface(Int32 x, Int32 y, Int32 z)
+    {
+        Vector3 position = new Vector3(x, y, z) * 0.00390625f;
+        return ff9.w_nwpHitBool(ref position, out _, out _, null, out _);
+    }
+
+    internal static Boolean w_movementCanLandAirship()
+    {
+        if ((ff9.w_moveCHRControl_No != 8 && ff9.w_moveCHRControl_No != 9) ||
+            ff9.world == null || ff9.w_moveActorPtr == null || ff9.w_moveActorPtr.originalActor == null)
+            return false;
+
+        ff9.s_moveCHRCache nativeCache = ff9.w_moveCHRCache[ff9.w_moveCHRStatus[ff9.w_moveActorPtr.originalActor.index].cache];
+        ff9.s_moveCHRCache preview = new ff9.s_moveCHRCache
+        {
+            Number = nativeCache.Number,
+            OnObject = (Byte[])nativeCache.OnObject.Clone(),
+            TriangleIndices = (Int32[])nativeCache.TriangleIndices.Clone(),
+            WalkMeshIndices = (Int32[])nativeCache.WalkMeshIndices.Clone(),
+            Blocks = (WMBlock[])nativeCache.Blocks.Clone()
+        };
+        Boolean blockTest = ff9.w_nwbTEST;
+        Boolean castFromSky = WMPhysics.CastRayFromSky;
+        Boolean ignoreExceptions = WMPhysics.IgnoreExceptions;
+        Boolean infiniteRaycast = WMPhysics.UseInfiniteRaycast;
+        try
+        {
+            Vector3 position = Vector3.zero;
+            return ff9.w_movementGetGetoff(ref position, preview) &&
+                ff9.w_resolveGetoffPosition(position, out _, out _, out _);
+        }
+        finally
+        {
+            ff9.w_nwbTEST = blockTest;
+            WMPhysics.CastRayFromSky = castFromSky;
+            WMPhysics.IgnoreExceptions = ignoreExceptions;
+            WMPhysics.UseInfiniteRaycast = infiniteRaycast;
+        }
     }
 
     public static Boolean w_movementCheckTopographID(UInt32[] check, Int32 id)

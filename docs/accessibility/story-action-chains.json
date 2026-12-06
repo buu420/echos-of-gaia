@@ -65551,6 +65551,157 @@
       "information": "Use the Active Time Event control when the prompt appears. The game presents Team and then Recovery."
     },
     {
+      "id": "lindblum-return-reviewed-reach-conference-room",
+      "floor": 10010,
+      "ceiling": 10050,
+      "milestone": 10030,
+      "field": 2169,
+      "uids": [],
+      "action": "Go to the Conference Room for Hilda's briefing.",
+      "goal": "Lindblum Castle",
+      "scope": [
+        2151,
+        2161,
+        2162,
+        2163,
+        2164,
+        2167,
+        2168,
+        2170
+      ],
+      "rooms": [
+        {
+          "field": 2151,
+          "directorHash": "89a247c68d82ed3c04ebd287092294b8f30f51c45fb97cc53600adb9d451ee48"
+        },
+        {
+          "field": 2161,
+          "directorHash": "18d5ff8057805c6dca2b257427e5bbfad25466dc7f52918668ef6098315b602f"
+        },
+        {
+          "field": 2162,
+          "directorHash": "0022798fe282b6f3a3fdc7d18cc03ae219bfd8cc38015e718b3a25d05cb17c00"
+        },
+        {
+          "field": 2163,
+          "directorHash": "e45577e78d560777ea571362f28bc8c69d1a0294c97b6f88050f6d51bf3d75c3"
+        },
+        {
+          "field": 2164,
+          "directorHash": "abeacc323d0f026cd432b0d6e1899c8c844414c3d1c1c34d59a3e86c013f405f"
+        },
+        {
+          "field": 2167,
+          "directorHash": "5fb455e94a9b257fdb03b9e33f8cc465009a75ba523401edd8e8129b63a9f09b"
+        },
+        {
+          "field": 2168,
+          "directorHash": "88418bcf34f9c2bfc9359fff8d1daed0ed2cbfde731937041bfb3917406e770a"
+        },
+        {
+          "field": 2169,
+          "directorHash": "dfb80996ff2aea0c13914a1bed4185cd64061869fbff519267571073dbb3c9c6"
+        },
+        {
+          "field": 2170,
+          "directorHash": "fe2b349b5a3deafac4ee8f371a9a60591bfa90778253dba7913f59daf2612c24"
+        }
+      ],
+      "guards": [],
+      "links": [
+        {
+          "from": 2151,
+          "to": 2168,
+          "sid": 4,
+          "uid": 4,
+          "tag": 2,
+          "offset": 261,
+          "hash": "ec2b636756de60f70331012f35c543ca2a1638c715ff8584ff68d5078bc04301",
+          "guards": []
+        },
+        {
+          "from": 2151,
+          "to": 2168,
+          "sid": 4,
+          "uid": 4,
+          "tag": 2,
+          "offset": 704,
+          "hash": "ec2b636756de60f70331012f35c543ca2a1638c715ff8584ff68d5078bc04301",
+          "guards": []
+        },
+        {
+          "from": 2161,
+          "to": 2162,
+          "sid": 7,
+          "uid": 7,
+          "tag": 2,
+          "offset": 319,
+          "hash": "7164bf0a23fde779b5eb1266487bb335c49920c6e9860d29e4a713770ee784fb",
+          "guards": []
+        },
+        {
+          "from": 2162,
+          "to": 2163,
+          "sid": 8,
+          "uid": 8,
+          "tag": 2,
+          "offset": 191,
+          "hash": "8019a5d20ce57aacfd9864971748de5c5aba94fd786f5b54369e6461b5676cb2",
+          "guards": []
+        },
+        {
+          "from": 2163,
+          "to": 2151,
+          "sid": 10,
+          "uid": 10,
+          "tag": 2,
+          "offset": 272,
+          "hash": "9aeb4cec0723b00d6d777b31adf6750b456093380b907dcabd727ddb2bd32300",
+          "guards": []
+        },
+        {
+          "from": 2164,
+          "to": 2163,
+          "sid": 8,
+          "uid": 8,
+          "tag": 2,
+          "offset": 240,
+          "hash": "2f9216abab4e011519aa1e32c5fa6b24f1a2db5547269a17a26f82a65ba0199e",
+          "guards": []
+        },
+        {
+          "from": 2168,
+          "to": 2170,
+          "sid": 4,
+          "uid": 4,
+          "tag": 2,
+          "offset": 191,
+          "hash": "c164ccf783de647b482e99cd9f016ffa771907e0a6aa0953ba79567f77de120e",
+          "guards": []
+        },
+        {
+          "from": 2167,
+          "to": 2168,
+          "sid": 9,
+          "uid": 9,
+          "tag": 2,
+          "offset": 240,
+          "hash": "d0a3a627ec2804b7d969006600869a8fa068c29bdd444af46f72c46fefd182e3",
+          "guards": []
+        },
+        {
+          "from": 2170,
+          "to": 2169,
+          "sid": 6,
+          "uid": 6,
+          "tag": 2,
+          "offset": 203,
+          "hash": "a3fa8d1959dc5d1f12abaa090f69d2726dbce3f57cc0e36a87f0f598e50ce816",
+          "guards": []
+        }
+      ]
+    },
+    {
       "id": "lindblum-return-reviewed-ate-2169",
       "floor": 10010,
       "ceiling": 10050,
