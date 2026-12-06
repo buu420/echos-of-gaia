@@ -1,4 +1,4 @@
-Echos of Gaia 0.1.43 beta
+Echos of Gaia 0.1.44 beta
 Final Fantasy IX accessibility mod by buu420
 
 Supported: 64-bit Windows 10/11, Windows Steam FFIX app 377840 build 5378074.
@@ -31,6 +31,11 @@ materials. Speech reads the current choice and the weights on the scale.
 After Cid's minigames, follow Story across the Stairwell balcony to the
 Library. Start auto-walk for each step and press the game's Confirm at a
 candle prompt. Story updates as the candles open the shelf passages.
+
+If you are already in the Library or Shadow Chamber, continue from your
+save. The Objects tab reads whether the listed candles are lit. Story
+tells you which candle to light or put out and which doorway to use,
+including the route back to the final candle if you reached the altar early.
 
 In Oeilvert, follow Story to reach the upper orb, lower projection, four
 lights in order and the bridge. Press Confirm at the interaction prompt.
@@ -249,7 +254,7 @@ includes the return to the Evil Forest trail.
 
 Source, current releases, prerequisite links and reports:
 https://github.com/buu420/echos-of-gaia
-https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.43
+https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.44
 
 Based on BlindGuyNW/Memoria and Albeoris/Memoria. The code retains the MIT
 license; dependency and supplied sound notices remain separate. Final Fantasy
