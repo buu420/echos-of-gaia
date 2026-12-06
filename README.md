@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.44 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.44)**
+**[Download 0.1.45 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.45)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,12 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.45 adds airship landings for Daguerreo and Ipsen's Castle. Towns lists
+Daguerreo's landing on Sacrobless Island before your first visit. Press the
+game's Cancel when landing is ready, then choose Daguerreo again on foot.
+Story also guides you through the upper-level lift to Lindblum Castle's
+Conference Room for Hilda's briefing.
 
 0.1.44 fixes the Desert Palace candle loop. Story checks which candles
 are lit and which passages are open. It guides you between the Library,
