@@ -67,6 +67,32 @@
   "unresolvedPolicy": "Unseen, ambiguous or unsupported entrances remain diagnostic candidates. Destination labels are never derived from scripts.",
   "surfaceReviewed": [
     {
+      "sceneKey": "field:2502:FBG_N43_IPSN_MAP741_IP_EN1_0",
+      "scriptId": 3,
+      "camera": 0,
+      "sourceFingerprint": "1787f706f35246310974a0a021ca8287467c6d8e9cadfe6e0f2f034faaf7c8eb",
+      "backgroundFingerprint": "249fcc0497f2c5f51cf162ed3b4df70d14ec00b74544765f2fe923eacfa8f654",
+      "walkmeshFingerprint": "9998b9263ef7b3f94321a5f08c1bbaa6f504d5ce8cad5eac272f6729c1a82050",
+      "visibleCue": "Rendered approach to the castle front doors",
+      "review": "The native walk-out starts beyond the foreground edge. The rendered approach connects directly to the stock exit region on the ground floor.",
+      "triggerPolygon": [[-102, -5954], [-642, -5954], [-612, -5024], [0, -5024]],
+      "visibleApproach": [-320, 0, -4750],
+      "overlayIds": [18, 24]
+    },
+    {
+      "sceneKey": "field:2502:FBG_N43_IPSN_MAP741_IP_EN1_0",
+      "scriptId": 4,
+      "camera": 0,
+      "sourceFingerprint": "7529653b7f9296bbda9facad1626dfbe3b86e982106d8adb00d3c44b4d12cf20",
+      "backgroundFingerprint": "249fcc0497f2c5f51cf162ed3b4df70d14ec00b74544765f2fe923eacfa8f654",
+      "walkmeshFingerprint": "9998b9263ef7b3f94321a5f08c1bbaa6f504d5ce8cad5eac272f6729c1a82050",
+      "visibleCue": "Rendered approach to the castle front doors",
+      "review": "The native walk-out starts beyond the foreground edge. The rendered approach connects directly to the stock exit region on the ground floor.",
+      "triggerPolygon": [[164, -6153], [644, -6153], [623, -5035], [0, -5035]],
+      "visibleApproach": [320, 0, -4750],
+      "overlayIds": [18, 24]
+    },
+    {
       "sceneKey": "field:1214:FBG_N02_ALXC_MAP041A_AC_H2F_1",
       "scriptId": 6,
       "camera": 1,

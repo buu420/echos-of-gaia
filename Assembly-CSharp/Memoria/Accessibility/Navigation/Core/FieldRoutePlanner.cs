@@ -118,6 +118,8 @@ namespace Memoria.Accessibility.Navigation
                     FossilRooWalkways.IntermediateRadius(context, target, geometry, route));
                 route.FieldIntermediateArrivalRadius = Math.Max(route.FieldIntermediateArrivalRadius,
                     PalaceDoorways.IntermediateRadius(context.LogicalMapKey, geometry, route));
+                route.FieldIntermediateArrivalRadius = Math.Max(route.FieldIntermediateArrivalRadius,
+                    IpsenCastleWalkways.IntermediateRadius(context.LogicalMapKey, geometry, route));
                 // Wall forces offset the intermediate bends in these Treno passages.
                 // The final threshold and the live controller's body radius stay exact.
                 if (geometry.Radius == 120 && target.PhysicalIdentity.Kind == TargetKind.FieldExit)

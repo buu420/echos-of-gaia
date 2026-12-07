@@ -67,6 +67,14 @@ namespace Memoria.Accessibility.Navigation
                 // The owned follower can stop before the exact point. A walk-in
                 // is only reached when the stopping circle is inside its region.
                 float arrivalMargin = FieldAnalogMovement.ArrivalRadius(geometry.Radius, 1) + 0.5f;
+                NavigationPoint? walkOut = null;
+                if (path == StoryRegionTrigger.Walk && FieldExitEvidence.HasTrailReview(context.LogicalMapKey, quad.sid) &&
+                    field.scene?.ebgBin != null && FieldExitEvidence.TrySurface(context.LogicalMapKey, quad.sid, field.camIdx,
+                        Fingerprint(quad.ebData), Fingerprint(field.scene.ebgBin), CurrentBgiHash(field), surface.Region, out var review) &&
+                    review.VisibleApproach is NavigationPoint anchor &&
+                    ReviewedTrailPresented(field, anchor, review.OverlayIds, ReadAreaPanorama(field)))
+                    walkOut = anchor;
+
                 var safe=FieldStoryRegionApproaches.Read(true,true,surface.Approaches,
                     p => {
                         var talk = engine.NavigationTalkQuadAt(p.X, p.Z);
@@ -74,7 +82,8 @@ namespace Memoria.Accessibility.Navigation
                         return FieldStoryRegionApproaches.Selects(path, talk, push, quad) && (!requirePrompt && !oeilvertConfirm || push == quad);
                     },
                     p => (!needsInterior || FieldRegionApproaches.CanStopInside(surface.Region,p,arrivalMargin)) &&
-                        (!requirePrompt || Array.IndexOf(reviewedPrompt.Support, mesh.At(p)?.Id ?? -1) >= 0) && StorySurfacePresented(field,p),
+                        (!requirePrompt || Array.IndexOf(reviewedPrompt.Support, mesh.At(p)?.Id ?? -1) >= 0) &&
+                        (StorySurfacePresented(field,p) || walkOut.HasValue && mesh.IsSegmentClear(walkOut.Value,p)),
                     requirePrompt || oeilvertConfirm || oeilvertProjection || IsMountainPathUpperTrail(context, quad)
                         ? surface.Region[0]
                         : IifaTreeSpiral.StoryApproachOrigin(context, mesh, quad.uid));

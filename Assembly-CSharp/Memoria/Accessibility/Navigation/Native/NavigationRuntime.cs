@@ -114,6 +114,7 @@ namespace Memoria.Accessibility.Navigation
                 foreach(var announcement in _announcer.Format(update,Configuration.Accessibility.NavigationIntervalMilliseconds,new SpeechState{NowMilliseconds=Time.realtimeSinceStartup*1000,DialogueActive=!context.CanInspect && !context.CanControl,Busy=facade.IsSpeaking(),NarrationActive=Memoria.Accessibility.AudioDescriptions.NativeAudioDescriptions.NarrationPlaying,LastAnnouncement=facade.LastAnnouncement})) {
                     _announcer.Acknowledge(announcement,facade.TrySpeak(announcement.Text,announcement.Interrupt));
                 }
+                NativeIpsenLadderCue.Tick(context, facade);
                 AnnounceForestEscape(context, catalog, facade);
                 _error=null;
             }catch(Exception exception) {

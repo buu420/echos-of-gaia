@@ -180,6 +180,8 @@ namespace Memoria.Accessibility.Navigation
             BurmeciaStatuePassage.ReviewGeometry(context.LogicalMapKey, result);
             if (map == 2217 || map == 2220 || map == 2221 || map == 2222)
                 PalaceDoorways.ReviewGeometry(map, NativeFieldTargets.CurrentBgiHash(field), result);
+            if (IpsenCastleWalkways.HasReviewedWalkway(context.LogicalMapKey))
+                IpsenCastleWalkways.ReviewGeometry(NativeFieldTargets.CurrentBgiHash(field), result);
             // Projection camera is presentation state, not movement geometry.
             result.Fingerprint = FieldNativeGeometryContract.Fingerprint(context.LogicalMapKey, result);
             _geometryMap = context.LogicalMapKey;

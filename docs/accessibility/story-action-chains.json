@@ -4827,6 +4827,296 @@
       }
     },
     {
+      "id": "ipsen-reviewed-after-boss-upper-ladder-down",
+      "field": 2507,
+      "sid": 6,
+      "uid": 6,
+      "hash": "495e3d034ba3bbe3f5c4a2993ca8139e8ba04918f704d86250c47dcfc422ba25",
+      "kind": "region-confirm",
+      "source": "reviewed-prefix",
+      "priority": 0,
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "action": "Press Confirm at the ladder and hold Down into the first stairwell. Press Confirm at the ladder prompt there to get off",
+      "label": "Ladder down to the first stairwell",
+      "guards": [],
+      "completion": [],
+      "effects": [
+        {
+          "sid": 6,
+          "uid": 6,
+          "tag": 3,
+          "offset": 42,
+          "hash": "495e3d034ba3bbe3f5c4a2993ca8139e8ba04918f704d86250c47dcfc422ba25",
+          "proof": "reached"
+        }
+      ],
+      "evidence": {
+        "nativeRequest": 95,
+        "playerTags": [
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-first-ladder-up",
+      "field": 2506,
+      "sid": 3,
+      "uid": 3,
+      "hash": "5eb697e6505fb1d0d851ccce36598b262881afb175b68bb3b47287e17bf5ee46",
+      "kind": "region-confirm",
+      "source": "reviewed-prefix",
+      "priority": 0,
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "action": "Press Confirm at the ladder and hold Up to the first get-off prompt. Press Confirm and choose Yes to reach the hall exit",
+      "label": "Ladder up to the hall exit",
+      "guards": [],
+      "completion": [],
+      "effects": [
+        {
+          "sid": 3,
+          "uid": 3,
+          "tag": 3,
+          "offset": 54,
+          "hash": "5eb697e6505fb1d0d851ccce36598b262881afb175b68bb3b47287e17bf5ee46",
+          "proof": "reached"
+        }
+      ],
+      "evidence": {
+        "nativeRequest": 95,
+        "playerTags": [
+          18
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-first-ladder-down",
+      "field": 2506,
+      "sid": 4,
+      "uid": 4,
+      "hash": "f7e52387d7b258bedb4c0feecf7edea08d135a43d765d4275ad1dfe42c5855b5",
+      "kind": "region-confirm",
+      "source": "reviewed-prefix",
+      "priority": 0,
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "action": "Press Confirm at the ladder and hold Down to the first get-off prompt. Press Confirm and choose Yes to reach the hall exit",
+      "label": "Ladder down to the hall exit",
+      "guards": [],
+      "completion": [],
+      "effects": [
+        {
+          "sid": 4,
+          "uid": 4,
+          "tag": 3,
+          "offset": 54,
+          "hash": "f7e52387d7b258bedb4c0feecf7edea08d135a43d765d4275ad1dfe42c5855b5",
+          "proof": "reached"
+        }
+      ],
+      "evidence": {
+        "nativeRequest": 95,
+        "playerTags": [
+          19
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-balcony-down",
+      "field": 2505,
+      "sid": 4,
+      "uid": 4,
+      "hash": "225eb90aadcda1f0d363e874d64db3b008a7ef98b7992bb47847014a57334bb5",
+      "kind": "region-confirm",
+      "source": "reviewed-prefix",
+      "priority": 0,
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "action": "Press Confirm at the balcony ladder and hold Down to the bottom",
+      "label": "Ladder to the floor below the balcony",
+      "guards": [],
+      "completion": [],
+      "effects": [
+        {
+          "sid": 4,
+          "uid": 4,
+          "tag": 3,
+          "offset": 42,
+          "hash": "225eb90aadcda1f0d363e874d64db3b008a7ef98b7992bb47847014a57334bb5",
+          "proof": "reached"
+        }
+      ],
+      "evidence": {
+        "nativeRequest": 83,
+        "playerTag": 17,
+        "landingHeight": 2517
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-pole-up",
+      "field": 2505,
+      "sid": 2,
+      "uid": 2,
+      "hash": "1765cc7ee03bebce34d6d1c22f4907fe789d7c85776d023c6d6174c69a9b7924",
+      "kind": "region-confirm",
+      "source": "reviewed-prefix",
+      "priority": 0,
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "action": "Press Confirm at the pole and hold Up to return to Kumool's room",
+      "label": "Return pole to Kumool's room",
+      "guards": [],
+      "completion": [],
+      "effects": [
+        {
+          "sid": 2,
+          "uid": 2,
+          "tag": 3,
+          "offset": 54,
+          "hash": "1765cc7ee03bebce34d6d1c22f4907fe789d7c85776d023c6d6174c69a9b7924",
+          "proof": "reached"
+        }
+      ],
+      "evidence": {
+        "nativeRequest": 95,
+        "playerTag": 18,
+        "helperSid": 0,
+        "helperTag": 12,
+        "helperJump": 1341
+      }
+    },
+    {
+      "id": "ipsen-reviewed-leave-after-regrouping-door-3",
+      "field": 2502,
+      "sid": 3,
+      "uid": 3,
+      "hash": "1787f706f35246310974a0a021ca8287467c6d8e9cadfe6e0f2f034faaf7c8eb",
+      "kind": "region-walk",
+      "source": "reviewed-prefix",
+      "priority": 0,
+      "floor": 10550,
+      "ceiling": 10560,
+      "milestone": 10560,
+      "action": "Walk through the front doors to reach the party outside",
+      "label": "Castle front doors",
+      "guards": [],
+      "completion": [],
+      "effects": [
+        {
+          "sid": 3,
+          "uid": 3,
+          "tag": 2,
+          "offset": 54,
+          "hash": "1787f706f35246310974a0a021ca8287467c6d8e9cadfe6e0f2f034faaf7c8eb",
+          "proof": "reached"
+        }
+      ],
+      "evidence": {
+        "nativeExit": 458,
+        "destination": 2500
+      }
+    },
+    {
+      "id": "ipsen-reviewed-leave-after-regrouping-door-4",
+      "field": 2502,
+      "sid": 4,
+      "uid": 4,
+      "hash": "7529653b7f9296bbda9facad1626dfbe3b86e982106d8adb00d3c44b4d12cf20",
+      "kind": "region-walk",
+      "source": "reviewed-prefix",
+      "priority": 0,
+      "floor": 10550,
+      "ceiling": 10560,
+      "milestone": 10560,
+      "action": "Walk through the front doors to reach the party outside",
+      "label": "Castle front doors",
+      "guards": [],
+      "completion": [],
+      "effects": [
+        {
+          "sid": 4,
+          "uid": 4,
+          "tag": 2,
+          "offset": 54,
+          "hash": "7529653b7f9296bbda9facad1626dfbe3b86e982106d8adb00d3c44b4d12cf20",
+          "proof": "reached"
+        }
+      ],
+      "evidence": {
+        "nativeExit": 458,
+        "destination": 2500
+      }
+    },
+    {
+      "id": "ipsen-reviewed-leave-with-amarant-door-3",
+      "field": 2502,
+      "sid": 3,
+      "uid": 3,
+      "hash": "1787f706f35246310974a0a021ca8287467c6d8e9cadfe6e0f2f034faaf7c8eb",
+      "kind": "region-walk",
+      "source": "reviewed-prefix",
+      "priority": 0,
+      "floor": 10580,
+      "ceiling": 10590,
+      "milestone": 10590,
+      "action": "Walk through the front doors to take Amarant back to the party",
+      "label": "Castle front doors",
+      "guards": [],
+      "completion": [],
+      "effects": [
+        {
+          "sid": 3,
+          "uid": 3,
+          "tag": 2,
+          "offset": 147,
+          "hash": "1787f706f35246310974a0a021ca8287467c6d8e9cadfe6e0f2f034faaf7c8eb",
+          "proof": "reached"
+        }
+      ],
+      "evidence": {
+        "nativeExit": 458,
+        "destination": 2500
+      }
+    },
+    {
+      "id": "ipsen-reviewed-leave-with-amarant-door-4",
+      "field": 2502,
+      "sid": 4,
+      "uid": 4,
+      "hash": "7529653b7f9296bbda9facad1626dfbe3b86e982106d8adb00d3c44b4d12cf20",
+      "kind": "region-walk",
+      "source": "reviewed-prefix",
+      "priority": 0,
+      "floor": 10580,
+      "ceiling": 10590,
+      "milestone": 10590,
+      "action": "Walk through the front doors to take Amarant back to the party",
+      "label": "Castle front doors",
+      "guards": [],
+      "completion": [],
+      "effects": [
+        {
+          "sid": 4,
+          "uid": 4,
+          "tag": 2,
+          "offset": 147,
+          "hash": "7529653b7f9296bbda9facad1626dfbe3b86e982106d8adb00d3c44b4d12cf20",
+          "proof": "reached"
+        }
+      ],
+      "evidence": {
+        "nativeExit": 458,
+        "destination": 2500
+      }
+    },
+    {
       "id": "ipsen-reviewed-party-at-entrance",
       "field": 2500,
       "sid": 3,
@@ -30882,268 +31172,341 @@
       }
     },
     {
+      "id": "ipsen-reviewed-after-boss-mural-lift",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2508,
+      "uids": [],
+      "action": "Take the lift back from the mural room",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2508, "directorHash": "780592d21d8386142c5b0d77c235ac5974fa1df3c3a73470503269d4923205c2"},
+        {"field": 2510, "directorHash": "9dba9113a05fe065e67db62a31f6e6f3a2fcb2c02cb50e33e355a2a30e9c656c"}
+      ],
+      "guards": [],
+      "links": [
+        {"from": 2510, "to": 2508, "sid": 13, "uid": 13, "tag": 2, "offset": 224, "hash": "92e496d5d6cc90f572d1bcfa35d768d470a778de030d05cd1ebce4fd77c3c7fc", "guards": []}
+      ],
+      "scope": [2510]
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-fresco-passages",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2504,
+      "uids": [],
+      "action": "Use the opened fresco passage to return toward Kumool's room",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2502, "directorHash": "b2e696c90dde620a534d884794c9a49849c90b3248f9ee0f3bca60daf7602ff8"},
+        {"field": 2504, "directorHash": "bd593571a48b19e63af679d1e8f01da353d3e3235ccb0a0ee6303f2b1ea1bea1"},
+        {"field": 2508, "directorHash": "780592d21d8386142c5b0d77c235ac5974fa1df3c3a73470503269d4923205c2"}
+      ],
+      "guards": [
+        "e48e0d7d0100207f"
+      ],
+      "links": [
+        {"from": 2508, "to": 2502, "sid": 6, "uid": 6, "tag": 2, "offset": 191, "hash": "4725beadcd8b4b8cb28316811543e7c533dfab0f6b9257877a24eb542be384a5", "guards": []},
+        {"from": 2508, "to": 2502, "sid": 7, "uid": 7, "tag": 2, "offset": 191, "hash": "26045d5db1c0ca5ba385846337ab3e206f32b7f2d5fb7d8a20dbba167ee8a29c", "guards": []},
+        {"from": 2502, "to": 2504, "sid": 5, "uid": 5, "tag": 2, "offset": 203, "hash": "c932f7231f193890089df49f834deacdc25c65068e9ea381fa0f5336e9749842", "guards": []},
+        {"from": 2502, "to": 2504, "sid": 6, "uid": 6, "tag": 2, "offset": 224, "hash": "a8e98e5a5b7db09dfd25c5aa20fe2eabab873f00fc4e5690a0c3fd57178c348a", "guards": []}
+      ],
+      "scope": [2508]
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-lift-stairwell",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2507,
+      "uids": [],
+      "action": "Go back up the stairs to the upper stairwell",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2507, "directorHash": "a58c904cc40d8c0f87ead35494d44850669f8180be71d1ef511e3eef0a869e7e"},
+        {"field": 2508, "directorHash": "780592d21d8386142c5b0d77c235ac5974fa1df3c3a73470503269d4923205c2"}
+      ],
+      "guards": [],
+      "links": [
+        {"from": 2508, "to": 2507, "sid": 3, "uid": 3, "tag": 2, "offset": 191, "hash": "c3fd370cd7d51d562b808aca353b25b1b166e4d2e896e3f3538689a5236283fe", "guards": []}
+      ],
+      "scope": [2508]
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-side-lift-return",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2507,
+      "uids": [],
+      "action": "Return to the upper stairwell",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2507, "directorHash": "a58c904cc40d8c0f87ead35494d44850669f8180be71d1ef511e3eef0a869e7e"},
+        {"field": 2509, "directorHash": "db466ca7ee7a70692b0a03102de4c2ae603a8e6cd8ce2ca384a96401cccfd8c2"}
+      ],
+      "guards": [],
+      "links": [
+        {"from": 2509, "to": 2507, "sid": 2, "uid": 2, "tag": 2, "offset": 235, "hash": "18fe84895a84c0e428861b78858bc598ed7c70209c1e255a2882394f268b28b0", "guards": []}
+      ],
+      "scope": [2509]
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-upper-pole-door",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2504,
+      "uids": [],
+      "action": "Return through the doorway to Kumool's room",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2504, "directorHash": "bd593571a48b19e63af679d1e8f01da353d3e3235ccb0a0ee6303f2b1ea1bea1"},
+        {"field": 2507, "directorHash": "a58c904cc40d8c0f87ead35494d44850669f8180be71d1ef511e3eef0a869e7e"}
+      ],
+      "guards": [],
+      "links": [
+        {"from": 2507, "to": 2504, "sid": 2, "uid": 2, "tag": 2, "offset": 252, "hash": "059ca35eca9f1d63d0da3ceb568a77d305df4c099d4b6565d76cade9340b5ee0", "guards": []}
+      ],
+      "scope": [2507],
+      "local": {
+        "field": 2507,
+        "walkmesh": "d49d2f33990150656a444c4187e73e4672ee42c869342ea4882537fb6ae5ef87",
+        "triangles": [
+          100, 115, 170, 171, 172, 173
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-upper-pole-side-door",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2504,
+      "uids": [],
+      "action": "Return through the doorway to Kumool's room",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2504, "directorHash": "bd593571a48b19e63af679d1e8f01da353d3e3235ccb0a0ee6303f2b1ea1bea1"},
+        {"field": 2507, "directorHash": "a58c904cc40d8c0f87ead35494d44850669f8180be71d1ef511e3eef0a869e7e"}
+      ],
+      "guards": [],
+      "links": [
+        {"from": 2507, "to": 2504, "sid": 8, "uid": 8, "tag": 2, "offset": 240, "hash": "0bc4c3d032c043d90b7ebc8b67ab0a2bceea03f2a4d45424d188e16e13332271", "guards": []}
+      ],
+      "scope": [2507],
+      "local": {
+        "field": 2507,
+        "walkmesh": "d49d2f33990150656a444c4187e73e4672ee42c869342ea4882537fb6ae5ef87",
+        "triangles": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+          16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+          32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
+          48, 49, 50, 51, 52, 53, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137,
+          138, 139, 164, 165
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-first-stairwell-hall",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2503,
+      "uids": [],
+      "action": "Continue through the doorway to the Inverted Hall",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2503, "directorHash": "7a2c4a40a2844dde32c9677cf316ca8c2688acf6e5d3955ee59987f904ecb5d4"},
+        {"field": 2506, "directorHash": "b2fe49ade757dc43e2413af66a5fdf44cbb92303a80569b3eb0b305849632ebf"}
+      ],
+      "guards": [],
+      "links": [
+        {"from": 2506, "to": 2503, "sid": 5, "uid": 5, "tag": 2, "offset": 240, "hash": "0d852d45e9f3396f7d7a81ffff6cf6a2910651c346848d033f5ead8912e4be51", "guards": []}
+      ],
+      "scope": [2506],
+      "local": {
+        "field": 2506,
+        "walkmesh": "e2727b259fe62091a783431937e9ef5a56bd3337483f790b00b8b570d6c6f941",
+        "triangles": [
+          182, 183, 184, 185, 248, 249, 250, 251, 252, 253, 254, 255, 256, 257, 258, 259,
+          260, 261
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-inverted-hall",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2505,
+      "uids": [],
+      "action": "Cross the Inverted Hall to the pole room balcony",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2503, "directorHash": "7a2c4a40a2844dde32c9677cf316ca8c2688acf6e5d3955ee59987f904ecb5d4"},
+        {"field": 2505, "directorHash": "f7ed98cfb7d549ff2fa0ca47d8e9bbe418b272e9b169e0051667069440bd2c84"}
+      ],
+      "guards": [],
+      "links": [
+        {"from": 2503, "to": 2505, "sid": 1, "uid": 1, "tag": 2, "offset": 240, "hash": "9757bee4d9ba681dc78e62d854f5f5e0d2066ca49f8206a69550093208e9d7ad", "guards": []}
+      ],
+      "scope": [2503]
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-upper-ladder-down",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2507,
+      "uids": [6],
+      "action": "Press Confirm at the ladder and hold Down into the first stairwell. Press Confirm at the ladder prompt there to get off",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2507, "directorHash": "a58c904cc40d8c0f87ead35494d44850669f8180be71d1ef511e3eef0a869e7e"}
+      ],
+      "guards": [],
+      "links": [],
+      "scope": [2507],
+      "local": {
+        "field": 2507,
+        "walkmesh": "d49d2f33990150656a444c4187e73e4672ee42c869342ea4882537fb6ae5ef87",
+        "triangles": [
+          4, 5, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67,
+          68, 69, 70, 71, 72, 73, 74, 81, 82, 84, 85, 86, 87, 88, 89, 90,
+          91, 92, 93, 94, 96, 97, 98, 99, 101, 102, 103, 104, 105, 106, 107, 108,
+          109, 110, 111, 112, 113, 114, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125,
+          126, 127, 166, 167, 168, 169, 174, 175, 176, 177, 178
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-first-ladder-up",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2506,
+      "uids": [3],
+      "action": "Press Confirm at the ladder and hold Up to the first get-off prompt. Press Confirm and choose Yes to reach the hall exit",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2506, "directorHash": "b2fe49ade757dc43e2413af66a5fdf44cbb92303a80569b3eb0b305849632ebf"}
+      ],
+      "guards": [],
+      "links": [],
+      "scope": [2506],
+      "local": {
+        "field": 2506,
+        "walkmesh": "e2727b259fe62091a783431937e9ef5a56bd3337483f790b00b8b570d6c6f941",
+        "triangles": [
+          10, 44, 50, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 201,
+          202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 274, 275,
+          276, 277, 278, 284, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296,
+          297, 298
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-first-ladder-down",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2506,
+      "uids": [4],
+      "action": "Press Confirm at the ladder and hold Down to the first get-off prompt. Press Confirm and choose Yes to reach the hall exit",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2506, "directorHash": "b2fe49ade757dc43e2413af66a5fdf44cbb92303a80569b3eb0b305849632ebf"}
+      ],
+      "guards": [],
+      "links": [],
+      "scope": [2506],
+      "local": {
+        "field": 2506,
+        "walkmesh": "e2727b259fe62091a783431937e9ef5a56bd3337483f790b00b8b570d6c6f941",
+        "triangles": [
+          146, 147, 148, 149, 150, 151, 152, 153, 154, 279, 280, 281, 282, 283
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-balcony-down",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2505,
+      "uids": [4],
+      "action": "Press Confirm at the balcony ladder and hold Down to the bottom",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2505, "directorHash": "f7ed98cfb7d549ff2fa0ca47d8e9bbe418b272e9b169e0051667069440bd2c84"}
+      ],
+      "guards": [],
+      "links": [],
+      "scope": [2505],
+      "local": {
+        "field": 2505,
+        "walkmesh": "46f445c8fc219ec9f7dc7aea42d3a1a1663725d5293c139d29113066333fdc09",
+        "triangles": [
+          8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23,
+          24, 25, 26, 27, 28, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55,
+          56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 68, 70, 71, 72, 73,
+          74, 75, 76, 77, 78, 79, 80, 81, 82, 84, 85, 111, 147, 148, 197, 198,
+          213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-pole-up",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2505,
+      "uids": [2],
+      "action": "Press Confirm at the pole and hold Up to return to Kumool's room",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2505, "directorHash": "f7ed98cfb7d549ff2fa0ca47d8e9bbe418b272e9b169e0051667069440bd2c84"}
+      ],
+      "guards": [],
+      "links": [],
+      "scope": [2505],
+      "local": {
+        "field": 2505,
+        "walkmesh": "46f445c8fc219ec9f7dc7aea42d3a1a1663725d5293c139d29113066333fdc09",
+        "triangles": [
+          38, 39, 40, 69, 83, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 98,
+          99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 112, 113, 114, 115,
+          116, 117, 118, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133,
+          134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144, 145, 153, 154, 155, 156,
+          157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172,
+          173, 174, 175, 176, 179, 180, 181, 182, 183, 184, 187, 188, 189, 190, 191, 192,
+          193, 195, 200, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241,
+          242, 243, 244
+        ]
+      }
+    },
+    {
       "id": "ipsen-reviewed-after-boss-pole-room",
       "floor": 10540,
       "ceiling": 10550,
       "milestone": 10550,
       "field": 2504,
       "uids": [],
-      "action": "Return to the pole room to regroup after the battle",
+      "action": "Return to Kumool's room to regroup after the battle",
       "goal": "Ipsen's Castle",
       "rooms": [
-        {
-          "field": 2500,
-          "directorHash": "526c68c785b785ab7346cfa0574e1b00e1e0a707bb9bf86c6245b5729f132eaa"
-        },
-        {
-          "field": 2501,
-          "directorHash": "baa0cfd1cd7d3706b0a5dea52c41f583e9e0274404b8b1ce83a55d742c5c2fef"
-        },
-        {
-          "field": 2502,
-          "directorHash": "b2e696c90dde620a534d884794c9a49849c90b3248f9ee0f3bca60daf7602ff8"
-        },
-        {
-          "field": 2503,
-          "directorHash": "7a2c4a40a2844dde32c9677cf316ca8c2688acf6e5d3955ee59987f904ecb5d4"
-        },
-        {
-          "field": 2504,
-          "directorHash": "bd593571a48b19e63af679d1e8f01da353d3e3235ccb0a0ee6303f2b1ea1bea1"
-        },
-        {
-          "field": 2505,
-          "directorHash": "f7ed98cfb7d549ff2fa0ca47d8e9bbe418b272e9b169e0051667069440bd2c84"
-        },
-        {
-          "field": 2506,
-          "directorHash": "b2fe49ade757dc43e2413af66a5fdf44cbb92303a80569b3eb0b305849632ebf"
-        },
-        {
-          "field": 2507,
-          "directorHash": "a58c904cc40d8c0f87ead35494d44850669f8180be71d1ef511e3eef0a869e7e"
-        },
-        {
-          "field": 2508,
-          "directorHash": "780592d21d8386142c5b0d77c235ac5974fa1df3c3a73470503269d4923205c2"
-        },
-        {
-          "field": 2509,
-          "directorHash": "db466ca7ee7a70692b0a03102de4c2ae603a8e6cd8ce2ca384a96401cccfd8c2"
-        },
-        {
-          "field": 2510,
-          "directorHash": "9dba9113a05fe065e67db62a31f6e6f3a2fcb2c02cb50e33e355a2a30e9c656c"
-        }
+        {"field": 2502, "directorHash": "b2e696c90dde620a534d884794c9a49849c90b3248f9ee0f3bca60daf7602ff8"},
+        {"field": 2504, "directorHash": "bd593571a48b19e63af679d1e8f01da353d3e3235ccb0a0ee6303f2b1ea1bea1"}
       ],
       "guards": [],
       "links": [
-        {
-          "from": 2500,
-          "to": 2502,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 368,
-          "hash": "4ba67da7b95e31066433893fc1eaee13a96c4538f5d5c1330e477ef6d49834ae",
-          "guards": []
-        },
-        {
-          "from": 2501,
-          "to": 2502,
-          "sid": 1,
-          "uid": 1,
-          "tag": 2,
-          "offset": 240,
-          "hash": "ca36be10bf19cb9a232a179816bb9abef9751ea4c904adbdb6ffaf7543c21df9",
-          "guards": []
-        },
-        {
-          "from": 2502,
-          "to": 2504,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 203,
-          "hash": "c932f7231f193890089df49f834deacdc25c65068e9ea381fa0f5336e9749842",
-          "guards": []
-        },
-        {
-          "from": 2502,
-          "to": 2504,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 224,
-          "hash": "a8e98e5a5b7db09dfd25c5aa20fe2eabab873f00fc4e5690a0c3fd57178c348a",
-          "guards": []
-        },
-        {
-          "from": 2504,
-          "to": 2502,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 203,
-          "hash": "4faaba4133019d2c4f85de7bae99868de2f0ae6fb8c6fcba52492459c7bfe1b9",
-          "guards": []
-        },
-        {
-          "from": 2502,
-          "to": 2500,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 458,
-          "hash": "1787f706f35246310974a0a021ca8287467c6d8e9cadfe6e0f2f034faaf7c8eb",
-          "guards": []
-        },
-        {
-          "from": 2502,
-          "to": 2500,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 458,
-          "hash": "7529653b7f9296bbda9facad1626dfbe3b86e982106d8adb00d3c44b4d12cf20",
-          "guards": []
-        },
-        {
-          "from": 2502,
-          "to": 2501,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 618,
-          "hash": "1787f706f35246310974a0a021ca8287467c6d8e9cadfe6e0f2f034faaf7c8eb",
-          "guards": []
-        },
-        {
-          "from": 2502,
-          "to": 2501,
-          "sid": 4,
-          "uid": 4,
-          "tag": 2,
-          "offset": 618,
-          "hash": "7529653b7f9296bbda9facad1626dfbe3b86e982106d8adb00d3c44b4d12cf20",
-          "guards": []
-        },
-        {
-          "from": 2505,
-          "to": 2503,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 191,
-          "hash": "62ce23ed64c97f989645d1e5f58807dcc8e160c9592e05039b2ee67f783595a5",
-          "guards": []
-        },
-        {
-          "from": 2503,
-          "to": 2506,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 235,
-          "hash": "6b24d3f0102cb5587a094973ebbe11644e7d9141c0f858de8858ebb7294ca778",
-          "guards": []
-        },
-        {
-          "from": 2503,
-          "to": 2505,
-          "sid": 1,
-          "uid": 1,
-          "tag": 2,
-          "offset": 240,
-          "hash": "9757bee4d9ba681dc78e62d854f5f5e0d2066ca49f8206a69550093208e9d7ad",
-          "guards": []
-        },
-        {
-          "from": 2506,
-          "to": 2503,
-          "sid": 5,
-          "uid": 5,
-          "tag": 2,
-          "offset": 240,
-          "hash": "0d852d45e9f3396f7d7a81ffff6cf6a2910651c346848d033f5ead8912e4be51",
-          "guards": []
-        },
-        {
-          "from": 2507,
-          "to": 2504,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 252,
-          "hash": "059ca35eca9f1d63d0da3ceb568a77d305df4c099d4b6565d76cade9340b5ee0",
-          "guards": []
-        },
-        {
-          "from": 2507,
-          "to": 2504,
-          "sid": 8,
-          "uid": 8,
-          "tag": 2,
-          "offset": 240,
-          "hash": "0bc4c3d032c043d90b7ebc8b67ab0a2bceea03f2a4d45424d188e16e13332271",
-          "guards": []
-        },
-        {
-          "from": 2507,
-          "to": 2508,
-          "sid": 3,
-          "uid": 3,
-          "tag": 2,
-          "offset": 240,
-          "hash": "1d738d5ea73ceb06722537ee9984aea1e6f3977fb7a87be94f298e4a15ad8019",
-          "guards": []
-        },
-        {
-          "from": 2509,
-          "to": 2507,
-          "sid": 2,
-          "uid": 2,
-          "tag": 2,
-          "offset": 235,
-          "hash": "18fe84895a84c0e428861b78858bc598ed7c70209c1e255a2882394f268b28b0",
-          "guards": []
-        },
-        {
-          "from": 2508,
-          "to": 2502,
-          "sid": 6,
-          "uid": 6,
-          "tag": 2,
-          "offset": 191,
-          "hash": "4725beadcd8b4b8cb28316811543e7c533dfab0f6b9257877a24eb542be384a5",
-          "guards": []
-        },
-        {
-          "from": 2508,
-          "to": 2502,
-          "sid": 7,
-          "uid": 7,
-          "tag": 2,
-          "offset": 191,
-          "hash": "26045d5db1c0ca5ba385846337ab3e206f32b7f2d5fb7d8a20dbba167ee8a29c",
-          "guards": []
-        },
-        {
-          "from": 2510,
-          "to": 2508,
-          "sid": 13,
-          "uid": 13,
-          "tag": 2,
-          "offset": 224,
-          "hash": "92e496d5d6cc90f572d1bcfa35d768d470a778de030d05cd1ebce4fd77c3c7fc",
-          "guards": []
-        }
+        {"from": 2502, "to": 2504, "sid": 5, "uid": 5, "tag": 2, "offset": 203, "hash": "c932f7231f193890089df49f834deacdc25c65068e9ea381fa0f5336e9749842", "guards": []},
+        {"from": 2502, "to": 2504, "sid": 6, "uid": 6, "tag": 2, "offset": 224, "hash": "a8e98e5a5b7db09dfd25c5aa20fe2eabab873f00fc4e5690a0c3fd57178c348a", "guards": []}
       ],
-      "scope": [
-        2510,
-        2508,
-        2502
-      ]
+      "scope": [2502]
     },
     {
       "id": "ipsen-reviewed-after-trap-front-door",
@@ -31413,10 +31776,25 @@
           "guards": []
         }
       ],
-      "scope": [
-        2504,
-        2502
-      ]
+      "scope": [2504]
+    },
+    {
+      "id": "ipsen-reviewed-leave-after-regrouping",
+      "floor": 10550,
+      "ceiling": 10560,
+      "milestone": 10560,
+      "field": 2502,
+      "uids": [
+        3, 4
+      ],
+      "action": "Walk through the front doors to reach the party outside",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2502, "directorHash": "b2e696c90dde620a534d884794c9a49849c90b3248f9ee0f3bca60daf7602ff8"}
+      ],
+      "guards": [],
+      "links": [],
+      "scope": [2502]
     },
     {
       "id": "ipsen-reviewed-party-at-entrance",
@@ -34280,10 +34658,25 @@
           "guards": []
         }
       ],
-      "scope": [
-        2504,
-        2502
-      ]
+      "scope": [2504]
+    },
+    {
+      "id": "ipsen-reviewed-leave-with-amarant",
+      "floor": 10580,
+      "ceiling": 10590,
+      "milestone": 10590,
+      "field": 2502,
+      "uids": [
+        3, 4
+      ],
+      "action": "Walk through the front doors to take Amarant back to the party",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2502, "directorHash": "b2e696c90dde620a534d884794c9a49849c90b3248f9ee0f3bca60daf7602ff8"}
+      ],
+      "guards": [],
+      "links": [],
+      "scope": [2502]
     },
     {
       "id": "ipsen-reviewed-mirrors-scene",
