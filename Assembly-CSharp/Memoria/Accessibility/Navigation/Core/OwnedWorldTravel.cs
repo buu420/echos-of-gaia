@@ -4,7 +4,7 @@ namespace Memoria.Accessibility.Navigation
     public struct WorldSteeringCommand {public int LX,LY,Throttle;}
     public enum WorldOutcome {Moving,ApproachReached,Arrived,Interrupted,Unavailable,TargetMoved,ReadyToInteract}
     public sealed class WorldMovementOutcome {public WorldOutcome Outcome;public StopReason Reason;public string Evidence;}
-    public sealed class WorldMovementState {public float CameraDegrees,HeadingDegrees,ArrivalRadius=OwnedWorldTravel.GroundArrivalRadius;public int ControlType,PresentedInteractionUid=-1,AltitudeControl;public bool NativeAutopilotActive;public bool? ArrivalReady;}
+    public sealed class WorldMovementState {public float CameraDegrees,HeadingDegrees,ArrivalRadius=OwnedWorldTravel.GroundArrivalRadius;public int ControlType,PresentedInteractionUid=-1,AltitudeControl;public bool NativeAutopilotActive,RequireArrivalAction;public bool? ArrivalReady;}
     public interface IWorldMovementPort
     {
         bool StartTown(int nativeLocationId,long owner);void StopTown(long owner);
@@ -69,7 +69,13 @@ namespace Memoria.Accessibility.Navigation
             if(target.PhysicalIdentity.Kind==TargetKind.Vehicle && state.PresentedInteractionUid==target.PhysicalIdentity.NativeId)return Stop(WorldOutcome.ApproachReached,StopReason.Arrived,"Selected vehicle interaction is presented; use the ordinary game action to board");
             if(state.ArrivalReady==true)return Stop(WorldOutcome.ReadyToInteract,StopReason.Arrived,"The native action can be used at this position");
             float remaining=WorldCoordinates.Distance(context.Position,_route.ApproachPoint);
-            if(remaining<=state.ArrivalRadius && state.AltitudeControl==0) return Stop(_nativeTown?WorldOutcome.Arrived:WorldOutcome.ApproachReached,StopReason.Arrived,"Reachable approach reached; use the ordinary game action to enter, board or land");
+            if (remaining <= state.ArrivalRadius && state.AltitudeControl == 0)
+            {
+                if (state.RequireArrivalAction)
+                    return Stop(WorldOutcome.Unavailable, StopReason.TargetLost, "the native interaction prompt did not appear");
+                return Stop(_nativeTown ? WorldOutcome.Arrived : WorldOutcome.ApproachReached, StopReason.Arrived,
+                    "Reachable approach reached; use the ordinary game action to enter, board or land");
+            }
             if(_nativeTown) {
                 if(!state.NativeAutopilotActive)return Stop(WorldOutcome.Interrupted,StopReason.NativeClear,"Native town autopilot stopped before its destination");
                 return new WorldMovementOutcome{Outcome=WorldOutcome.Moving};

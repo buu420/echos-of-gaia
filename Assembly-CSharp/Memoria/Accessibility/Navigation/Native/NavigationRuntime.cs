@@ -198,6 +198,8 @@ namespace Memoria.Accessibility.Navigation
                     result.Outcome=GuidanceRouteValidation.Check(_route,_routeTarget,fresh,geometry==null?null:geometry.Fingerprint,geometry==null?1:geometry.Radius,false,segmentClear);
                 }else {
                     var geometry=NativeWorldGeometry.Read(context,fresh);
+                    if (NativeWorldShrines.IsApproach(fresh) && NativeWorldShrines.PromptReady(context, fresh))
+                        return new MovementObservation { Outcome = MovementOutcome.ReadyToInteract, Notice = NativeWorldShrines.EntryNotice };
                     if (NativeWorldLandings.ArrivalReady(context, fresh, geometry) == true)
                         return new MovementObservation { Outcome = MovementOutcome.ReadyToInteract, Notice = NativeWorldLandings.DisembarkNotice };
                     if (context.Transport.IsAirship && NativeWorldAirship.IsLandingDestination(fresh) &&
@@ -246,8 +248,13 @@ namespace Memoria.Accessibility.Navigation
                 if(context.LogicalMapKey.StartsWith("world:")) {
                     var outcome=NativeWorldMovement.ReadOutcome(context,fresh);result.Reason=outcome.Reason;result.Evidence=outcome.Evidence;
                     result.Outcome=outcome.Outcome==WorldOutcome.Moving?MovementOutcome.Moving:outcome.Outcome==WorldOutcome.TargetMoved?MovementOutcome.TargetMoved:outcome.Outcome==WorldOutcome.ReadyToInteract?MovementOutcome.ReadyToInteract:outcome.Outcome==WorldOutcome.ApproachReached || outcome.Outcome==WorldOutcome.Arrived?MovementOutcome.ApproachReached:outcome.Outcome==WorldOutcome.Interrupted?MovementOutcome.Interrupted:MovementOutcome.Unavailable;
-                    if (outcome.Outcome == WorldOutcome.ReadyToInteract && context.Transport.Kind == TransportKind.Boat)
-                        result.Notice = NativeWorldLandings.DisembarkNotice;
+                    if (outcome.Outcome == WorldOutcome.ReadyToInteract)
+                    {
+                        if (NativeWorldShrines.IsApproach(fresh))
+                            result.Notice = NativeWorldShrines.EntryNotice;
+                        else if (context.Transport.Kind == TransportKind.Boat)
+                            result.Notice = NativeWorldLandings.DisembarkNotice;
+                    }
                     if (context.Transport.IsAirship && NativeWorldAirship.IsLandingDestination(fresh))
                     {
                         if (outcome.Outcome == WorldOutcome.ReadyToInteract)

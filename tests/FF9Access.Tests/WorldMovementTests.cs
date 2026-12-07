@@ -46,6 +46,32 @@ namespace FF9Access.Tests
         }
         public static void HumanAxesMatchNativeCameraTransform() {var command=WorldSteering.For(Context(),new NavigationPoint(10,0,0),new WorldMovementState{CameraDegrees=0,ControlType=0});TestAssert.True(command.LX<0);TestAssert.Equal(0,command.Throttle);}
 
+        public static void ShrineFlightWaitsForTheNativeEntryPrompt()
+        {
+            var port = new Port();
+            var context = Context(TransportKind.HildaGarde, 9);
+            var target = Town();
+            target.Id = new TargetIdentity(TargetKind.WorldLocation, "world:0", 43);
+            target.NativeLocationId = -1;
+            port.State.RequireArrivalAction = true;
+            port.State.ArrivalReady = false;
+            var travel = new OwnedWorldTravel(port);
+
+            TestAssert.Equal(MovementStartResult.Started, travel.Start(context, target, Route(context, target), 2));
+            TestAssert.Equal(WorldOutcome.Moving, travel.Tick(context, target).Outcome);
+            context.Position = target.Position;
+            TestAssert.Equal(WorldOutcome.Unavailable, travel.Tick(context, target).Outcome);
+            TestAssert.Equal(0L, travel.Owner);
+
+            TestAssert.Equal(MovementStartResult.Started, travel.Start(context, target, Route(context, target), 3));
+            port.State.ArrivalReady = true;
+            TestAssert.Equal(WorldOutcome.ReadyToInteract, travel.Tick(context, target).Outcome);
+            TestAssert.Equal(0L, travel.Owner);
+            TestAssert.Equal(0, port.Starts);
+            TestAssert.Equal(0, port.Last.Throttle);
+            TestAssert.Equal(0x1234, port.EventBits);
+        }
+
         public static void PortalApproachAscendsAndStopsAtTheNativePromptWithoutConfirming()
         {
             var port = new Port();

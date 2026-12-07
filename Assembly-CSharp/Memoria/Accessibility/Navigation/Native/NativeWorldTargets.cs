@@ -29,9 +29,24 @@ namespace Memoria.Accessibility.Navigation
                     if ((position.vx | position.vy) == 0 || (position.tx | position.ty) == 0)
                         continue;
 
-                    int[] entrances = ground || sailing ? NativeWorldEntrances.OpenTags(id + 1) : null;
+                    var point = new NavigationPoint(ff9.S(position.tx), 0, ff9.S(position.ty));
+                    string label = WorldLabel(text, id);
                     bool marked = WMUIData.LocationAvailable(id);
-                    var landing = NativeWorldAirship.LandingApproach(id, marked, context, engine, geometry, WorldLabel(text, id));
+                    if (NativeWorldShrines.IsShrine(id))
+                    {
+                        var shrine = NativeWorldShrines.Approach(id, marked, context, engine, geometry, point, label);
+                        if (shrine != null)
+                        {
+                            result.Add(shrine);
+                            continue;
+                        }
+                        // Historical shrine pins are visible on the full chart.
+                        if (!context.WorldMapOpen || !marked)
+                            continue;
+                    }
+
+                    int[] entrances = ground || sailing ? NativeWorldEntrances.OpenTags(id + 1) : null;
+                    var landing = NativeWorldAirship.LandingApproach(id, marked, context, engine, geometry, label);
                     if (landing != null)
                     {
                         result.Add(landing);
@@ -47,8 +62,6 @@ namespace Memoria.Accessibility.Navigation
                     }
                     if (!marked && (entrances == null || entrances.Length == 0))
                         continue;
-                    var point = new NavigationPoint(ff9.S(position.tx), 0, ff9.S(position.ty));
-                    string label = WorldLabel(text, id);
                     if (string.IsNullOrEmpty(label))
                         continue;
                     result.Add(new WorldTargetObservation

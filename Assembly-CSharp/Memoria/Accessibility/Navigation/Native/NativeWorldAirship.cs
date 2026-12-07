@@ -97,12 +97,10 @@ namespace Memoria.Accessibility.Navigation
                 ff9.w_movementCanLandAirship();
         }
 
-        private static bool HasOriginalWorldDirector(EventEngine engine)
+        internal static bool HasOriginalWorldDirector(EventEngine engine)
         {
             if (engine == null || engine.gMode != 3)
                 return false;
-            // Tag 0xa02d offers the waterfall entrance when a foot actor
-            // reaches it. The chart's discovery flag is set separately.
             var director = engine.FindObjByUID(0);
             if (director?.ebData == null || director.sid != 0)
                 return false;

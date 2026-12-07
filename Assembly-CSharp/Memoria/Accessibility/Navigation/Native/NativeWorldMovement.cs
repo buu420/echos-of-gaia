@@ -31,8 +31,9 @@ namespace Memoria.Accessibility.Navigation
                 if(actor==null || actor.wmActor==null){ReleaseCurrent(StopReason.TargetLost);_outcome=new WorldMovementOutcome{Outcome=WorldOutcome.Unavailable,Reason=StopReason.TargetLost};return;}
                 var p=actor.wmActor.RealPosition;fresh=new NavigationTarget{Id=_target.Id,PhysicalId=_target.PhysicalId,Generation=context.Generation,Position=new NavigationPoint(p.x,p.y,p.z)};
             }
-            else if (_target.PhysicalIdentity.Kind == TargetKind.WorldLocation && _target.Evidence == VisibilityEvidence.NativeMarker &&
-                _target.NativeLocationId >= 0 && !WMUIData.LocationAvailable(_target.NativeLocationId))
+            else if ((NativeWorldShrines.IsApproach(_target) && !NativeWorldShrines.ApproachIsActive(context, _target)) ||
+                (_target.PhysicalIdentity.Kind == TargetKind.WorldLocation && _target.Evidence == VisibilityEvidence.NativeMarker &&
+                _target.NativeLocationId >= 0 && !WMUIData.LocationAvailable(_target.NativeLocationId)))
             {
                 ReleaseCurrent(StopReason.TargetLost);
                 _outcome = new WorldMovementOutcome { Outcome = WorldOutcome.Unavailable, Reason = StopReason.TargetLost };
@@ -124,6 +125,9 @@ namespace Memoria.Accessibility.Navigation
                 bool memoria = NativeWorldLandmarks.IsMemoria(target);
                 if (memoria)
                     readiness = NativeWorldLandmarks.MemoriaPrompt(context);
+                bool shrine = NativeWorldShrines.IsApproach(target);
+                if (shrine)
+                    readiness = NativeWorldShrines.PromptReady(context, target);
                 bool airshipLanding = context.Transport.IsAirship && NativeWorldAirship.IsLandingDestination(target);
                 float radius = airshipLanding ? NativeWorldAirship.ArrivalRadius(target) : OwnedWorldTravel.GroundArrivalRadius;
                 if (airshipLanding && WorldCoordinates.Distance(context.Position, target.Position) <= radius)
@@ -133,7 +137,7 @@ namespace Memoria.Accessibility.Navigation
                 return new WorldMovementState { CameraDegrees = ff9.w_cameraSysDataCamera.rotation, HeadingDegrees = ff9.w_moveActorPtr.rot[1],
                     ControlType = ff9.w_moveCHRControlPtr.type, ArrivalRadius = radius, ArrivalReady = readiness,
                     AltitudeControl = memoria && context.Position.Y < NativeWorldLandmarks.MemoriaFlightHeight ? -48 * (int)Configuration.AnalogControl.InvertedFlightY : 0,
-                    PresentedInteractionUid = EIcon.NavigationPresentedUid,
+                    RequireArrivalAction = shrine, PresentedInteractionUid = EIcon.NavigationPresentedUid,
                     NativeAutopilotActive = _autopilotOwner != 0 && ff9.w_moveAutoPilot != 0 && ff9.w_frameAutoid == _location && ff9.w_naviMapno == _map };
             }
         }

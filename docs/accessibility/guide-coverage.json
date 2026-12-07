@@ -605,7 +605,7 @@
   "sourceArtifacts": [
     {
       "path": "docs/accessibility/story-navigation.json",
-      "sha256": "183bba2078936dd1565bab84f9966bc5904a1f4fe3b3723b3b47c4dab73183a0"
+      "sha256": "be57291938d2d7f15672b677ee93d71e03fcb3d3a6631030da96edae6cdaf3aa"
     },
     {
       "path": "docs/accessibility/story-steps.json",
@@ -1029,15 +1029,15 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldTargets.cs",
-      "sha256": "96ecebc60211c6360136360b18e6d07c539a7931760e17c8e808356f29ff3412"
+      "sha256": "7c95e2846ee7e96143683b3bfb1058fbf9cd98e2533abe2b5be1a45479574959"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldMovement.cs",
-      "sha256": "d77ac06740c1b7fe0045f9314ffbfc526f476feec4c7185579891c7062b0e5ea"
+      "sha256": "0a46f71a04b7c2a3cc33fcd8816a0f701fa34412b33f826e96b5aa8633988a2b"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldAirship.cs",
-      "sha256": "615920d0a375a71fc121e1cbeeda2686d10fde6e6f4c08e9fc1f0b1210768fe1"
+      "sha256": "d805cc7d0fad4af64d6ec26d48a4437afd834450ac14e175537509800730faa3"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationContext.cs",
@@ -1281,7 +1281,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NavigationRuntime.cs",
-      "sha256": "8e597b16992b4da45cd64420da5c49f212672b4dff27e29ec1184606d6728dcc"
+      "sha256": "41834c75f554dd409ddb0c394af103e59325192347bc974c0a71beb08fdae3f4"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",
