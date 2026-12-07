@@ -67,6 +67,19 @@
   "unresolvedPolicy": "Unseen, ambiguous or unsupported entrances remain diagnostic candidates. Destination labels are never derived from scripts.",
   "surfaceReviewed": [
     {
+      "sceneKey": "field:2500:FBG_N43_IPSN_MAP740_IP_EXT_0",
+      "scriptId": 3,
+      "camera": 0,
+      "sourceFingerprint": "4792deeb8cec52028f11b4bd9ac8833d9adac810f8075e530ea5b40841b10227",
+      "backgroundFingerprint": "03924791f879505c601e7a1196fd088a8b8edc5527bfd5ac75a6533c337ec387",
+      "walkmeshFingerprint": "b7c22d3b733657e6a71a3da8c71d783a919d311508f7963b4841bb950237a74a",
+      "visibleCue": "Rendered path down from the castle",
+      "review": "The party walk-in is beyond the foreground at the bottom of the drawn ramp. The visible stone path connects to the native touch region.",
+      "triggerPolygon": [[-261, -12249], [236, -12218], [198, -11608], [-209, -11612]],
+      "visibleApproach": [-12, 1198, -10850],
+      "overlayIds": [4]
+    },
+    {
       "sceneKey": "field:2502:FBG_N43_IPSN_MAP741_IP_EN1_0",
       "scriptId": 3,
       "camera": 0,

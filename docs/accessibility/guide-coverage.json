@@ -617,7 +617,7 @@
     },
     {
       "path": "docs/accessibility/story-action-chains.json",
-      "sha256": "3104f2740189549ee1028f3a373ce8b17321feb795221c388193ae173c635cfb"
+      "sha256": "0cc7d603883c9411f1113a3264216f8543286e0dcce08b5d4221b42795cb2401"
     },
     {
       "path": "docs/accessibility/story-palace-actions.json",
@@ -641,7 +641,7 @@
     },
     {
       "path": "docs/accessibility/field-exit-evidence.json",
-      "sha256": "cbe4161dedff7cd1461fd1e8c32b581831e736f0f525f73b579648b03b30f4a7"
+      "sha256": "385500e4ef9203dc3f21fdb1ac340c56d0a5579c10ed8a981ae0be689c7219ee"
     },
     {
       "path": "tools/Export-FF9StorySteps.py",
@@ -1053,7 +1053,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "e004867619f962fd3463539c85725ebbd272d096a0a069c25a499761cab207fc"
+      "sha256": "618f93cc8eef6ef3d03006da31274b1a6e4ca1f83e0f6bb94b2c63d99571959c"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationInput.cs",
@@ -1177,7 +1177,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "e004867619f962fd3463539c85725ebbd272d096a0a069c25a499761cab207fc"
+      "sha256": "618f93cc8eef6ef3d03006da31274b1a6e4ca1f83e0f6bb94b2c63d99571959c"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/CleyraReturnRoutes.cs",

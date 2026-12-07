@@ -31191,31 +31191,6 @@
       "scope": [2510]
     },
     {
-      "id": "ipsen-reviewed-after-boss-fresco-passages",
-      "floor": 10540,
-      "ceiling": 10550,
-      "milestone": 10550,
-      "field": 2504,
-      "uids": [],
-      "action": "Use the opened fresco passage to return toward Kumool's room",
-      "goal": "Ipsen's Castle",
-      "rooms": [
-        {"field": 2502, "directorHash": "b2e696c90dde620a534d884794c9a49849c90b3248f9ee0f3bca60daf7602ff8"},
-        {"field": 2504, "directorHash": "bd593571a48b19e63af679d1e8f01da353d3e3235ccb0a0ee6303f2b1ea1bea1"},
-        {"field": 2508, "directorHash": "780592d21d8386142c5b0d77c235ac5974fa1df3c3a73470503269d4923205c2"}
-      ],
-      "guards": [
-        "e48e0d7d0100207f"
-      ],
-      "links": [
-        {"from": 2508, "to": 2502, "sid": 6, "uid": 6, "tag": 2, "offset": 191, "hash": "4725beadcd8b4b8cb28316811543e7c533dfab0f6b9257877a24eb542be384a5", "guards": []},
-        {"from": 2508, "to": 2502, "sid": 7, "uid": 7, "tag": 2, "offset": 191, "hash": "26045d5db1c0ca5ba385846337ab3e206f32b7f2d5fb7d8a20dbba167ee8a29c", "guards": []},
-        {"from": 2502, "to": 2504, "sid": 5, "uid": 5, "tag": 2, "offset": 203, "hash": "c932f7231f193890089df49f834deacdc25c65068e9ea381fa0f5336e9749842", "guards": []},
-        {"from": 2502, "to": 2504, "sid": 6, "uid": 6, "tag": 2, "offset": 224, "hash": "a8e98e5a5b7db09dfd25c5aa20fe2eabab873f00fc4e5690a0c3fd57178c348a", "guards": []}
-      ],
-      "scope": [2508]
-    },
-    {
       "id": "ipsen-reviewed-after-boss-lift-stairwell",
       "floor": 10540,
       "ceiling": 10550,
@@ -31485,6 +31460,35 @@
           173, 174, 175, 176, 179, 180, 181, 182, 183, 184, 187, 188, 189, 190, 191, 192,
           193, 195, 200, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241,
           242, 243, 244
+        ]
+      }
+    },
+    {
+      "id": "ipsen-reviewed-after-boss-fresco-landing",
+      "floor": 10540,
+      "ceiling": 10550,
+      "milestone": 10550,
+      "field": 2508,
+      "uids": [],
+      "action": "Return to the lift room from this upper landing to take the stairwell route",
+      "goal": "Ipsen's Castle",
+      "rooms": [
+        {"field": 2502, "directorHash": "b2e696c90dde620a534d884794c9a49849c90b3248f9ee0f3bca60daf7602ff8"},
+        {"field": 2508, "directorHash": "780592d21d8386142c5b0d77c235ac5974fa1df3c3a73470503269d4923205c2"}
+      ],
+      "guards": [],
+      "links": [
+        {"from": 2502, "to": 2508, "sid": 7, "uid": 7, "tag": 2, "offset": 215, "hash": "cdfa977c95ef88da586328449cc900ecc7ffc31e6b8a93c0f4e0ec5847cde273", "guards": []},
+        {"from": 2502, "to": 2508, "sid": 8, "uid": 8, "tag": 2, "offset": 215, "hash": "bc67df2cf5cdaf8dfc8ddab5a59fdd92a6b3864298d871b2ac7ebbd540ca076f", "guards": []}
+      ],
+      "scope": [2502],
+      "local": {
+        "field": 2502,
+        "walkmesh": "9998b9263ef7b3f94321a5f08c1bbaa6f504d5ce8cad5eac272f6729c1a82050",
+        "triangles": [
+          65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 81, 82, 83, 90, 91,
+          102, 103, 105, 108, 109, 111, 120, 122, 123, 124, 176, 177, 178, 179, 180, 181,
+          182, 183
         ]
       }
     },
