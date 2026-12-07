@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.46 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.46)**
+**[Download 0.1.47 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.47)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,10 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.47 adds the active elemental shrine to Story and Towns aboard the
+Hilda Garde III. Follow Water, Fire, Wind, then Earth. Automatic travel
+stops at the shrine entrance prompt. Press the game's Cancel to enter.
 
 0.1.46 fixes the return through Ipsen's Castle after Taharka. Story guides you
 to the ladder on your landing, gives the climb direction, and cues the game's
