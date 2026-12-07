@@ -45,6 +45,7 @@ internal static partial class Program
 
             CheckBlueNarcissTargets();
             CheckAirshipLandings();
+            CheckShrineTarget();
             return 0;
         }
         catch (Exception error)
@@ -110,5 +111,54 @@ internal static partial class Program
         Require(NativeWorldTargets.Read(context, geometry).Count == 0,
             "An altered world director inherited the reviewed stock plateau.");
         Console.WriteLine("PASS Daguerreo and Ipsen airship landing approaches and native landing gates");
+    }
+
+    private static void CheckShrineTarget()
+    {
+        var engine = EventEngine.Instance;
+        engine.Scripts[0] = new Obj { sid = 0, ebData = System.Text.Encoding.ASCII.GetBytes(
+            "a7d53a94f33464e52ce694eb81ee761d841d35cd9445625ecd8c2002acc99756") };
+        engine.Scripts[1] = new Obj { sid = 1, ebData = System.Text.Encoding.ASCII.GetBytes(
+            "7eb8db7c567fc52530ae5cee107c735ed0b167b7f650a52789b5155a95ec5ca0") };
+        FF9StateSystem.Common.FF9.wldMapNo = 9007;
+        FF9StateSystem.EventState.gEventGlobal[190] = 8;
+        WMUIData.ActiveMapNo = 1;
+        WMUIData.Marked = false;
+        ff9.w_naviLocationPos[1, 43] = new ff9.navipos { vx = 35, vy = 95, tx = 57147, ty = -155460 };
+        var context = new NavigationContext
+        {
+            LogicalMapKey = "world:1", Generation = 10, StoryProgress = 10600, CanControl = true, CanInspect = true,
+            Transport = new TransportIdentity(TransportKind.HildaGarde, 9, 9)
+        };
+        var water = new WorldSurface
+        {
+            Id = 1, BlockId = 219, TerrainId = 0x40ee, NormalY = 1,
+            Vertices = new[] { new NavigationPoint(221, -2, -605), new NavigationPoint(229, -2, -605),
+                new NavigationPoint(221, -2, -610) }
+        };
+        var geometry = new WorldGeometrySnapshot(context.Generation, "shrine trigger terrain", new[] { water },
+            new TransportRules { Flying = true, ControlMode = 8, ControlType = 2 }, true);
+
+        var observations = NativeWorldTargets.Read(context, geometry);
+        var target = new WorldTargetCatalog().Build(context, observations, null).Targets.Single();
+        Require(target.Label == "Water Shrine" && target.NativeLocationId == -1,
+            "The active undiscovered shrine must be an airship interaction approach.");
+
+        ff9.m_moveActorID = water.TerrainId;
+        context.Position = target.Position;
+        engine.Map[28] = 100;
+        Require(!NativeWorldShrines.PromptReady(context, target), "Arrival was reported before the native prompt.");
+        engine.Map[28] = 44;
+        Require(NativeWorldShrines.PromptReady(context, target), "The native Water Shrine prompt was missed.");
+
+        context.StoryProgress = 10620;
+        WMUIData.Marked = true;
+        Require(!NativeWorldShrines.PromptReady(context, target) &&
+            !NativeWorldTargets.Read(context, geometry).Any(row => row.Id.NativeId == 43),
+            "The completed shrine leaked into the current flight targets.");
+        context.WorldMapOpen = true;
+        Require(NativeWorldTargets.Read(context, geometry).Any(row => row.Id.NativeId == 43 && row.Marked),
+            "The historical pin disappeared from the full chart.");
+        Console.WriteLine("PASS unvisited shrine flight, native prompt, and completed shrine chart pin");
     }
 }

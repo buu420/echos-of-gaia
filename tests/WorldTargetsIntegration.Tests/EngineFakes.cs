@@ -56,6 +56,7 @@ public static class ff9
     public static WorldActor w_movePlanePtr, w_moveChocoboPtr, w_moveActorPtr;
     public static WMWorld world;
     public static int w_moveCHRControl_No, w_frameDisc, w_naviMode, w_framePhase;
+    public static int m_moveActorID;
     public static bool w_blockReady, w_frameEventEnable;
     public static bool AirshipLanding;
     public static bool w_movementCanLandAirship() => AirshipLanding;
@@ -100,6 +101,10 @@ public static class FF9TextTool
         text[34] = "Madain Sari";
         text[40] = "Daguerreo";
         text[45] = "Ipsen’s Castle";
+        text[27] = "Earth Shrine";
+        text[39] = "Wind Shrine";
+        text[44] = "Water Shrine";
+        text[49] = "Fire Shrine";
         return text;
     }
 }

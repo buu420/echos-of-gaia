@@ -7,6 +7,7 @@
     <Compile Include="*.cs" />
     <Compile Include="../../Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldTargets.cs" Link="Runtime/NativeWorldTargets.cs" />
     <Compile Include="../../Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldAirship.cs" Link="Runtime/NativeWorldAirship.cs" />
+    <Compile Include="../../Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldShrines.cs" Link="Runtime/NativeWorldShrines.cs" />
     <Compile Include="../../Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeWorldLandings.cs" Link="Runtime/NativeWorldLandings.cs" />
     <Compile Include="../../Assembly-CSharp/Memoria/World/WorldPlace.cs" Link="Runtime/WorldPlace.cs" />
     <ProjectReference Include="../FF9Access.Tests/FF9Access.Tests.csproj" />
