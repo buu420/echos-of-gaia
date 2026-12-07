@@ -1,4 +1,4 @@
-Echos of Gaia 0.1.45 beta
+Echos of Gaia 0.1.46 beta
 Final Fantasy IX accessibility mod by buu420
 
 Supported: 64-bit Windows 10/11, Windows Steam FFIX app 377840 build 5378074.
@@ -22,6 +22,11 @@ The title screen reads the current language and the choices in the language
 picker. To go from Japanese to English, open Language, Japanese, select
 English (United States), then choose Back. With Japanese game text selected,
 Story offers the named Light the candle target in the opening room.
+
+After Taharka in Ipsen's Castle, follow Story from your current landing.
+Use the game's Confirm to get onto a ladder, then hold the direction Story
+gives you. At the get-off prompt in the first stairwell, press Confirm and
+choose Yes. Continue with Story through Kumool's room and out to the party.
 
 While flying the Hilda Garde III, select Daguerreo landing, Sacrobless Island
 in Towns and start automatic travel. Press the game's Cancel when you hear
@@ -260,7 +265,7 @@ includes the return to the Evil Forest trail.
 
 Source, current releases, prerequisite links and reports:
 https://github.com/buu420/echos-of-gaia
-https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.45
+https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.46
 
 Based on BlindGuyNW/Memoria and Albeoris/Memoria. The code retains the MIT
 license; dependency and supplied sound notices remain separate. Final Fantasy
