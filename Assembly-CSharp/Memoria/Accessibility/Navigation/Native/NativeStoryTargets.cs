@@ -264,6 +264,7 @@ namespace Memoria.Accessibility.Navigation
         public static void Append(NavigationContext context,CatalogResult catalog)
         {
             if(TryAppendRequiredAte(context,catalog))return;
+            if (NativeMemoriaOrigin.TryAppend(context, catalog)) return;
             if(NativeAlexandriaRescueBridge.TryAppend(context,catalog))return;
             if(NativeFieldTargets.ReviewCondePetieStory(context,catalog))return;
             if (NativeFieldTargets.ReviewCondePetieWedding(context, catalog)) return;

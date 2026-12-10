@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "voice": "Approved personal narrator, generated with Fish Audio S2.1 Pro",
+ "voice": "Approved personal narrator, generated with Fish Audio S2.1 Pro. Iifa Tree ending backgrounds rendered locally with Chatterbox using the approved creator voice",
  "format": "24000 Hz mono canonical PCM16 WAV",
  "clips": [
   {
@@ -4866,6 +4866,94 @@
    "sha256": "0b99667f9854099f3398de53227dcd2ba46baba9b4fd46aaeedb91277c26d687",
    "bytes": 155940,
    "duration": 3.2478333333333333
+  },
+  {
+   "id": "ff9-mbg116-001",
+   "text": "Giant roots surge from the ground beneath the tree.",
+   "file": "ff9-mbg116-001.wav",
+   "sha256": "99a6c6dff5a23c1cd635139c6fb8bd951a5dcc0d5d2c41b85cac6615ed0b1f70",
+   "bytes": 134444,
+   "duration": 2.8
+  },
+  {
+   "id": "ff9-mbg116-002",
+   "text": "Jagged roots burst through the rocky ground.",
+   "file": "ff9-mbg116-002.wav",
+   "sha256": "5650de097ecc199229989d7e261c2fe3b6e46115429be5d717f912e16290f6d8",
+   "bytes": 124844,
+   "duration": 2.6
+  },
+  {
+   "id": "ff9-mbg116-003",
+   "text": "The view plunges into a mist-filled chasm of roots.",
+   "file": "ff9-mbg116-003.wav",
+   "sha256": "ad5304fe9aaf438c9097169b7cc6267fa3cff33ced46ca39bbcc1b1df91d34f3",
+   "bytes": 161324,
+   "duration": 3.36
+  },
+  {
+   "id": "ff9-mbg116-004",
+   "text": "A cloud of dust billows as long green vines whip past.",
+   "file": "ff9-mbg116-004.wav",
+   "sha256": "01383df4b051ee30d964351f62a882351c54450fc52c59b06a38a62bbfb5c7fa",
+   "bytes": 186284,
+   "duration": 3.88
+  },
+  {
+   "id": "ff9-mbg116-005",
+   "text": "Green tendrils wind around the crossing roots.",
+   "file": "ff9-mbg116-005.wav",
+   "sha256": "f23d0f7371dc607af1558e37656d4e7027d144a749468eeb4822f6aeced00c83",
+   "bytes": 148364,
+   "duration": 3.09
+  },
+  {
+   "id": "ff9-mbg116-006",
+   "text": "Rocks and dust tumble down the side of a root.",
+   "file": "ff9-mbg116-006.wav",
+   "sha256": "aee1afad9ba5308e637bda67a185433b5c037c0161ffd239adcca2fb4dd49b34",
+   "bytes": 128684,
+   "duration": 2.68
+  },
+  {
+   "id": "ff9-mbg116-007",
+   "text": "The vines converge around a green glow. The view dives deeper.",
+   "file": "ff9-mbg116-007.wav",
+   "sha256": "932834806a7ccde352fcb4308dfd1736965c676c8e20391d371416f95968134b",
+   "bytes": 190124,
+   "duration": 3.96
+  },
+  {
+   "id": "ff9-mbg116-008",
+   "text": "The view sweeps through a dark cavern beneath the roots.",
+   "file": "ff9-mbg116-008.wav",
+   "sha256": "7014b86181dbc5796912424fc19b4d594c6ecc02cd2b4f6b215a1013acedde9d",
+   "bytes": 155564,
+   "duration": 3.24
+  },
+  {
+   "id": "ff9-mbg117-001",
+   "text": "Spiked vines sweep down a rocky shaft.",
+   "file": "ff9-mbg117-001.wav",
+   "sha256": "631285eacf89f3233dc319684b86bd2493d5dd83ee34e7cf5f53bf2da9423246",
+   "bytes": 133964,
+   "duration": 2.79
+  },
+  {
+   "id": "ff9-mbg117-002",
+   "text": "Thick roots push out through the mist.",
+   "file": "ff9-mbg117-002.wav",
+   "sha256": "17512f55b94cca087b7d86f2a8da7f8249614a263dcac6baf2ee3ebb994e47e5",
+   "bytes": 120524,
+   "duration": 2.51
+  },
+  {
+   "id": "ff9-mbg117-003",
+   "text": "The vines close in, and the view darkens.",
+   "file": "ff9-mbg117-003.wav",
+   "sha256": "7bc4290db8b9ea573e4146497cb561238ff646e5270a3bef3700396e0f798b75",
+   "bytes": 142124,
+   "duration": 2.96
   }
  ],
  "films": [
@@ -6622,6 +6710,79 @@
      "id": "ff9-fmv060-008",
      "start": 445.9,
      "end": 451.4
+    }
+   ]
+  },
+  {
+   "movie": "mbg116",
+   "duration": 80.0,
+   "sourceSHA256": "048c39f6fb046a6b8aca3715df96826171fb58912d88de7a05d572742901e983",
+   "sourceBytes": 84118313,
+   "descriptionSource": "ViddyScribe (https://viddyscribe.com), edited against the installed footage.",
+   "cues": [
+    {
+     "id": "ff9-mbg116-001",
+     "start": 0.6,
+     "end": 7.0
+    },
+    {
+     "id": "ff9-mbg116-002",
+     "start": 11.2,
+     "end": 17.0
+    },
+    {
+     "id": "ff9-mbg116-003",
+     "start": 19.8,
+     "end": 25.4
+    },
+    {
+     "id": "ff9-mbg116-004",
+     "start": 27.3,
+     "end": 33.5
+    },
+    {
+     "id": "ff9-mbg116-005",
+     "start": 36.5,
+     "end": 42.5
+    },
+    {
+     "id": "ff9-mbg116-006",
+     "start": 48.5,
+     "end": 54.3
+    },
+    {
+     "id": "ff9-mbg116-007",
+     "start": 58.2,
+     "end": 64.6
+    },
+    {
+     "id": "ff9-mbg116-008",
+     "start": 67.8,
+     "end": 74.4
+    }
+   ]
+  },
+  {
+   "movie": "mbg117",
+   "duration": 12.0,
+   "sourceSHA256": "8e558360b74c3e344ac28a3587b667e7e7df194d8a5e09a029c7c6d310b36ad4",
+   "sourceBytes": 11088798,
+   "descriptionSource": "ViddyScribe (https://viddyscribe.com), edited against the installed footage.",
+   "cues": [
+    {
+     "id": "ff9-mbg117-001",
+     "start": 0.45,
+     "end": 3.8
+    },
+    {
+     "id": "ff9-mbg117-002",
+     "start": 4.4,
+     "end": 8.0
+    },
+    {
+     "id": "ff9-mbg117-003",
+     "start": 8.4,
+     "end": 11.8
     }
    ]
   }

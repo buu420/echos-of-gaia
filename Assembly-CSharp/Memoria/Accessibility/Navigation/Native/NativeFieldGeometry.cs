@@ -130,6 +130,8 @@ namespace Memoria.Accessibility.Navigation
             }
 
             var triangles=new FieldTriangle[runtimeTriangles.Count];
+            bool crystalTrail = map == 2922 && NativeFieldTargets.CurrentBgiHash(field) ==
+                "0b74fa7a43280443a457b624b567a7c983fce302ab9465b98a9b03bb4f9494da";
             for(int index=0;index<runtimeTriangles.Count;index++) {
                 var runtime=runtimeTriangles[index];
                 if(runtime==null || runtime.triIdx!=index || index>=bgi.triList.Count || runtime.originalVertices==null || runtime.originalVertices.Length!=3 || !Three(runtime.neighborIdx))return null;
@@ -160,6 +162,7 @@ namespace Memoria.Accessibility.Navigation
                     RuntimeFlags=runtime.triFlags,NativeFlags=native.triFlags,NormalIndex=native.normalNdx,Normal=normal,NormalInverseY=inverseY,
                     Plane=native.d,ThetaX=native.thetaX,ThetaZ=native.thetaZ,Projection=FieldNativeGeometryContract.Projection(native.normalNdx,normal)};
                 triangles[index]=FieldNativeGeometryContract.CreateTriangle(index,runtime.floorIdx,map,data);if(triangles[index]==null)return null;
+                if (crystalTrail) FieldNativeGeometryContract.ReviewCrystalWorldTrail(triangles[index]);
             }
             result.Triangles = triangles;
             CleyraTrunkRoutes.ReviewGeometry(context.LogicalMapKey, result);

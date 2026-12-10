@@ -98,7 +98,7 @@ def prepare_clip(cue, voice_dirs, overrides):
 
 def check_timeline(film, clips):
     previous = 0
-    if not re.fullmatch(r'FMV\d{3}[A-D]?', film['movie']) or not film['cues']:
+    if not re.fullmatch(r'FMV\d{3}[A-D]?|mbg11[67]', film['movie']) or not film['cues']:
         raise ValueError('Invalid or empty movie: ' + film['movie'])
     for cue in film['cues']:
         start, end = cue['start'], cue['end']
@@ -170,7 +170,7 @@ def validate_pack(directory):
         if film['movie'] in films or not re.fullmatch(r'[0-9a-f]{64}', film['sourceSHA256']) or film['sourceBytes'] <= 0:
             raise ValueError('Invalid/duplicate movie visual identity')
         check_timeline(film, clips); films.add(film['movie'])
-    if len(films) != 42 or len(clips) > 4096: raise ValueError('Incomplete movie coverage or oversized pack')
+    if sum(key.startswith('FMV') for key in films) != 42 or len(clips) > 4096: raise ValueError('Incomplete movie coverage or oversized pack')
     check_bank_budgets(manifest['films'], clips, manifest.get('fieldBanks'))
     return manifest
 

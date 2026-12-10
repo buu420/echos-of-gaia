@@ -2,7 +2,6 @@
 using UnityEngine;
 using Assets.Sources.Scripts.UI.Common;
 using Memoria.Assets;
-using Memoria.Prime;
 using Memoria.ScreenReader;
 
 public class QuitUI : MonoBehaviour
@@ -23,6 +22,8 @@ public class QuitUI : MonoBehaviour
     private Single previousVibLeft;
     private Single previousVibRight;
     private Action onFinishHideQuitUI;
+    private Boolean announceQuitPrompt;
+    private GameObject spokenQuitChoice;
 
     public void Show(Action resumeCallback)
     {
@@ -30,6 +31,8 @@ public class QuitUI : MonoBehaviour
             return;
 
         isShowQuitUI = true;
+        announceQuitPrompt = true;
+        spokenQuitChoice = null;
         gameObject.SetActive(true);
         DisplayWindowBackground(gameObject);
         onFinishHideQuitUI = resumeCallback;
@@ -62,67 +65,55 @@ public class QuitUI : MonoBehaviour
         vib.VIB_actuatorReset(0);
         vib.VIB_actuatorReset(1);
 
-        // Announce dialog prompt for screen readers
-        AnnounceDialogPrompt();
     }
 
-    private void AnnounceDialogPrompt()
+    private void LateUpdate()
     {
-        try
+        if (!isShowQuitUI || ButtonGroupState.ActiveGroup != WarningMenuGroupButton ||
+            !HonoInputManager.ApplicationIsActivated())
+            return;
+
+        GameObject container = WarningDialog?.GetChild(0);
+        if (container == null || container.transform.childCount < 4)
+            return;
+
+        GameObject choice = ButtonGroupState.ActiveButton;
+        if (choice != container.GetChild(2) && choice != container.GetChild(3))
+            return;
+        if (!announceQuitPrompt && choice == spokenQuitChoice)
+            return;
+
+        String choiceText = ReadVisibleLabel(choice);
+        if (String.IsNullOrEmpty(choiceText))
+            return;
+
+        String message = choiceText;
+        if (announceQuitPrompt)
         {
-            // Dialog structure: WarningDialog -> GetChild(0) contains multiple text labels
-            // Child[0] = main question, Child[1] = warning message, Child[2]/[3] = Yes/No
-            GameObject container = WarningDialog.GetChild(0);
-            if (container != null && container.transform.childCount > 1)
-            {
-                String fullMessage = "";
-
-                // Read Child[0] (main question)
-                GameObject questionChild = container.GetChild(0);
-                UILabel questionLabel = questionChild?.GetComponent<UILabel>();
-                if (questionLabel != null)
-                {
-                    UILocalize localize = questionChild.GetComponent<UILocalize>();
-                    if (localize != null && !String.IsNullOrEmpty(localize.key))
-                        fullMessage = Localization.GetWithDefault(localize.key);
-                    else
-                        fullMessage = questionLabel.Parser.ParsedText;
-                }
-
-                // Read Child[1] (warning/additional message) and append it
-                if (container.transform.childCount > 1)
-                {
-                    GameObject warningChild = container.GetChild(1);
-                    UILabel warningLabel = warningChild?.GetComponent<UILabel>();
-                    if (warningLabel != null)
-                    {
-                        UILocalize localize = warningChild.GetComponent<UILocalize>();
-                        String warningText;
-                        if (localize != null && !String.IsNullOrEmpty(localize.key))
-                            warningText = Localization.GetWithDefault(localize.key);
-                        else
-                            warningText = warningLabel.Parser.ParsedText;
-
-                        if (!String.IsNullOrEmpty(warningText))
-                        {
-                            if (!String.IsNullOrEmpty(fullMessage))
-                                fullMessage += " " + warningText;
-                            else
-                                fullMessage = warningText;
-                        }
-                    }
-                }
-
-                if (!String.IsNullOrEmpty(fullMessage))
-                {
-                    ScreenReaderManager.Instance.Speak(fullMessage, true);
-                }
-            }
+            String question = ReadVisibleLabel(container.GetChild(0));
+            String warning = ReadVisibleLabel(container.GetChild(1));
+            String prompt = (question + " " + warning).Trim();
+            if (String.IsNullOrEmpty(prompt))
+                return;
+            message = prompt + " " + choiceText;
         }
-        catch (Exception e)
+        if (ScreenReaderManager.Instance.TrySpeak(message, true))
         {
-            Log.Error("Failed to announce quit dialog prompt: " + e.Message);
+            announceQuitPrompt = false;
+            spokenQuitChoice = choice;
         }
+    }
+
+    private static String ReadVisibleLabel(GameObject item)
+    {
+        UILabel label = item?.GetComponent<UILabel>();
+        if (label == null || !label.isActiveAndEnabled || label.CalculateFinalAlpha(Time.frameCount) <= 0f)
+            return null;
+        String text = label.Parser?.ParsedText?.Trim();
+        if (!String.IsNullOrEmpty(text))
+            return text;
+        UILocalize localize = item.GetComponent<UILocalize>();
+        return localize == null || String.IsNullOrEmpty(localize.key) ? null : Localization.GetWithDefault(localize.key)?.Trim();
     }
 
     public void Hide()

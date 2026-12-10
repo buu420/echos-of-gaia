@@ -163,7 +163,7 @@ function Assert-FF9DescriptionPack([string]$AudioRoot,[string]$CatalogPath) {
     $manifestFile=Get-FF9OwnedPath $AudioRoot 'manifest.json'
     $catalog=Get-Content -LiteralPath $manifestFile -Raw | ConvertFrom-Json
     if($catalog.PSObject.Properties.Name -contains 'fieldBanks' -and $null -eq $catalog.fieldBanks){throw 'fieldBanks must be an array'}
-    if($catalog.schema -ne 1 -or @($catalog.clips).Count -lt 1 -or @($catalog.clips).Count -gt 4096 -or @($catalog.films).Count -ne 42){throw 'Incomplete or oversized audio-description catalog'}
+    if($catalog.schema -ne 1 -or @($catalog.clips).Count -lt 1 -or @($catalog.clips).Count -gt 4096 -or @($catalog.films | Where-Object {$_.movie -cmatch '^FMV[0-9]{3}[A-D]?$'}).Count -ne 42){throw 'Incomplete or oversized audio-description catalog'}
     if($CatalogPath -and (Get-FF9Hash $manifestFile) -ne (Get-FF9Hash $CatalogPath)){throw 'Public and embedded audio-description catalogs differ'}
     $clips=@{};$expected=@{'manifest.json'=$true}
     foreach($clip in $catalog.clips) {
@@ -179,7 +179,7 @@ function Assert-FF9DescriptionPack([string]$AudioRoot,[string]$CatalogPath) {
     foreach($file in Get-ChildItem -LiteralPath $AudioRoot -Force){if($file.PSIsContainer -or !$expected.ContainsKey($file.Name)){throw "Unlisted or private file in audio-description payload: $($file.Name)"}}
     $movies=@{};$movieIds=@{}
     foreach($film in $catalog.films) {
-        if($film.movie -cnotmatch '^FMV[0-9]{3}[A-D]?$' -or $movies.ContainsKey($film.movie) -or $film.sourceSHA256 -cnotmatch '^[a-f0-9]{64}$' -or $film.sourceBytes -le 0 -or @($film.cues).Count -eq 0 -or [double]::IsNaN($film.duration) -or [double]::IsInfinity($film.duration) -or $film.duration -le 0){throw 'Invalid or duplicate described movie'}
+        if($film.movie -cnotmatch '^(FMV[0-9]{3}[A-D]?|mbg11[67])$' -or $movies.ContainsKey($film.movie) -or $film.sourceSHA256 -cnotmatch '^[a-f0-9]{64}$' -or $film.sourceBytes -le 0 -or @($film.cues).Count -eq 0 -or [double]::IsNaN($film.duration) -or [double]::IsInfinity($film.duration) -or $film.duration -le 0){throw 'Invalid or duplicate described movie'}
         $movies[$film.movie]=$true;$previous=0.0
         foreach($cue in $film.cues) {
             if(!$clips.ContainsKey($cue.id) -or [double]::IsNaN($cue.start) -or [double]::IsNaN($cue.end) -or [double]::IsInfinity($cue.start) -or [double]::IsInfinity($cue.end) -or $cue.start -lt $previous -or $cue.end -gt $film.duration -or $cue.end-$cue.start -lt $clips[$cue.id].duration+0.05){throw "Invalid description movie window: $($cue.id)"}

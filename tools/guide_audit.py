@@ -111,7 +111,7 @@ SOURCE_FILES = [
     'Core/FieldVisibleLabels.cs', 'Core/FieldTouchConfirmation.cs',
     'Core/NumericInputReader.cs', 'Native/NativeStoryPrerequisites.cs',
     'Native/NativeFieldTouchReadiness.cs', 'Native/NativeNumericDialogs.cs',
-    'Native/NativeFieldTargets.cs', 'Native/NativeTrenoLadders.cs', 'Native/NativeReviewedStoryPrompts.cs', 'Native/NativeCleyraTrunkPassages.cs', 'Native/NativeStoryTargets.cs', 'Native/NativeFieldActorInteractions.cs',
+    'Native/NativeFieldTargets.cs', 'Native/NativeTrenoLadders.cs', 'Native/NativeReviewedStoryPrompts.cs', 'Native/NativeCleyraTrunkPassages.cs', 'Native/NativeStoryTargets.cs', 'Native/NativeMemoriaOrigin.cs', 'Native/NativeFieldActorInteractions.cs',
     'Native/NativeGroundPickupReadiness.cs', 'Native/NativeFieldChestJumps.cs', 'Native/NativeDaliCrateChest.cs', 'Native/NativeSouthGateChest.cs',
     'Native/NativeOeilvert.cs', 'Native/NativeOeilvertPrompts.cs',
     'Core/PalaceDoorways.cs', 'Native/NativeDesertPalace.cs',

@@ -861,6 +861,10 @@ public class UIKeyTrigger : MonoBehaviour
 
     public virtual void OnItemSelect(GameObject go)
     {
+        // The quit dialog owns its prompt and selection while it is the active modal.
+        if (ButtonGroupState.ActiveGroup == QuitUI.WarningMenuGroupButton)
+            return;
+
         UIScene sceneFromState = PersistenSingleton<UIManager>.Instance.GetSceneFromState(PersistenSingleton<UIManager>.Instance.State);
         sceneFromState?.OnItemSelect(go);
 

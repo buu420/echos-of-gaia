@@ -98,6 +98,20 @@ namespace Memoria.Accessibility.Navigation
                 native.CrossingVertices[next].Equals(new NavigationPoint(b.X,-b.Y,b.Z)) ? 1<<edge : 0;
         }
 
+        // The original Crystal World trail narrows below the static player
+        // diameter. The field controller walks this section with wall forces.
+        // Use a smaller planning margin on the stock trail's exterior only.
+        internal static void ReviewCrystalWorldTrail(FieldTriangle triangle)
+        {
+            if (triangle.Floor != 0 || triangle.Id < 53 || triangle.Id > 75 ||
+                !triangle.Native.FloorDelta.Equals(new NavigationPoint()))
+                return;
+
+            for (int edge = 0; edge < 3; edge++)
+                if (triangle.Native.NativeNeighbors[edge] == -1 && triangle.Neighbors[edge] == -1)
+                    triangle.ReviewedBoundaryEdges |= 1 << edge;
+        }
+
         public static int Projection(int normalIndex,NavigationPoint normal)
         {
             if(normalIndex<0 || normal.Y>20724 || normal.Y< -20724)return 0;

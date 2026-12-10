@@ -1957,6 +1957,86 @@
      "text": "The crystal becomes the title: Final Fantasy Nine."
     }
    ]
+  },
+  {
+   "movie": "mbg116",
+   "duration": 80.0,
+   "descriptionSource": "ViddyScribe (https://viddyscribe.com), edited against the installed footage.",
+   "cues": [
+    {
+     "id": "ff9-mbg116-001",
+     "start": 0.6,
+     "end": 7.0,
+     "text": "Giant roots surge from the ground beneath the tree."
+    },
+    {
+     "id": "ff9-mbg116-002",
+     "start": 11.2,
+     "end": 17.0,
+     "text": "Jagged roots burst through the rocky ground."
+    },
+    {
+     "id": "ff9-mbg116-003",
+     "start": 19.8,
+     "end": 25.4,
+     "text": "The view plunges into a mist-filled chasm of roots."
+    },
+    {
+     "id": "ff9-mbg116-004",
+     "start": 27.3,
+     "end": 33.5,
+     "text": "A cloud of dust billows as long green vines whip past."
+    },
+    {
+     "id": "ff9-mbg116-005",
+     "start": 36.5,
+     "end": 42.5,
+     "text": "Green tendrils wind around the crossing roots."
+    },
+    {
+     "id": "ff9-mbg116-006",
+     "start": 48.5,
+     "end": 54.3,
+     "text": "Rocks and dust tumble down the side of a root."
+    },
+    {
+     "id": "ff9-mbg116-007",
+     "start": 58.2,
+     "end": 64.6,
+     "text": "The vines converge around a green glow. The view dives deeper."
+    },
+    {
+     "id": "ff9-mbg116-008",
+     "start": 67.8,
+     "end": 74.4,
+     "text": "The view sweeps through a dark cavern beneath the roots."
+    }
+   ]
+  },
+  {
+   "movie": "mbg117",
+   "duration": 12.0,
+   "descriptionSource": "ViddyScribe (https://viddyscribe.com), edited against the installed footage.",
+   "cues": [
+    {
+     "id": "ff9-mbg117-001",
+     "start": 0.45,
+     "end": 3.8,
+     "text": "Spiked vines sweep down a rocky shaft."
+    },
+    {
+     "id": "ff9-mbg117-002",
+     "start": 4.4,
+     "end": 8.0,
+     "text": "Thick roots push out through the mist."
+    },
+    {
+     "id": "ff9-mbg117-003",
+     "start": 8.4,
+     "end": 11.8,
+     "text": "The vines close in, and the view darkens."
+    }
+   ]
   }
  ]
 }

@@ -26,9 +26,11 @@ The pack describes all 42 installed FMV sequences, including the opening,
 ending and changes in the closing credits. Its 284 movie cues were written
 from the actual installed footage, reviewed in Descript and against local
 native-frame contact sheets. The closing song has a long clear stretch without
-narration. Credit transitions are described; every individual credit name is
-not read. Eighteen other movie assets are animated field backgrounds rather
-than standalone FMVs and do not receive an independent timed narration track.
+narration. Credit transitions are described. The ending also has eleven timed cues for
+the two moving Iifa Tree backgrounds that play during Zidane’s return for Kuja.
+The scripts were generated with [ViddyScribe](https://viddyscribe.com) and
+edited against the installed footage. A local Chatterbox render uses the
+approved creator voice for these eleven cues.
 
 Field descriptions cover 84 reviewed character/object poses and 128 observed
 movements: entering or leaving the view, jumping and turning around. There are
