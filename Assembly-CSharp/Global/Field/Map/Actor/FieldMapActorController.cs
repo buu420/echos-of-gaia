@@ -756,7 +756,8 @@ public partial class FieldMapActorController : HonoBehavior
         if (Configuration.Control.PSXMovementMethod)
             actualMoveVec *= this.fieldMap.walkMesh.GetTriangleSlopeFactor(this.activeTri);
 
-        if (this.AccessibilityPathOwner != 0 && this.hasTarget && actualMoveVec != Vector3.zero)
+        if (this.AccessibilityPathOwner != 0 && this.hasTarget && actualMoveVec != Vector3.zero &&
+            !Memoria.Accessibility.Navigation.NativeFieldMovement.UseNativeLedgeStep(this))
         {
             Vector3 remaining = this.moveTarget - this.curPos;
             remaining.y = 0f;

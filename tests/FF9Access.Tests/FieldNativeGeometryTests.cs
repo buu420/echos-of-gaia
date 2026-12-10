@@ -83,6 +83,36 @@ namespace FF9Access.Tests
             TestAssert.Equal(1,FieldNativeGeometryContract.Projection(0,P(100,20724,0)));
             TestAssert.Equal(2,FieldNativeGeometryContract.Projection(0,P(0,0,100)));
         }
+
+        public static void RecollectionSearchCornerUsesOnlyTheReviewedLedge()
+        {
+            var shared = P(-1402, 2838, 246);
+            var corner = P(-1159, 2838, -117);
+            var side = new FieldTriangle
+            {
+                Id = 43, Floor = 1, Vertices = new[] { corner, shared, P(-1162, 2838, 246) },
+                Neighbors = new[] { 49, -1, -1 }
+            };
+            var end = new FieldTriangle
+            {
+                Id = 49, Floor = 1, Vertices = new[] { P(-1402, 2838, -117), shared, corner },
+                Neighbors = new[] { -1, 43, -1 }
+            };
+            var geometry = new FieldGeometrySnapshot { Radius = 64, Triangles = new[] { side, end } };
+            var destination = P(-1191, 2838, -89);
+
+            MemoriaRecollectionWalkway.ReviewGeometry("changed walkmesh", geometry);
+            TestAssert.False(geometry.IsSegmentClear(destination, destination));
+            MemoriaRecollectionWalkway.ReviewGeometry(
+                "464a5383362cc5f8dfe0c32b6cfaf0ce867722f7810b66b8c3cf33bd2d052c2e", geometry);
+            TestAssert.True(geometry.IsSegmentClear(destination, destination));
+            TestAssert.Equal(1 << 2, side.ReviewedBoundaryEdges);
+            TestAssert.Equal(1 << 2, end.ReviewedBoundaryEdges);
+            TestAssert.True(MemoriaRecollectionWalkway.IsFinalSearchApproach(49, P(-1205, 2838, -73), destination));
+            TestAssert.False(MemoriaRecollectionWalkway.IsFinalSearchApproach(49, P(-1205, 2838, 46), destination));
+            TestAssert.False(MemoriaRecollectionWalkway.IsFinalSearchApproach(44, P(-1205, 2838, -73), destination));
+        }
+
         private static NavigationPoint P(float x,float y,float z){return new NavigationPoint(x,y,z);}
         private static FieldNativeTriangleData Data(NavigationPoint[] vertices)
         {

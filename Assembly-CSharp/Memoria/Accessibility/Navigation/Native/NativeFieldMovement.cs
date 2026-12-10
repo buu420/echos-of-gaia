@@ -45,6 +45,21 @@ namespace Memoria.Accessibility.Navigation
         }
         public static void Release(long ownershipId, StopReason reason) { if (_owned != null) _owned.Release(ownershipId, reason); }
         private static void ReleaseCurrent(StopReason reason) { if (_owned != null) _owned.Release(_owned.Owner, reason); }
+
+        internal static bool UseNativeLedgeStep(FieldMapActorController controller)
+        {
+            if (_owned == null || _owned.Owner == 0 || _owned.Owner != controller.AccessibilityPathOwner ||
+                controller.movePaths.Count != 0 || _route == null || _target?.InteractionUid != 1 ||
+                _target.PhysicalIdentity.MapKey != MemoriaRecollectionWalkway.Map)
+                return false;
+
+            // The controller's ordinary stride reaches the prompt inside the
+            // corner. The automatic stop still uses the displayed interaction.
+            var position = controller.curPos;
+            return MemoriaRecollectionWalkway.IsFinalSearchApproach(controller.activeTri,
+                new NavigationPoint(position.x, position.y, position.z), _route.ApproachPoint);
+        }
+
         public static FieldMovementOutcome ReadOutcome(NavigationContext context, NavigationTarget target)
         {
             if (_interruption != null) { var result = _interruption; _interruption = null; return result; }

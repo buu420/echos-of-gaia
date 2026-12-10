@@ -629,7 +629,7 @@
     },
     {
       "path": "docs/accessibility/field-loop-prompts.json",
-      "sha256": "31f410093dd03b91e7c2f23f0bc0ab36e0fcfa5130fbb07a1537d2a026713e04"
+      "sha256": "c263e39a63462be2b977460cce546b3479dae67f5dc7767133218e42e513688b"
     },
     {
       "path": "tools/Export-FF9FieldLoopPrompts.py",
@@ -797,7 +797,7 @@
     },
     {
       "path": "Assembly-CSharp/Global/Field/Map/Actor/FieldMapActorController.cs",
-      "sha256": "d7e69774ddd12db5c564af4a8bc2f0567969b891be0f30256633c656a424d247"
+      "sha256": "5e87f9604ca6eae42952e87e2796092ae258cc1a20bfe5c14f0c74497464f7a4"
     },
     {
       "path": "tests/FF9Access.Tests/Fixtures/opening-street-scripts.json",
@@ -1053,7 +1053,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "618f93cc8eef6ef3d03006da31274b1a6e4ca1f83e0f6bb94b2c63d99571959c"
+      "sha256": "711b46300104e50353c54a1f3c4be46a14da1e6db59686ef9d3fd5ad1de2da88"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeNavigationInput.cs",
@@ -1177,7 +1177,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldGeometry.cs",
-      "sha256": "618f93cc8eef6ef3d03006da31274b1a6e4ca1f83e0f6bb94b2c63d99571959c"
+      "sha256": "711b46300104e50353c54a1f3c4be46a14da1e6db59686ef9d3fd5ad1de2da88"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/CleyraReturnRoutes.cs",
@@ -1285,7 +1285,7 @@
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Native/NativeFieldMovement.cs",
-      "sha256": "afc610ae31c7df580d21a253310c64d0e725861e70fadf17d5c73e0413df24c7"
+      "sha256": "6b4a7c2288c7a84577e262f19e941d38c7b76642cabe640248f27db4330373b2"
     },
     {
       "path": "Assembly-CSharp/Memoria/Accessibility/Navigation/Core/OwnedFieldFollower.cs",

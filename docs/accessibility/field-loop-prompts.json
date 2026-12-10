@@ -6319,11 +6319,11 @@
       "resume": 282,
       "button": 123,
       "anchor": [
-        -998,
+        -1191,
         2838,
-        -249
+        -89
       ],
-      "halfWidth": 271,
+      "halfWidth": 1,
       "label": "Search spot",
       "pickup": true,
       "award": {
