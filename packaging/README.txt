@@ -1,4 +1,4 @@
-Echos of Gaia 0.1.47 beta
+Echos of Gaia 0.1.48 beta
 Final Fantasy IX accessibility mod by buu420
 
 Supported: 64-bit Windows 10/11, Windows Steam FFIX app 377840 build 5378074.
@@ -22,6 +22,16 @@ The title screen reads the current language and the choices in the language
 picker. To go from Japanese to English, open Language, Japanese, select
 English (United States), then choose Back. With Japanese game text selected,
 Story offers the named Light the candle target in the opening room.
+
+In Memoria's Recollection, select Search spot in Items to approach Zidane's
+Tower pickup. In the Origin, hold Up to follow the Story direction through the
+starry passage and advance the dialogue when it appears. Automatic walking
+can reach the exit to Area 2 from the first Crystal World room.
+
+The two Iifa Tree sequences during Zidane's return for Kuja have eleven
+timed descriptions. ViddyScribe generated the scripts, which were edited
+against the game footage. https://viddyscribe.com
+When you open the quit confirmation, the reader includes the focused choice.
 
 After Ipsen's Castle, select the active shrine in Story or Towns aboard
 the Hilda Garde III. Start automatic travel and press the game's Cancel
@@ -245,8 +255,8 @@ Detailed controls and coverage: Payload\accessibility\docs\navigation-controls.m
 Narration coverage: Payload\accessibility\docs\audio-descriptions.md
 Dependency notices: Payload\accessibility\memoria-support\THIRD-PARTY-NOTICES.md
 
-The 608 recordings include all 42 reviewed original FMVs, generic field cues
-and 112 additional Disc 1 recordings. Field coverage is selective. Some
+The 619 recordings cover the 42 reviewed original FMVs, two Iifa Tree ending
+backgrounds, generic field cues and 112 additional Disc 1 recordings. Field coverage is selective. Some
 coordinated actions, props and optional branches remain gaps. Complete Disc 1
 coverage, a complete playthrough, physical controller coverage and all-cue
 in-game listening/synchronization remain unverified.
@@ -269,7 +279,7 @@ includes the return to the Evil Forest trail.
 
 Source, current releases, prerequisite links and reports:
 https://github.com/buu420/echos-of-gaia
-https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.47
+https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.48
 
 Based on BlindGuyNW/Memoria and Albeoris/Memoria. The code retains the MIT
 license; dependency and supplied sound notices remain separate. Final Fantasy

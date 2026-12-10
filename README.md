@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.47 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.47)**
+**[Download 0.1.48 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.48)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,13 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.48 makes Zidane's Tower pickup reachable in Memoria's Recollection,
+adds Story and Exits directions through the Origin, and restores auto-walk
+through the first Crystal World room. It adds descriptions to both Iifa Tree
+sequences during Zidane's return for Kuja and reads the visible quit prompt
+and focused choice. [ViddyScribe](https://viddyscribe.com) generated the
+ending scripts, which were edited against the game's footage.
 
 0.1.47 adds the active elemental shrine to Story and Towns aboard the
 Hilda Garde III. Follow Water, Fire, Wind, then Earth. Automatic travel
