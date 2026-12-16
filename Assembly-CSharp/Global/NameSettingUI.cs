@@ -2,6 +2,8 @@
 using Assets.Sources.Scripts.UI.Common;
 using Memoria.Assets;
 using Memoria.Data;
+using Memoria.Prime;
+using Memoria.ScreenReader;
 using System;
 using System.Collections;
 using System.Diagnostics;
@@ -29,6 +31,11 @@ public sealed class NameSettingUI : UIScene
     private Int32 _subNumber;
     private Int32 _currentCharId;
     private Int32 _currentSlotId;
+    private String spokenName;
+    private Boolean spokenEditing;
+    private Boolean spokenWarning;
+    private Boolean pendingReset;
+    private Single retryNameAt;
 
     public static Boolean IsDefaultName(CharacterId subNo)
     {
@@ -48,6 +55,10 @@ public sealed class NameSettingUI : UIScene
         SetData();
         NameInputField.isSelected = true;
         Warning.SetActive(false);
+        spokenName = null;
+        spokenWarning = false;
+        pendingReset = false;
+        retryNameAt = 0f;
         PersistenSingleton<UIManager>.Instance.SetMenuControlEnable(true);
         PersistenSingleton<HonoInputManager>.Instance.DisablePrimaryKey = true;
     }
@@ -67,6 +78,80 @@ public sealed class NameSettingUI : UIScene
             return;
         MaxCharacterLabel.rawText = GetMaxCharacterString();
         CharacterProfile.rawText = FF9TextTool.CharacterProfile(_subNumber);
+        spokenName = null;
+    }
+
+    private static String VisibleText(UILabel label)
+    {
+        if (label == null || !label.isActiveAndEnabled || label.CalculateFinalAlpha(Time.frameCount) <= 0f)
+            return null;
+        return label.Parser?.ParsedText?.Trim();
+    }
+
+    private void LateUpdate()
+    {
+        UIManager ui = PersistenSingleton<UIManager>.Instance;
+        var reader = ScreenReaderManager.Instance;
+        if (Loading || ui.State != UIManager.UIState.NameSetting || ui.NameSettingScene != this ||
+            ui.QuitScene.isShowQuitUI || !reader.Enabled || !HonoInputManager.ApplicationIsActivated() ||
+            !NameInputField.isActiveAndEnabled || Time.realtimeSinceStartup < retryNameAt)
+            return;
+
+        // Read the native edit buffer after validation, never the raw keystrokes.
+        String value = NameInputField.value ?? String.Empty;
+        Boolean editing = NameInputField.isSelected;
+        Boolean warning = Warning.activeInHierarchy && value.Length == 0;
+        if (spokenName == value && spokenEditing == editing && spokenWarning == warning && !pendingReset)
+            return;
+        UILabel field = NameInputField.label;
+        if (field == null || !field.isActiveAndEnabled || field.CalculateFinalAlpha(Time.frameCount) <= 0f)
+            return;
+
+        Boolean opening = spokenName == null;
+        String message = value.Length == 0 ? "Blank" : value;
+        if (warning && !spokenWarning)
+        {
+            String error = VisibleText(Warning.GetComponent<UILabel>());
+            if (String.IsNullOrEmpty(error))
+                return;
+            message = error;
+        }
+        else if (opening || editing != spokenEditing || pendingReset)
+        {
+            message = "Name. " + message + ". ";
+            if (editing)
+            {
+                Boolean selected = value.Length > 0 && Math.Abs(NameInputField.selectionEnd - NameInputField.selectionStart) == value.Length;
+                message += selected ? "Editing, all selected. " : "Editing. ";
+                message += "Press Enter or controller Confirm to finish editing.";
+            }
+            else
+            {
+                message += value.Trim().Length == 0
+                    ? "Press Cancel to edit."
+                    : "Press Enter or controller Confirm to accept, or Cancel to edit.";
+            }
+            if (opening)
+            {
+                String limit = VisibleText(MaxCharacterLabel);
+                String profile = VisibleText(CharacterProfile);
+                message = (message + " " + limit + Environment.NewLine + profile).Trim();
+            }
+        }
+
+        Boolean accepted = reader.TrySpeak(message, true);
+        if ((opening && accepted) || (!accepted && retryNameAt == 0f))
+            Log.Message($"[FF9Access] Name entry speech: editing={editing}; accepted={accepted}; backend={reader.BackendDiagnostic}");
+        if (!accepted)
+        {
+            retryNameAt = Time.realtimeSinceStartup + 0.25f;
+            return;
+        }
+        retryNameAt = 0f;
+        spokenName = value;
+        spokenEditing = editing;
+        spokenWarning = warning;
+        pendingReset = false;
     }
 
     public override Boolean OnKeyConfirm(GameObject go)
@@ -102,6 +187,7 @@ public sealed class NameSettingUI : UIScene
     {
         FF9Sfx.FF9SFX_Play(103);
         NameInputField.value = FF9TextTool.CharacterDefaultName(SubNo);
+        pendingReset = true;
     }
 
     public void OnConfirmButtonClick()

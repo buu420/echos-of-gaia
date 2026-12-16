@@ -22,6 +22,7 @@ namespace UnityEngine
     }
     public class MonoBehaviour : Component
     {
+        public void StartCoroutine(IEnumerator coroutine) { while (coroutine.MoveNext()) { } }
         public bool enabled = true;
         public bool isActiveAndEnabled => enabled && gameObject.activeInHierarchy;
     }
@@ -61,6 +62,10 @@ namespace UnityEngine
         public IEnumerator<Transform> GetEnumerator() => children.GetEnumerator();
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
     }
+    public class WaitForSeconds { public WaitForSeconds(float seconds) { } }
+    public class Sprite : Object { }
+    public enum RuntimePlatform { WindowsPlayer }
+    public static class Application { public static RuntimePlatform platform = RuntimePlatform.WindowsPlayer; }
     public class BoxCollider : MonoBehaviour { public Vector3 size; }
     public struct Vector2 { public float x,y; public Vector2(float x,float y) { this.x=x; this.y=y; } }
     public struct Vector3 { public float x,y,z; public Vector3(float x,float y,float z=0) { this.x=x; this.y=y; this.z=z; } public static Vector3 one => new Vector3(1,1,1); }
@@ -70,7 +75,13 @@ namespace UnityEngine
     public sealed class SerializeField : Attribute { }
 }
 
-public static class ComponentExtensions { public static T GetExactComponent<T>(this UnityEngine.GameObject go) where T : UnityEngine.Component => go.GetComponent<T>(); }
+public static class ComponentExtensions
+{
+    public static T GetExactComponent<T>(this UnityEngine.GameObject go) where T : UnityEngine.Component => go.GetComponent<T>();
+    public static void AddX(this UnityEngine.Transform t, float x) { t.localPosition.x += x; }
+}
+public class UI2DSprite : UIWidget { public UnityEngine.Sprite sprite2D; }
+public static class AssetManager { public static T Load<T>(string path, bool optional) where T : new() => new T(); }
 public static class Singleton<T> where T : new() { public static T Instance = new T(); }
 public static class PersistenSingleton<T> where T : new() { public static T Instance = new T(); }
 public class UIAtlas : UnityEngine.Object { }
@@ -93,6 +104,7 @@ public class UIRect : UnityEngine.MonoBehaviour
 public class UIWidget : UIRect { public UnityEngine.Color color = new UnityEngine.Color(1,1,1); public override float alpha { get=>color.a; set=>color=new UnityEngine.Color(color.r,color.g,color.b,value); } public void SetRawRect(float x,float y,float w,float h) { } }
 public class UILabel : UIWidget
 {
+    public int width;
     private Memoria.Assets.TextParser parser = new Memoria.Assets.TextParser("");
     public string rawText { get => parser.InitialText; set => parser = new Memoria.Assets.TextParser(value); }
     public Memoria.Assets.TextParser Parser => parser;
@@ -106,7 +118,15 @@ public class UIPanel : UIRect { public int depth; }
 public class UIButtonColor : UnityEngine.MonoBehaviour { public enum State { Normal, Disabled } public State state; }
 public class UIButton : UIButtonColor { public void SetState(State state,bool instant) { this.state=state; } }
 public class UILocalize : UnityEngine.MonoBehaviour { public string key; }
-public class UIInput : UnityEngine.MonoBehaviour { }
+public class UIInput : UnityEngine.MonoBehaviour
+{
+    public bool isSelected;
+    public string value;
+    public int characterLimit, selectionStart, selectionEnd;
+    public UILabel label;
+    public Func<string,int,char,char> onValidate;
+    public void RemoveFocus() { isSelected=false; }
+}
 public class UITable : UnityEngine.MonoBehaviour { }
 public class UIKeyNavigation : UnityEngine.MonoBehaviour { public UnityEngine.GameObject onUp,onDown; public bool wrapUpDown; }
 public class UICamera
@@ -168,7 +188,10 @@ public class PartySettingUI { public bool AccessFromMenu; public object Info; }
 public class CharacterUI { public int CurrentPartyIndex; }
 public class UIManager : UnityEngine.MonoBehaviour
 {
-    public enum UIState { FieldHUD,WorldHUD,BattleHUD,MainMenu,Item,Ability,Equip,Status,Card,Config,PartySetting }
+    public enum UIState { FieldHUD,WorldHUD,BattleHUD,MainMenu,Item,Ability,Equip,Status,Card,Config,PartySetting,NameSetting }
+    public NameSettingUI NameSettingScene;
+    public bool IsMenuControlEnable;
+    public void SetMenuControlEnable(bool enabled) { IsMenuControlEnable = enabled; }
     public enum Scene { Field,World,Battle }
     public UIState State = UIState.MainMenu, PreviousState = UIState.FieldHUD;
     public Scene UnityScene = Scene.Field;
@@ -185,13 +208,18 @@ public class UIManager : UnityEngine.MonoBehaviour
 }
 public enum Control { Up, Down }
 public enum SourceControl { Joystick }
-public class HonoInputManager { public static bool Activated=true; public static bool ApplicationIsActivated()=>Activated; public SourceControl GetSource(Control control) => SourceControl.Joystick; }
+public class HonoInputManager { public bool DisablePrimaryKey; public static bool Activated=true; public static bool ApplicationIsActivated()=>Activated; public SourceControl GetSource(Control control) => SourceControl.Joystick; }
 public static class NGUIText
 {
     public enum Alignment { Center }
     public static UnicodeBIDI.LanguageReadingDirection readingDirection;
 }
-public class UnicodeBIDI { public enum LanguageReadingDirection { LeftToRight,RightToLeft } }
+public class UnicodeBIDI
+{
+    public enum LanguageReadingDirection { LeftToRight,RightToLeft }
+    public enum CharacterClass { Other, Arabic_Letter, Arabic_Number }
+    public static CharacterClass GetBIDIClass(char c) => CharacterClass.Other;
+}
 public class ButtonGroupState : UnityEngine.MonoBehaviour
 {
     public class HelpDetail { public string TextKey,Text; }
@@ -241,7 +269,7 @@ public class FF9StateSystem
     public static CommonData Common = new CommonData();
     public class SettingsData { public bool IsFastForward; public float FastForwardFactor=1; public double time; public void SetMasterSkill() { } public void UpdateTickTime() { } }
     public class CommonData { public FF9Data FF9 = new FF9Data(); }
-    public class FF9Data { public Party party=new Party(); public int fldMapNo; public string mapNameStr="Fixture"; }
+    public class FF9Data { public Party party=new Party(); public int fldMapNo; public string mapNameStr="Fixture"; public PLAYER GetPlayer(CharacterId id) => party.member[(int)id]; }
     public class Party { public PLAYER[] member=new PLAYER[4]; public uint gil; }
 }
 public class EventEngine { public int GetSysvar(int index) => 0; }
@@ -251,6 +279,8 @@ public static class ff9item { public static Dictionary<RegularItem,FF9ITEM_DATA>
 public static class ff9level { public const int LEVEL_COUNT=99; public static Level[] CharacterLevelUps = Enumerable.Range(0,100).Select(_=>new Level()).ToArray(); public class Level { public uint ExperienceToLevel; } }
 public static class FF9TextTool
 {
+    public static string CharacterDefaultName(CharacterId id) => id.ToString();
+    public static string CharacterProfile(int id) => "Travelling actor";
     public static UnityEngine.Color White=new UnityEngine.Color(1,1,1),Gray=new UnityEngine.Color(.5f,.5f,.5f),Red=White,Yellow=White,Cyan=White,Magenta=White,Green=White;
     public static string LocationName(int index)=>"Fixture";
     public static string WorldLocationText(int index)=>"Fixture";
@@ -287,7 +317,7 @@ namespace Memoria
         public static class Battle { public static bool IsMenuEnabledInBattle(MainMenuUI.SubMenu subMenu)=>false; }
     }
 }
-namespace Memoria.Data { public enum RegularItem { NoItem } public enum BattleStatusId { Poison,Sleep } }
+namespace Memoria.Data { public enum CharacterId { Zidane,Vivi,Freya,Quina,Eiko } public enum RegularItem { NoItem } public enum BattleStatusId { Poison,Sleep } }
 namespace Memoria.Assets
 {
     public class TextParser

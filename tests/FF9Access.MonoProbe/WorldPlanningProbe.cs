@@ -56,7 +56,7 @@ internal static class WorldPlanningProbe
         foreach(object point in candidates)Require((bool)geometry.GetType().GetMethod("IsSegmentClear").Invoke(geometry,new object[]{point,point}),"Mono trigger candidate lacks native clearance");
         var records=(System.Collections.IDictionary)Type("FieldExitEvidence").GetField("_surfaces",BindingFlags.NonPublic|BindingFlags.Static).GetValue(null);
         int count=0;foreach(System.Collections.IList list in records.Values)count+=list.Count;
-        Require(count==16,"Mono did not load all sixteen reviewed trigger surfaces");
+        Require(count==20,"Expected 20 reviewed trigger surfaces from field-exit-evidence.json, loaded "+count);
         var riverbank=(System.Collections.IList)records["field:255:FBG_N04_EVFT_MAP075_EF_NRV_0:7"];
         Require(riverbank!=null && riverbank.Count==1,"Mono lost the reviewed Riverbank exit");
         object trail=Get(riverbank[0],"VisibleApproach");

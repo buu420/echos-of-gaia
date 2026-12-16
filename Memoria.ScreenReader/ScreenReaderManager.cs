@@ -8,7 +8,7 @@ namespace Memoria.ScreenReader
         private readonly Func<ISpeechBackend> _createBackend;
         private readonly Func<DateTime> _clock;
         private ISpeechBackend _backend;
-        private DateTime _nextAttempt;
+        private DateTime _nextAttempt, _nextNvdaCheck;
         private bool _disposed, _enabled = true;
         private long _outputSerial;
         public static ScreenReaderManager Instance { get { return _instance; } }
@@ -49,6 +49,7 @@ namespace Memoria.ScreenReader
                 backend = _createBackend();
                 if (backend != null && backend.Initialize()) {
                     _backend = backend;
+                    _nextNvdaCheck = _clock().AddSeconds(2);
                     SpeechGeneration++;
                     failure = null;
                     return true;
@@ -85,8 +86,10 @@ namespace Memoria.ScreenReader
                 if (_disposed || !_enabled || !CanOutput()) return false;
                 Initialize();
                 if (_backend == null || !CanOutput()) return false;
+                if (TryReturnToNvda(text, interrupt)) return true;
+                if (!_enabled || !CanOutput()) return false;
                 string failure;
-                if (TryOutput(text, interrupt, out failure, out rejectedText)) {
+                if (TryOutput(_backend, text, interrupt, out failure, out rejectedText)) {
                     if (BackendDiagnostic != null && BackendDiagnostic.StartsWith("Prism output failed: ", StringComparison.Ordinal))
                         SetDiagnostic("Prism: " + _backend.Name);
                     return true;
@@ -97,7 +100,7 @@ namespace Memoria.ScreenReader
                     string reconnectFailure;
                     if (OpenBackend(out reconnectFailure)) {
                         if (!CanOutput()) return false;
-                        if (TryOutput(text, interrupt, out reconnectFailure, out rejectedText)) {
+                        if (TryOutput(_backend, text, interrupt, out reconnectFailure, out rejectedText)) {
                             SetDiagnostic("Prism: " + _backend.Name + " (reconnected)");
                             return true;
                         }
@@ -135,15 +138,44 @@ namespace Memoria.ScreenReader
             }
             return corrected == null ? text : new string(corrected).Trim();
         }
-        private bool TryOutput(string text, bool interrupt, out string failure, out bool textRejected)
+        private bool TryReturnToNvda(string text, bool interrupt)
+        {
+            var recovery = _backend as INvdaRecovery;
+            if (recovery == null || !recovery.IsWindowsVoice)
+                return false;
+            DateTime now = _clock();
+            if (now < _nextNvdaCheck) return false;
+            _nextNvdaCheck = now.AddSeconds(2);
+
+            // Keep the working voice until NVDA accepts this exact announcement.
+            ISpeechBackend candidate;
+            try { candidate = recovery.OpenNvda(); }
+            catch (Exception e) { SpeechDiagnostics.Write("NVDA check failed: " + e.Message); return false; }
+            if (candidate == null) return false;
+            try {
+                string failure;
+                bool rejected;
+                if (!_enabled || !CanOutput() || !TryOutput(candidate, text, interrupt, out failure, out rejected))
+                    return false;
+                DiscardBackend();
+                _backend = candidate;
+                SpeechGeneration++;
+                SetDiagnostic("Prism: " + _backend.Name + " (restored)");
+                return true;
+            } finally {
+                if (_backend != candidate)
+                    try { candidate.Dispose(); } catch (Exception e) { SpeechDiagnostics.Write("NVDA cleanup: " + e.Message); }
+            }
+        }
+        private bool TryOutput(ISpeechBackend backend, string text, bool interrupt, out string failure, out bool textRejected)
         {
             textRejected = false;
             try {
-                if (_backend.Output(text, interrupt)) { _outputSerial++; LastAnnouncement = text; SpeechDiagnostics.Write("Output " + _backend.Name + ": " + text); failure = null; return true; }
-                var prism = _backend as PrismSpeechBackend;
+                if (backend.Output(text, interrupt)) { _outputSerial++; LastAnnouncement = text; SpeechDiagnostics.Write("Output " + backend.Name + ": " + text); failure = null; return true; }
+                var prism = backend as PrismSpeechBackend;
                 textRejected = prism != null && prism.LastError == 13; // PRISM_ERROR_INVALID_UTF8
-                failure = _backend.Name + (prism == null ? "" : " (Prism error " + prism.LastError + ")");
-            } catch (Exception exception) { failure = _backend.Name + ": " + exception.Message; }
+                failure = backend.Name + (prism == null ? "" : " (Prism error " + prism.LastError + ")");
+            } catch (Exception exception) { failure = backend.Name + ": " + exception.Message; }
             SpeechDiagnostics.Write("Speech output failed: " + failure);
             return false;
         }

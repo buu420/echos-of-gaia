@@ -4,14 +4,98 @@ namespace FF9Access.Tests
 {
     internal static class SpeechTests
     {
-        private sealed class Backend : ISpeechBackend
+        private sealed class Backend : ISpeechBackend, INvdaRecovery
         {
             public bool Available = true, Accept = true, ThrowOnOutput, LastInterrupt; public int Initializations, Outputs, Disposals, Stops; public string Text;
-            public string Name { get { return "test backend"; } }
+            public string Name { get; set; } = "test backend";
+            public Func<ISpeechBackend> OpenReader;
+            public bool IsWindowsVoice => Name == "Prism OneCore" || Name == "Prism SAPI";
+            public int Probes;
+            public ISpeechBackend OpenNvda() { Probes++; return OpenReader?.Invoke(); }
             public bool Initialize() { Initializations++; return Available; }
             public bool Output(string text, bool interrupt) { Outputs++; LastInterrupt = interrupt; if (ThrowOnOutput) throw new InvalidOperationException("Native output rejected"); if (Accept) Text = text; return Accept; }
             public void Stop() { Stops++; } public bool IsSpeaking() { return false; } public void Dispose() { Disposals++; }
         }
+        public static void NvdaReturnsAfterOneCoreReconnectWithoutRepeatingTheLastLine()
+        {
+            DateTime now = new DateTime(2026, 12, 16);
+            var original = new Backend { Name = "Prism NVDA" };
+            var restored = new Backend { Name = "Prism NVDA" };
+            var fallback = new Backend { Name = "Prism OneCore", OpenReader = () => restored };
+            int opens = 0;
+            using (var manager = new ScreenReaderManager(() => ++opens == 1 ? original : fallback, () => now)) {
+                TestAssert.True(manager.TrySpeak("Item", true));
+                original.Accept = false;
+                TestAssert.True(manager.TrySpeak("Enter a name", true));
+                TestAssert.Equal("Prism OneCore", manager.GetScreenReaderName());
+                now = now.AddSeconds(3);
+                TestAssert.True(manager.TrySpeak("Attack", true));
+                TestAssert.Equal("Prism NVDA", manager.GetScreenReaderName());
+                TestAssert.Equal("Attack", restored.Text);
+                TestAssert.True(restored.LastInterrupt);
+                TestAssert.Equal(1, restored.Outputs);
+                TestAssert.Equal(1, fallback.Outputs);
+                TestAssert.Equal(1, fallback.Disposals);
+                TestAssert.Equal(3L, manager.SpeechGeneration);
+                TestAssert.Equal(3L, manager.OutputSerial);
+                TestAssert.True(manager.BackendDiagnostic.Contains("NVDA"));
+                now = now.AddSeconds(10);
+                TestAssert.True(manager.TrySpeak("Blank"));
+                TestAssert.Equal(0, restored.Probes);
+                TestAssert.Equal(2, opens);
+            }
+            TestAssert.Equal(1, restored.Disposals);
+        }
+
+        public static void FailedNvdaChecksKeepWorkingSpeechAndRespectCooldown()
+        {
+            DateTime now = new DateTime(2026, 12, 16);
+            var rejected = new Backend { Name = "Prism NVDA", Accept = false };
+            var fallback = new Backend { Name = "Prism SAPI" };
+            using (var manager = new ScreenReaderManager(() => fallback, () => now)) {
+                TestAssert.True(manager.TrySpeak("First"));
+                now = now.AddSeconds(5);
+                fallback.OpenReader = () => rejected;
+                TestAssert.True(manager.TrySpeak("Still audible"));
+                TestAssert.Equal(1, rejected.Disposals);
+                TestAssert.Equal("Still audible", fallback.Text);
+                int probes = fallback.Probes;
+                TestAssert.True(manager.TrySpeak("Next"));
+                TestAssert.Equal(probes, fallback.Probes);
+                now = now.AddSeconds(5);
+                fallback.OpenReader = () => throw new Exception("Reader not ready");
+                TestAssert.True(manager.TrySpeak("Party"));
+                TestAssert.Equal("Party", fallback.Text);
+                TestAssert.Equal(0, fallback.Disposals);
+                TestAssert.Equal(1L, manager.SpeechGeneration);
+                TestAssert.Equal(4L, manager.OutputSerial);
+            }
+        }
+
+        public static void NvdaCheckDoesNotSpeakOverAnotherWindow()
+        {
+            DateTime now = new DateTime(2026, 12, 16);
+            bool foreground = true;
+            var candidate = new Backend { Name = "Prism NVDA" };
+            var fallback = new Backend { Name = "Prism OneCore" };
+            using (var manager = new ScreenReaderManager(() => fallback, () => now)) {
+                manager.OutputAllowed = () => foreground;
+                TestAssert.True(manager.TrySpeak("Field"));
+                now = now.AddSeconds(5);
+                foreground = false;
+                int initial = fallback.Probes;
+                TestAssert.False(manager.TrySpeak("Hidden"));
+                TestAssert.Equal(initial, fallback.Probes);
+                foreground = true;
+                fallback.OpenReader = () => { foreground = false; return candidate; };
+                TestAssert.False(manager.TrySpeak("Lost focus", true));
+                TestAssert.Equal(0, candidate.Outputs);
+                TestAssert.Equal(1, candidate.Disposals);
+                TestAssert.Equal(1, fallback.Outputs);
+                TestAssert.Equal("Field", manager.LastAnnouncement);
+            }
+        }
+
         public static void ReconnectDeliversRejectedAnnouncementOnce()
         {
             var disconnected = new Backend { Accept = false }; var reconnected = new Backend();

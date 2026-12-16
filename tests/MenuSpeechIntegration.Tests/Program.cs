@@ -53,6 +53,9 @@ internal static class Program
             ("battle retries only current focus after rejected speech", BattleSpeechTests.RetryCurrentFocus),
             ("battle keeps speech with the foreground HUD", BattleSpeechTests.ForegroundAndVisibility),
             ("battle reads displayed ally values and group targeting", BattleSpeechTests.AllyAndGroupTargets),
+            ("naming announces the shown profile, name and limit after the fade", NamingPrompt),
+            ("naming reads edits, empty warning, reset and both confirm steps", NamingChanges),
+            ("naming retries current text only while foreground and visible", NamingRetry),
         };
         int failed=0;
         foreach (var item in cases)
@@ -62,6 +65,92 @@ internal static class Program
         }
         Console.WriteLine($"{cases.Length-failed}/{cases.Length} menu speech integration scenarios passed.");
         return failed==0?0:1;
+    }
+
+    private static NameSettingUI ShowName(Fixture f)
+    {
+        var ui = PersistenSingleton<UIManager>.Instance;
+        ui.State = UIManager.UIState.NameSetting;
+        var scene = new GameObject("Name").AddComponent<NameSettingUI>();
+        ui.NameSettingScene = scene;
+        scene.ScreenFadeGameObject = f.Fade.gameObject;
+        scene.Background = new GameObject().AddComponent<UI2DSprite>();
+        scene.CharacterProfile = Fixture.Label(new GameObject(), "");
+        scene.MaxCharacterLabel = Fixture.Label(new GameObject(), "");
+        scene.Warning = new GameObject();
+        Fixture.Label(scene.Warning, "Please enter a name.");
+        scene.NameInputField = new GameObject().AddComponent<UIInput>();
+        scene.NameInputField.label = Fixture.Label(new GameObject(), "");
+        scene.SubNo = Memoria.Data.CharacterId.Zidane;
+        Localization.Text["MaxCharacters"]="Up to 8 letters.";
+        Localization.Text["MaxCharacters2"]="";
+        typeof(NameSettingUI).GetMethod("Awake",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(scene,null);
+        scene.Show();
+        return scene;
+    }
+    private static void NameFrame(NameSettingUI scene)
+    {
+        Time.frameCount++;
+        typeof(NameSettingUI).GetMethod("LateUpdate",BindingFlags.Instance|BindingFlags.NonPublic)?.Invoke(scene,null);
+    }
+    private static void CheckNameLine(int count, params string[] parts)
+    {
+        Equal(count, SpeechOutput.Text.Count, "Unexpected number of name announcements");
+        foreach(var part in parts)
+            if (!SpeechOutput.Text.Last().Contains(part, StringComparison.OrdinalIgnoreCase))
+                throw new Exception("Missing "+part+" in "+SpeechOutput.Text.Last());
+    }
+    private static void NamingPrompt()
+    {
+        var f = new Fixture(); var scene = ShowName(f);
+        NameFrame(scene); Sequence();
+        scene.NameInputField.label.alpha=0; f.Fade.CompleteShow();
+        NameFrame(scene); Sequence();
+        scene.NameInputField.label.alpha=1; scene.CharacterProfile.rawText="Patched profile";
+        scene.NameInputField.selectionEnd=6;
+        NameFrame(scene); NameFrame(scene);
+        CheckNameLine(1, "Zidane", "Patched profile", "12 letters", "Enter", "selected");
+        scene.Hide(); scene.NameInputField.value="Hidden"; NameFrame(scene);
+        CheckNameLine(1);
+    }
+    private static void NamingChanges()
+    {
+        var f = new Fixture(); var scene = ShowName(f); f.Fade.CompleteShow(); NameFrame(scene);
+        scene.NameInputField.value="Xxc"; NameFrame(scene); NameFrame(scene);
+        CheckNameLine(2, "Xxc");
+        scene.NameInputField.value=""; NameFrame(scene);
+        CheckNameLine(3, "blank");
+        scene.OnKeyConfirm(null); NameFrame(scene);
+        CheckNameLine(4, "blank");
+        if (SpeechOutput.Text.Last().Contains("accept")) throw new Exception("Empty name cannot be accepted");
+        scene.OnKeyConfirm(null); NameFrame(scene); NameFrame(scene);
+        CheckNameLine(5, "Please enter a name");
+        scene.OnResetButtonClick(); NameFrame(scene);
+        CheckNameLine(6, "Zidane", "confirm");
+        scene.OnKeyCancel(null); NameFrame(scene);
+        CheckNameLine(7, "Zidane", "edit");
+        scene.NameInputField.value="Mina"; scene.OnKeyConfirm(null); NameFrame(scene);
+        CheckNameLine(8, "Mina", "confirm");
+        scene.OnKeyConfirm(null); NameFrame(scene);
+        CheckNameLine(8);
+        if (FF9StateSystem.Common.FF9.GetPlayer(scene.SubNo).Name!="Mina") throw new Exception("Native confirm did not keep the chosen name");
+    }
+    private static void NamingRetry()
+    {
+        var f = new Fixture(); var scene = ShowName(f); f.Fade.CompleteShow();
+        HonoInputManager.Activated=false; NameFrame(scene); Sequence();
+        HonoInputManager.Activated=true;
+        SpeechOutput.Accept=false; NameFrame(scene); Sequence();
+        SpeechOutput.Accept=true; f.Advance(2);
+        scene.NameInputField.value="Lina";
+        PersistenSingleton<UIManager>.Instance.QuitScene.isShowQuitUI=true;
+        NameFrame(scene); Sequence();
+        PersistenSingleton<UIManager>.Instance.QuitScene.isShowQuitUI=false;
+        NameFrame(scene); NameFrame(scene);
+        CheckNameLine(1, "Lina", "12 letters");
+        if (SpeechOutput.Text.Last().Contains("selected")) throw new Exception("Selection was not visible");
+        PersistenSingleton<UIManager>.Instance.State=UIManager.UIState.FieldHUD;
+        scene.NameInputField.value="Other"; NameFrame(scene); CheckNameLine(1);
     }
 
     private static void OpeningWaitsForBoth()

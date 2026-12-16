@@ -62,13 +62,14 @@ internal static class AudioDescriptionProbe
             object failure = catalog.GetField("Failure", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
             Check(failure == null, "Mono catalog load failed: " + failure);
             var films = (System.Collections.IDictionary)catalog.GetField("Films", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
-            Check(films.Count == 42, "All 42 reviewed FMVs must be present: " + films.Count);
+            Check(films.Count == 44 && films.Contains("mbg116") && films.Contains("mbg117"),
+                "Expected 42 FMVs and both Iifa Tree ending sequences, loaded " + films.Count);
             var audio = (System.Collections.IDictionary)catalog.GetField("Audio", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
             Check(audio.Count > 150, "Audio catalog is incomplete: " + audio.Count);
             CheckFieldBankCatalog(catalog,hash,wave.Length);
         }
         finally { Thread.CurrentThread.CurrentCulture = previous; }
-        Console.WriteLine("PASS exact Mono descriptions: emitted WAV parser, muted owned waveOut and SAPI pause/resume/stop/completion, verified bank/reset and all 42 movie timelines under fr-FR");
+        Console.WriteLine("PASS exact Mono descriptions: emitted WAV parser, muted owned waveOut and SAPI pause/resume/stop/completion, verified bank/reset and all 44 movie timelines under fr-FR");
     }
     private static void CheckFieldBankCatalog(Type catalog,string hash,int bytes)
     {

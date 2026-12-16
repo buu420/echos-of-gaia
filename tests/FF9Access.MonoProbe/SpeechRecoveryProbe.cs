@@ -24,28 +24,35 @@ internal static class SpeechRecoveryProbe
             Type factoryType = typeof(Func<>).MakeGenericType(backendType);
             MethodInfo generic = typeof(SpeechRecoveryProbe).GetMethod("CreatePrism", BindingFlags.Static | BindingFlags.NonPublic).MakeGenericMethod(backendType);
             Delegate factory = Delegate.CreateDelegate(factoryType, generic);
-            Func<DateTime> clock = () => DateTime.UtcNow;
+            DateTime now = DateTime.UtcNow;
+            Func<DateTime> clock = () => now;
             ConstructorInfo constructor = managerType.GetConstructor(BindingFlags.Instance | BindingFlags.NonPublic,
                 null, new Type[] { factoryType, typeof(Func<DateTime>) }, null);
             object manager = constructor.Invoke(new object[] { factory, clock });
             try {
                 managerType.GetMethod("Initialize").Invoke(manager, null);
                 string name = (string)managerType.GetMethod("GetScreenReaderName").Invoke(manager, null);
-                if (!name.Contains("Injected output failure")) throw new InvalidOperationException("Fault backend did not initialize");
+                if (name != "Prism OneCore") throw new InvalidOperationException("Fault backend did not initialize");
                 MethodInfo speak = managerType.GetMethod("TrySpeak");
                 if (!(bool)speak.Invoke(manager, new object[] { "Current focus", true }) || _opens != 1)
                     throw new InvalidOperationException("A braille error repeated speech Prism already accepted");
                 if ((bool)speak.Invoke(manager, new object[] { "Rejected text", true }) || _opens != 1
                     || (string)managerType.GetProperty("LastAnnouncement").GetValue(manager, null) != "Current focus")
                     throw new InvalidOperationException("A text rejection replaced the current Prism backend or announcement");
+                now = now.AddSeconds(3);
+                if (!(bool)speak.Invoke(manager, new object[] { "Restored focus", true }) || _opens != 1
+                    || (string)managerType.GetMethod("GetScreenReaderName").Invoke(manager, null) != "Prism NVDA"
+                    || (long)managerType.GetProperty("OutputSerial").GetValue(manager, null) != 2)
+                    throw new InvalidOperationException("The native OneCore to NVDA switch lost the current focus");
+                Console.WriteLine("PASS Mono " + architecture + " fixture switched from OneCore to NVDA through Prism create and initialize");
                 string text = "\0Final Fantasy IX Prism\0speech check. \uD800";
                 string expected = "Final Fantasy IX Prism speech check. \uFFFD";
                 bool accepted = (bool)speak.Invoke(manager, new object[] { text, false });
                 string diagnostic = (string)managerType.GetProperty("BackendDiagnostic").GetValue(manager, null);
                 if (!accepted) throw new InvalidOperationException("Rejected native output did not recover: " + diagnostic);
                 if ((string)managerType.GetProperty("LastAnnouncement").GetValue(manager, null) != expected
-                    || (long)managerType.GetProperty("OutputSerial").GetValue(manager, null) != 2
-                    || (long)managerType.GetProperty("SpeechGeneration").GetValue(manager, null) != 2 || _opens != 2)
+                    || (long)managerType.GetProperty("OutputSerial").GetValue(manager, null) != 3
+                    || (long)managerType.GetProperty("SpeechGeneration").GetValue(manager, null) != 3 || _opens != 2)
                     throw new InvalidOperationException("Recovered output acceptance or backend ownership is incorrect");
                 if (!diagnostic.StartsWith("Prism: ", StringComparison.Ordinal) || !diagnostic.Contains("(reconnected)"))
                     throw new InvalidOperationException("Prism reconnect was not reported: " + diagnostic);

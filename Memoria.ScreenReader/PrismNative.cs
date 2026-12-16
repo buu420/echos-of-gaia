@@ -10,16 +10,17 @@ namespace Memoria.ScreenReader
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate IntPtr InitCall(IntPtr config);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate void FreeCall(IntPtr handle);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate IntPtr PointerCall(IntPtr handle);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate IntPtr CreateCall(IntPtr context, ulong backendId);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int OutputCall(IntPtr backend, IntPtr utf8, [MarshalAs(UnmanagedType.I1)] bool interrupt);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int BrailleCall(IntPtr backend, IntPtr utf8);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int StatusCall(IntPtr backend, [MarshalAs(UnmanagedType.I1)] out bool speaking);
-        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int StopCall(IntPtr backend);
+        [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate int BackendCall(IntPtr backend);
         [UnmanagedFunctionPointer(CallingConvention.Cdecl)] private delegate ulong FeaturesCall(IntPtr backend);
         private const ulong Speaks = 1UL << 2, Braille = 1UL << 4, SpeakingStatus = 1UL << 6, Stops = 1UL << 7;
         private IntPtr _library, _context, _backend;
         private InitCall _init; private FreeCall _shutdown, _freeBackend; private PointerCall _createBest, _name;
         private OutputCall _output, _speak; private BrailleCall _braille;
-        private StatusCall _status; private StopCall _stop; private FeaturesCall _features;
+        private StatusCall _status; private BackendCall _stop; private FeaturesCall _features;
         private ulong _capabilities;
         public string Name { get; private set; }
         public int LastError { get; private set; }
@@ -36,7 +37,7 @@ namespace Memoria.ScreenReader
                 _createBest = Bind<PointerCall>("prism_registry_create_best"); _freeBackend = Bind<FreeCall>("prism_backend_free");
                 _name = Bind<PointerCall>("prism_backend_name"); _output = Bind<OutputCall>("prism_backend_output");
                 _speak = Bind<OutputCall>("prism_backend_speak"); _braille = Bind<BrailleCall>("prism_backend_braille");
-                _status = Bind<StatusCall>("prism_backend_is_speaking"); _stop = Bind<StopCall>("prism_backend_stop"); _features = Bind<FeaturesCall>("prism_backend_get_features");
+                _status = Bind<StatusCall>("prism_backend_is_speaking"); _stop = Bind<BackendCall>("prism_backend_stop"); _features = Bind<FeaturesCall>("prism_backend_get_features");
                 _context = _init(IntPtr.Zero); if (_context == IntPtr.Zero) throw new InvalidOperationException("Prism context initialization failed");
             } catch { Dispose(); throw; }
         }
@@ -48,7 +49,22 @@ namespace Memoria.ScreenReader
         public bool SelectBackend()
         {
             if (_backend != IntPtr.Zero) return true;
-            _backend = _createBest(_context); if (_backend == IntPtr.Zero) return false;
+            _backend = _createBest(_context);
+            return ReadBackend();
+        }
+        internal bool SelectNvda()
+        {
+            // PRISM_BACKEND_NVDA in 0.17.3. create returns an uninitialized, owned handle.
+            // Probing this one backend avoids starting a second Windows synthesizer.
+            const ulong nvda = 0x89CC19C5C4AC1A56UL;
+            _backend = Bind<CreateCall>("prism_registry_create")(_context, nvda);
+            if (_backend == IntPtr.Zero || Bind<BackendCall>("prism_backend_initialize")(_backend) != 0)
+                return false;
+            return ReadBackend() && Name == "NVDA" && (_capabilities & Speaks) != 0;
+        }
+        private bool ReadBackend()
+        {
+            if (_backend == IntPtr.Zero) return false;
             Name = ReadUtf8(_name(_backend));
             _capabilities = _features(_backend);
             return true;
