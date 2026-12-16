@@ -5,7 +5,7 @@ version of **Final Fantasy IX**, maintained by **buu420**. It continues
 [BlindGuyNW's accessible Memoria fork](https://github.com/BlindGuyNW/Memoria)
 and the [Memoria engine](https://github.com/Albeoris/Memoria).
 
-**[Download 0.1.48 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.48)**
+**[Download 0.1.49 beta](https://github.com/buu420/echos-of-gaia/releases/tag/v0.1.49)**
 or install **Final Fantasy IX — Echos of Gaia (Beta)** from the **Buu420**
 source in Amethyst's Accessibility Mod Manager. The source catalog is
 [buu-s-mods](https://github.com/buu420/buu-s-mods).
@@ -13,6 +13,12 @@ source in Amethyst's Accessibility Mod Manager. The source catalog is
 This beta includes the current navigation, screen reader and
 narration work. Field narration and navigation still need broader gameplay
 testing, including a full playthrough.
+
+0.1.49 reads the character naming screen, starting just after you light the
+candle. The game selects Zidane's whole name, so typing replaces it. Press
+Tab to restore the default name. Press Enter or controller Confirm once to
+finish editing and again to accept. If the game switches to Windows speech,
+it now returns to NVDA when NVDA can accept a new announcement.
 
 0.1.48 makes Zidane's Tower pickup reachable in Memoria's Recollection,
 adds Story and Exits directions through the Origin, and restores auto-walk
